@@ -76,7 +76,9 @@ p{margin:.4em 0 .8em}a{color:var(--blue)}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
-#dict{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
+#wmodal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:88;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
+#wmodal .dbox{width:100%;max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+#dict{position:fixed;top:0;left:0;right:0;bottom:0;z-index:150;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}
 #dict .dbox{width:100%;max-width:520px;max-height:85vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
 
 .kl{display:flex;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;line-height:1.55;transition:background .2s}
@@ -84,13 +86,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .kwho{flex:0 0 120px;font-size:12px;font-weight:700;color:var(--blue);padding-top:3px}.kq .kwho{color:var(--mute)}.kq .kt{font-style:italic}
 .hideA .ka:not(.shown) .kt{filter:blur(7px);user-select:none}
 @media(max-width:899px){.kl{flex-direction:column;gap:2px}.kwho{flex:none}}
-#trabtn{position:absolute;z-index:80;display:none;min-height:40px;padding:0 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#trabtn{position:absolute;z-index:200;display:none;min-height:40px;padding:0 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #msheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:85;background:rgba(0,0,0,.4);display:none;align-items:flex-end}
 #msheet .sbox{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
 #msheet .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
 #msheet .sgrid a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:13px;text-align:center}
 #msheet .sgrid a.on{border-color:var(--blue);color:var(--blue)}
-@media(max-width:899px){#dict{align-items:flex-end;padding:0}#dict .dbox{max-width:none;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+@media(max-width:899px){#wmodal{align-items:flex-end;padding:0}#wmodal .dbox{border-radius:18px 18px 0 0}#dict{align-items:flex-end;padding:0}#dict .dbox{max-width:none;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
 button,.btn{font:600 15px "Be Vietnam Pro",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button.pri{background:var(--blue);border-color:var(--blue);color:#fff}button.red{background:var(--red);border-color:var(--red);color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -797,10 +799,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const g = G && G.w[test] && G.w[test]["w" + task];
     const t = T[test - 1];
     const off = t && t[task === 1 ? "sampleLetter" : "sampleEssay"];
-    let o = $("#dict");
+    let o = $("#wmodal");
     if (!o) {
       o = document.createElement("div");
-      o.id = "dict";
+      o.id = "wmodal";
       document.body.appendChild(o);
     }
     const tabs = [g && g.model ? ["easy", "B\xE0i m\u1EABu d\u1EC5 \u0111\u1EA1t \u0111i\u1EC3m", g.model] : null, off ? ["off", "B\xE0i m\u1EABu c\u1EE7a b\u1ED9 \u0111\u1EC1", off] : null].filter(Boolean);
