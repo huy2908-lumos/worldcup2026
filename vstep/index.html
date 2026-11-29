@@ -87,6 +87,19 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .hideA .ka:not(.shown) .kt{filter:blur(7px);user-select:none}
 @media(max-width:899px){.kl{flex-direction:column;gap:2px}.kwho{flex:none}}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:899px){.grid3{grid-template-columns:1fr}}
+#taskbar{position:sticky;top:0;z-index:30;margin:-6px 0 14px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:8px 12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tbl{font-size:14px;line-height:1.4}.tbl a{text-decoration:none}
+.hero{background:linear-gradient(135deg,var(--blue),#4f46e5);color:#fff;border:0}.hero .pri,.hero button.pri{background:#fff;color:var(--blue)}.hero button:not(.pri){background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)}
+button.big{font-size:18px;padding:12px 28px;min-height:52px}
+.pbar{height:8px;background:rgba(255,255,255,.25);border-radius:9px;overflow:hidden}.pbar i{display:block;height:100%;background:#fff;border-radius:9px}
+details.day{border-top:1px solid var(--line);padding:4px 0}details.day>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;list-style:none}details.day>summary::-webkit-details-marker{display:none}
+.dst{width:26px;text-align:center}details.day.today>summary b{color:var(--blue)}
+.tasks{margin:2px 0 4px 34px}.task{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:10px}.task:hover{background:var(--line)}
+.task input{width:20px;height:20px;flex:none}.task .tl{flex:1}.task.done .tl{text-decoration:line-through;opacity:.55}.task.cur{background:var(--blue-soft)}
+.navh{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:14px 0 4px 10px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:160;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:12px;padding:10px 14px;box-shadow:0 8px 30px rgba(0,0,0,.2);display:none;max-width:min(680px,92vw)}
+@media(max-width:899px){#taskbar{top:52px}.tasks{margin-left:6px}#toast{bottom:84px}}
 #trabtn{position:absolute;z-index:200;display:none;min-height:40px;padding:0 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #msheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:85;background:rgba(0,0,0,.4);display:none;align-items:flex-end}
 #msheet .sbox{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
@@ -282,8 +295,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (m[2] || m[3] || m[4]) param = { test: m[2], part: m[3], mode: m[4] };
     const EXTRA = { wbasic: Wbasic2, profile: Profile2, admin: typeof Admin === "function" ? Admin : null, setup: typeof Setup2 === "function" ? Setup2 : null };
     const route = ROUTES.some((x) => x[0] === r) || EXTRA[r] ? r : "home";
-    const SHORT = { core: "C\u1EA9m nang", wkey: "Tr\u1ECDng \u0111i\u1EC3m", exam: "K\u1EF3 thi", home: "T\u1ED5ng", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i" };
-    $("#nav").innerHTML = ROUTES.map(([k, v]) => '<a href="#'.concat(k, '" class="').concat(k === route ? "on" : "").concat(NAV_MAIN.includes(k) ? "" : " mx", '" aria-label="').concat(v, '"><svg viewBox="0 0 24 24">').concat(ICON[k], "</svg><span>").concat(SHORT[k], "</span></a>")).join("") + '<a href="javascript:void 0" id="navmore" class="mob'.concat(NAV_MAIN.includes(route) ? "" : " on", '" aria-label="Th\xEAm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Th\xEAm</span></a>');
+    const SHORT = { core: "C\u1EA9m nang", wkey: "Tr\u1ECDng \u0111i\u1EC3m", exam: "K\u1EF3 thi", home: "L\u1ED9 tr\xECnh", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i" };
+    const NAVH = { listening: "Luy\u1EC7n theo k\u1EF9 n\u0103ng", wkey: "T\xE0i li\u1EC7u \xF4n" };
+    $("#nav").innerHTML = ROUTES.map(([k, v]) => "".concat(NAVH[k] ? '<div class="navh desk">'.concat(NAVH[k], "</div>") : "", '<a href="#').concat(k, '" class="').concat(k === route ? "on" : "").concat(NAV_MAIN.includes(k) ? "" : " mx", '" aria-label="').concat(v, '"><svg viewBox="0 0 24 24">').concat(ICON[k], "</svg><span>").concat(SHORT[k], "</span></a>")).join("") + '<a href="javascript:void 0" id="navmore" class="mob'.concat(NAV_MAIN.includes(route) ? "" : " on", '" aria-label="Th\xEAm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Th\xEAm</span></a>');
     $("#navmore").onclick = () => moreSheet2(route);
     {
       const sb = $("#sidesearch");
@@ -300,6 +314,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     trackLast2(route, param);
     if (route !== "mock") window.__MOCK = false;
     __spreadProps(__spreadValues({}, EXTRA), { core: Core2, wkey: Wkey2, exam: Exam2, home: Home2, topics: Topics2, mock: Mock2, listening: Listening2, reading: Reading2, writing: Writing2, speaking: Speaking2, errors: Errors2 })[route]();
+    afterRender2();
     const p = param;
     param = {};
     return p;
@@ -911,6 +926,153 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         setTimeout(() => d.scrollIntoView(), 50);
       }
     }
+  }, taskLabel2 = function(l) {
+    const [r, t, p] = l;
+    const T_ = t ? +t > 10 ? "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m " + (t - 10) : "Test " + t : "";
+    return ({
+      writing: () => "Vi\u1EBFt ".concat(p == 1 ? "th\u01B0 (Task 1)" : "lu\u1EADn (Task 2)", " \xB7 ").concat(T_),
+      speaking: () => "N\xF3i Part ".concat(p, " \xB7 ").concat(T_),
+      listening: () => "Nghe Part ".concat(p, " \xB7 ").concat(T_),
+      reading: () => "\u0110\u1ECDc b\xE0i ".concat(p, " \xB7 ").concat(T_),
+      mock: () => "Thi th\u1EED tr\u1ECDn 4 k\u1EF9 n\u0103ng \xB7 ".concat(T_),
+      errors: () => "\xD4n S\u1ED5 l\u1ED7i (10 ph\xFAt)",
+      wbasic: () => "\u0110\u1ECDc \u201CN\u1EC1n t\u1EA3ng Task 2\u201D \u2013 l\u1ED7i hay g\u1EB7p + 20 c\xF4ng th\u1EE9c",
+      core: () => "\u0110\u1ECDc C\u1EA9m nang \u2013 4 m\u1EE5c \u2B50",
+      exam: () => "Xem l\u1ECBch thi & checklist ng\xE0y thi",
+      wkey: () => "\u0110\u1EC1 Vi\u1EBFt tr\u1ECDng \u0111i\u1EC3m"
+    }[r] || (() => r))();
+  }, taskHash2 = function(l) {
+    const [r, t, p] = l;
+    if (r === "writing") return "writing-t".concat(t, "-p").concat(p, "-").concat(+t > 10 ? "step" : "full");
+    if (r === "mock") return "mock-t".concat(t);
+    return r + (t ? "-t" + t : "") + (p ? "-p" + p : "");
+  }, planDays2 = function() {
+    const p = P();
+    if (!p) return [];
+    return planFor2(p).filter((d) => d[4] !== "E" || true).map(([day, a, b, links, f]) => ({ day, a, b, f, exam: f === "E", tasks: (links || []).map((l, i) => ({ id: day + "#" + i, l, label: taskLabel2(l), hash: taskHash2(l), day, i })) }));
+  }, autoDone2 = function() {
+    const T2 = allTasks();
+    let ch = false;
+    store.done = store.done || {};
+    for (const t of T2) {
+      if (isDone(t.id)) continue;
+      const [r, te, pa] = t.l;
+      const sk = SKILL_OF[r];
+      if (!sk) continue;
+      const hit = (store.attempts || []).some((a) => String(a.skill || "").startsWith(sk === "MOCK" ? "MOCK" : sk) && new RegExp("T" + te + "\\b").test(a.label || "") && (!pa || sk === "MOCK" || sk === "W" ? String(a.skill).slice(1) === "" || String(a.skill).slice(1) === String(pa) || sk !== "W" : true));
+      if (hit) {
+        store.done[t.id] = Date.now();
+        ch = true;
+      }
+    }
+    if (ch) persist2();
+  }, setDone2 = function(id, v) {
+    store.done = store.done || {};
+    if (v) store.done[id] = Date.now();
+    else delete store.done[id];
+    persist2();
+  }, nextTask2 = function() {
+    const td = todayStr();
+    const T2 = allTasks();
+    return T2.find((t) => t.day === td && !isDone(t.id)) || T2.find((t) => t.day > td && !isDone(t.id)) || T2.find((t) => !isDone(t.id)) || null;
+  }, startTask2 = function(id) {
+    const t = findTask(id);
+    if (!t) return;
+    store.cur = id;
+    try {
+      localStorage.setItem("vstep4", JSON.stringify(store));
+    } catch (e) {
+    }
+    persist2();
+    if (location.hash === "#" + t.hash) render2();
+    else location.hash = t.hash;
+  }, toast2 = function(html, ms) {
+    let t = $("#toast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "toast";
+      document.body.appendChild(t);
+    }
+    t.innerHTML = html;
+    t.style.display = "block";
+    clearTimeout(toast2._t);
+    toast2._t = setTimeout(() => t.style.display = "none", ms || 6e3);
+  }, drawBar2 = function() {
+    let b = $("#taskbar");
+    if (!b) {
+      b = document.createElement("div");
+      b.id = "taskbar";
+      const app = $("#app");
+      app.parentNode.insertBefore(b, app);
+    }
+    const h = (location.hash || "#home").slice(1), r = h.split("-")[0];
+    const t = store.cur && findTask(store.cur);
+    if (r === "home" || r === "profile" && !P()) {
+      b.innerHTML = "";
+      b.style.display = "none";
+      return;
+    }
+    b.style.display = "block";
+    const onTask = t && h === t.hash;
+    if (t && !isDone(t.id)) {
+      const dt = planDays2().find((d2) => d2.day === t.day);
+      const k = dt.tasks.findIndex((x) => x.id === t.id);
+      b.innerHTML = onTask ? '<div class="tb"><div class="tbl"><a href="#home">\u2630 L\u1ED9 tr\xECnh</a> \u203A T\u1ED1i '.concat(ddmm(t.day), " \u203A <b>B\u01B0\u1EDBc ").concat(k + 1, "/").concat(dt.tasks.length, ": ").concat(esc(t.label), '</b></div>\n      <div class="row" style="gap:6px">').concat(READ_TASK(t.l[0]) ? "" : '<span class="small mute">N\u1ED9p b\xE0i l\xE0 t\u1EF1 \u0111\xE1nh d\u1EA5u xong \xB7</span>', '<button class="pri small" id="tbdone">\u2713 Xong b\u01B0\u1EDBc n\xE0y</button></div></div>') : '<div class="tb"><div class="tbl">\u{1F4CD} \u0110ang \u1EDF: <b>'.concat(esc(crumb2(h)), "</b> \xB7 B\xE0i \u0111ang l\xE0m d\u1EDF: ").concat(esc(t.label), '</div><div class="row" style="gap:6px"><button class="pri small" onclick="startTask(\'').concat(t.id, '\')">\u21A9 Quay l\u1EA1i b\xE0i \u0111ang l\xE0m</button><a class="btn small" href="#home">\u2630 L\u1ED9 tr\xECnh</a></div></div>');
+      const d = $("#tbdone");
+      if (d) d.onclick = () => {
+        setDone2(t.id, true);
+        const n = nextTask2();
+        store.cur = n ? n.id : null;
+        persist2();
+        if (n) {
+          toast2("\u2705 Xong. Ti\u1EBFp theo: <b>".concat(esc(n.label), "</b>"), 4e3);
+          startTask2(n.id);
+        } else location.hash = "#home";
+      };
+    } else b.innerHTML = '<div class="tb"><div class="tbl"><a href="#home">\u2630 L\u1ED9 tr\xECnh</a> \u203A <b>'.concat(esc(crumb2(h)), "</b></div>").concat((() => {
+      const n = nextTask2();
+      return n ? '<button class="small" onclick="startTask(\''.concat(n.id, "')\">\u25B6 B\u01B0\u1EDBc ti\u1EBFp theo: ").concat(esc(n.label.length > 34 ? n.label.slice(0, 34) + "\u2026" : n.label), "</button>") : "";
+    })(), "</div>");
+  }, crumb2 = function(h) {
+    const m = h.match(/^([a-z]+)(?:-t(\d+))?(?:-p(\w+?))?(?:-(full|step))?$/) || [];
+    const r = m[1] || "home";
+    let s = RNAME[r] || r;
+    if (m[2]) s += " \u203A " + (+m[2] > 10 ? "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m " + (m[2] - 10) : "Test " + m[2]);
+    if (m[3]) s += " \u203A " + (r === "writing" ? "Task " : r === "reading" ? "B\xE0i " : "Part ") + m[3];
+    if (m[4]) s += m[4] === "step" ? " (t\u1EEBng ph\u1EA7n)" : " (c\u1EA3 b\xE0i)";
+    return s;
+  }, afterRender2 = function() {
+    const h = location.hash || "#home";
+    const back = NAVSTACK.length > 1 && NAVSTACK[NAVSTACK.length - 2] === h;
+    if (back) NAVSTACK.pop();
+    else if (NAVSTACK[NAVSTACK.length - 1] !== h) NAVSTACK.push(h);
+    NAVSTACK = NAVSTACK.slice(-40);
+    try {
+      sessionStorage.setItem("vstep_nav", JSON.stringify(NAVSTACK));
+    } catch (e) {
+    }
+    drawBar2();
+    const y = SCROLL[h];
+    if (back && y) setTimeout(() => window.scrollTo(0, y), 60);
+    else if (!back) window.scrollTo(0, 0);
+  }, roadmapHTML2 = function() {
+    try {
+      autoDone2();
+    } catch (e) {
+    }
+    const D = planDays2(), td = todayStr(), T2 = allTasks(), done = T2.filter((t) => isDone(t.id)).length, n = nextTask2();
+    const owed = T2.filter((t) => t.day < td && !isDone(t.id));
+    const pct = T2.length ? Math.round(done / T2.length * 100) : 0;
+    const hero = n ? '<div class="card hero"><div class="small" style="opacity:.85">B\u01AF\u1EDAC TI\u1EBEP THEO'.concat(n.day !== td ? " \xB7 l\u1ECBch t\u1ED1i ".concat(ddmm(n.day)) : " \xB7 t\u1ED1i nay", '</div>\n     <div style="font-size:24px;font-weight:800;margin:4px 0 10px">').concat(esc(n.label), '</div>\n     <div class="row"><button class="pri big" onclick="startTask(\'').concat(n.id, "')\">\u25B6 B\u1EAFt \u0111\u1EA7u</button>").concat(store.cur && store.cur !== n.id && findTask(store.cur) && !isDone(store.cur) ? "<button onclick=\"startTask('".concat(store.cur, "')\">\u21A9 B\xE0i \u0111ang l\xE0m d\u1EDF: ").concat(esc(findTask(store.cur).label), "</button>") : "", '</div>\n     <div class="pbar" style="margin-top:14px"><i style="width:').concat(pct, '%"></i></div><div class="small" style="margin-top:4px;opacity:.85">\u0110\xE3 xong ').concat(done, "/").concat(T2.length, " b\u01B0\u1EDBc (").concat(pct, "%)").concat(owed.length ? " \xB7 c\xF2n n\u1EE3 ".concat(owed.length, ' b\u01B0\u1EDBc c\u1EE7a c\xE1c t\u1ED1i tr\u01B0\u1EDBc <button class="small" onclick="skipOwed()">B\u1ECF qua n\u1EE3 c\u0169</button>') : "", "</div></div>") : '<div class="card hero"><div style="font-size:22px;font-weight:800">\u{1F389} \u0110\xE3 xong to\xE0n b\u1ED9 l\u1ED9 tr\xECnh ('.concat(T2.length, " b\u01B0\u1EDBc)</div><p>\xD4n nh\u1EB9 C\u1EA9m nang \u2B50 v\xE0 ng\u1EE7 s\u1EDBm tr\u01B0\u1EDBc ng\xE0y thi.</p></div>");
+    const dayHTML = (d) => {
+      const k = d.tasks.filter((t) => isDone(t.id)).length, all = d.tasks.length, past = d.day < td, today = d.day === td;
+      const st = d.exam ? "\u{1F3AF}" : all && k === all ? "\u2705" : past && k < all ? "\u26A0\uFE0F" : today ? "\u{1F449}" : "\u25CB";
+      return '<details class="day'.concat(today ? " today" : "", '" ').concat(today ? "open" : "", '><summary><span class="dst">').concat(st, "</span><b>").concat(d.exam ? "Ng\xE0y thi" : "T\u1ED1i", " ").concat(ddmm(d.day), '</b> <span class="mute small">').concat(d.exam ? esc(d.a) : "".concat(k, "/").concat(all, " b\u01B0\u1EDBc")).concat(d.f && SK[d.f] ? " \xB7 tr\u1ECDng t\xE2m " + SK[d.f] : d.f === "M" ? " \xB7 THI TH\u1EEC" : "", "</span></summary>\n     ").concat(d.exam ? '<p class="small" style="margin:6px 0 6px 34px">'.concat(esc(d.b), ' \xB7 <a href="#exam">L\u1ECBch thi & checklist</a></p>') : '<div class="tasks">'.concat(d.tasks.map((t, i) => '<div class="task'.concat(isDone(t.id) ? " done" : "").concat(store.cur === t.id && !isDone(t.id) ? " cur" : "", '"><input type="checkbox" data-tk="').concat(t.id, '" ').concat(isDone(t.id) ? "checked" : "", ' aria-label="\u0110\xE1nh d\u1EA5u xong"><span class="tl">').concat(i + 1, ". ").concat(esc(t.label), '</span><button class="').concat(isDone(t.id) ? "" : "pri", ' small" onclick="startTask(\'').concat(t.id, "')\">").concat(isDone(t.id) ? "L\xE0m l\u1EA1i" : store.cur === t.id ? "\u21A9 Ti\u1EBFp t\u1EE5c" : "\u25B6 L\xE0m", "</button></div>")).join(""), '</div>\n     <p class="small mute" style="margin:4px 0 8px 34px">').concat(esc(d.b), "</p>"), "</details>");
+    };
+    const pastD = D.filter((d) => d.day < td), restD = D.filter((d) => d.day >= td);
+    const pastOwed = pastD.reduce((s, d) => s + d.tasks.filter((t) => !isDone(t.id)).length, 0);
+    const days = (pastD.length ? '<details class="day"><summary><span class="dst">'.concat(pastOwed ? "\u26A0\uFE0F" : "\u2705", "</span><b>").concat(pastD.length, ' t\u1ED1i \u0111\xE3 qua</b> <span class="mute small">').concat(pastOwed ? pastOwed + " b\u01B0\u1EDBc ch\u01B0a l\xE0m \u2013 b\u1EA5m \u0111\u1EC3 xem" : "\u0111\xE3 xong", '</span></summary><div style="margin-left:14px">').concat(pastD.map(dayHTML).join(""), "</div></details>") : "") + restD.map(dayHTML).join("");
+    return "".concat(hero, '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">\u{1F5FA}\uFE0F L\u1ED9 tr\xECnh ').concat(D.filter((d) => !d.exam).length, ' t\u1ED1i \xB7 19:00</h2><span class="small mute">B\u1EA5m \u25B6 \u0111\u1EC3 v\xE0o th\u1EB3ng b\xE0i \xB7 n\u1ED9p b\xE0i l\xE0 t\u1EF1 \u2713 \xB7 c\xF3 th\u1EC3 tick tay</span></div>').concat(days, "</div>");
   }, Home2 = function() {
     var _a, _b, _c, _d;
     if (!P()) return Profile2();
@@ -922,7 +1084,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const mocks = store.attempts.filter((a) => a.skill === "MOCK");
     const gmailBanner = typeof fbUser !== "undefined" && fbUser && !(pf.history || []).length ? '<div class="card note" style="margin-bottom:14px">\u{1F4E7} B\u1EA5m <a href="#exam">K\u1EF3 thi \u2192 \u0110\u1ED3ng b\u1ED9 t\u1EEB Gmail</a> \u0111\u1EC3 app t\u1EF1 l\u1EA5y s\u1ED1 b\xE1o danh, ph\xF2ng thi, l\u1EC7 ph\xED v\xE0 \u0111i\u1EC3m c\xE1c l\u1EA7n thi.</div>' : "";
     const coreBanner = '<div class="card note" style="margin-bottom:14px">\u{1F9ED} <b>\xCDt th\u1EDDi gian?</b> \u0110\u1ECDc 4 m\u1EE5c \u2B50 trong <a href="#core">C\u1EA9m nang c\u1ED1t l\xF5i</a> (\u2248 25 ph\xFAt) \u2013 gom t\u1EEB 8 t\xE0i li\u1EC7u: khung th\u01B0, khung lu\u1EADn, \xFD t\u01B0\u1EDFng 9 ch\u1EE7 \u0111\u1EC1, m\u1EB9o Nghe. \xB7 \u{1F525} <a href="#wkey">15 \u0111\u1EC1 Vi\u1EBFt tr\u1ECDng \u0111i\u1EC3m 12/2026</a></div>';
-    $("#app").innerHTML = "".concat(resumeCard2(PLAN)).concat(gmailBanner).concat(coreBanner, '\n  <div class="card">\n    <div class="row" style="justify-content:space-between"><div><h1>Ch\xE0o ').concat(esc(callName()), " \xB7 \u0111\xEDch \u0111\u1EBFn ").concat(tg.toFixed(1), " \u2013 ").concat(level(tg).split(" \u2013 ")[1] || level(tg), '</h1><p class="mute">').concat(edate ? "Thi ".concat(ddmm(edate), "/").concat(edate.slice(0, 4)).concat(pf.exam.shift ? " ca " + pf.exam.shift.toLowerCase() : "").concat(pf.exam.venue ? " \xB7 " + esc(pf.exam.venue.split(",")[0]) : "", " \xB7 c\xF2n <b>").concat(days, ' ng\xE0y</b> \xB7 <a href="#exam">xem l\u1ECBch thi</a>. ') : '<a href="#profile">Th\xEAm ng\xE0y thi</a> \u0111\u1EC3 c\xF3 l\u1ED9 tr\xECnh theo ng\xE0y. ', "C\u1EA7n t\u1ED5ng 4 k\u1EF9 n\u0103ng \u2265 ").concat(need.toFixed(1), '.</p><p class="note small" style="margin:6px 0 0">').concat(focusText2(pf)).concat(pf.weakNote ? '<br><span class="mute">Ghi ch\xFA \u0111i\u1EC3m y\u1EBFu: '.concat(esc(pf.weakNote), "</span>") : "", ' <a href="#profile">S\u1EEDa h\u1ED3 s\u01A1</a></p></div>\n    <div style="text-align:right"><div class="score" style="color:').concat(ov >= 6 ? "var(--ok)" : "var(--red)", '">').concat(ov.toFixed(1), '</div><div class="small mute">\u01B0\u1EDBc t\xEDnh hi\u1EC7n t\u1EA1i \xB7 ').concat(level(ov), '</div></div></div>\n    <div class="gauge" id="gauge"><svg></svg></div>\n    <div class="grid4">').concat([["L", "Nghe", gl.L], ["R", "\u0110\u1ECDc", gl.R], ["W", "Vi\u1EBFt", gl.W], ["S", "N\xF3i", gl.S]].map(([k, n, goal]) => '<div class="card" style="margin:0;padding:12px 14px"><div class="small mute">'.concat(n, " \xB7 m\u1EE5c ti\xEAu ").concat(goal.toFixed(1), '</div><div style="font-size:28px;font-weight:800;color:').concat(cur[k] >= goal ? "var(--ok)" : "var(--ink)", '">').concat(cur[k].toFixed(1), '</div><div class="small mute">').concat(latest(k) == null ? pf.taken ? "\u0111i\u1EC3m thi g\u1EA7n nh\u1EA5t" : "ch\u01B0a c\xF3 \u0111i\u1EC3m" : "l\u1EA7n luy\u1EC7n g\u1EA7n nh\u1EA5t", "</div></div>")).join(""), '</div>\n  </div>\n  <div class="grid2">\n   <div class="card"><h2>L\u1ED9 tr\xECnh ').concat(PLAN.filter((x) => x[4] !== "E").length, ' t\u1ED1i \xB7 19:00</h2><p class="small mute" style="margin-top:-6px">Ch\u1EEF m\xE0u = k\u1EF9 n\u0103ng tr\u1ECDng t\xE2m bu\u1ED5i \u0111\xF3. ').concat(pf.custom === "huy" ? "\u01AFu ti\xEAn Vi\u1EBFt + N\xF3i (\u0111i\u1EC3m y\u1EBFu)." : "", '</p><ol class="plan" style="padding-left:20px;margin:0">').concat(PLAN.map(([d, a, b, links, f], i) => '<li class="'.concat(d === td ? "today" : "", '" style="padding:6px 8px').concat(d < td ? ";opacity:.55" : "", '"><b>').concat(d.slice(8), "/").concat(d.slice(5, 7), "</b> ").concat(f && SK[f] ? '<span class="small" style="color:var(--blue);font-weight:700">['.concat(SK[f], "]</span>") : f === "M" ? '<span class="small" style="color:var(--red);font-weight:700">[Thi th\u1EED]</span>' : "", " \xB7 ").concat(esc(a), ' <span class="mute small">\xB7 ').concat(esc(b), '</span><div class="row" style="gap:6px;margin-top:4px">').concat(links.map((l) => '<button class="small" style="min-height:36px;padding:0 10px" data-go=\''.concat(JSON.stringify(l), "'>").concat({ writing: "Vi\u1EBFt", speaking: "N\xF3i", listening: "Nghe", reading: "\u0110\u1ECDc", mock: "Thi th\u1EED", errors: "S\u1ED5 l\u1ED7i", exam: "L\u1ECBch thi", wbasic: "N\u1EC1n t\u1EA3ng", wkey: "Tr\u1ECDng \u0111i\u1EC3m", core: "C\u1EA9m nang" }[l[0]]).concat(l[1] ? +l[1] > 10 ? " T\u0110" + (l[1] - 10) : " T" + l[1] : "").concat(l[2] && !(+l[1] > 10) ? " \xB7 P" + l[2] : "", "</button>")).join(""), "</div></li>")).join(""), '</ol></div>\n   <div class="card"><h2>L\u1ECBch s\u1EED luy\u1EC7n</h2>').concat(store.attempts.length ? '<table><tr><th>Ng\xE0y</th><th>B\xE0i</th><th class="n">\u0110i\u1EC3m</th></tr>'.concat(store.attempts.slice(-14).reverse().map((a) => '<tr><td class="small">'.concat(new Date(a.ts).toLocaleDateString("vi-VN"), "</td><td>").concat(esc(a.label || a.skill), '</td><td class="n"><b>').concat(a.score != null ? a.score.toFixed(1) : "\u2013", "</b></td></tr>")).join(""), "</table>") : '<p class="mute">Ch\u01B0a c\xF3 b\xE0i n\xE0o. B\u1EAFt \u0111\u1EA7u v\u1EDBi bu\u1ED5i t\u1ED1i h\xF4m nay \u1EDF c\u1ED9t b\xEAn tr\xE1i.</p>', "\n   ").concat(mocks.length ? '<p class="small mute">'.concat(mocks.length, " l\u1EA7n thi th\u1EED tr\u1ECDn \u0111\u1EC1.</p>") : "", '\n   <p class="small mute">\u0110i\u1EC3m Nghe/\u0110\u1ECDc quy \u0111\u1ED5i tuy\u1EBFn t\xEDnh (s\u1ED1 c\xE2u \u0111\xFAng \xF7 t\u1ED5ng \xD7 10) \u2013 ch\u1EC9 l\xE0 \u01B0\u1EDBc t\xEDnh. Vi\u1EBFt/N\xF3i do Claude ch\u1EA5m theo ti\xEAu ch\xED VSTEP, ch\u01B0a t\xEDnh ph\xE1t \xE2m.</p></div>\n  </div>\n  ').concat(typeof Setup2 === "function" && !window.FIREBASE_CONFIG ? '<div class="card note">\u{1F510} \u0110\u0103ng nh\u1EADp Google ch\u01B0a b\u1EADt tr\xEAn trang n\xE0y \u2013 <a href="#setup">xem h\u01B0\u1EDBng d\u1EABn c\xE0i \u0111\u1EB7t t\u1EEBng b\u01B0\u1EDBc</a>.</div>' : "", '\n  <details class="card" id="install"><summary style="cursor:pointer;min-height:44px;font-weight:700;font-size:18px">\u{1F4F2} C\xE0i app ra m\xE0n h\xECnh ch\xEDnh (\u0111i\u1EC7n tho\u1EA1i & m\xE1y t\xEDnh)</summary>\n   <div class="grid2" style="margin-top:10px"><div><h3>iPhone (Safari)</h3><ol><li>M\u1EDF link b\u1EB1ng <b>Safari</b>.</li><li>B\u1EA5m n\xFAt <b>Chia s\u1EBB</b> (\xF4 vu\xF4ng c\xF3 m\u0169i t\xEAn l\xEAn).</li><li>Ch\u1ECDn <b>Th\xEAm v\xE0o MH ch\xEDnh</b> \u2192 <b>Th\xEAm</b>.</li></ol>\n   <h3>Android (Chrome)</h3><ol><li>M\u1EDF link b\u1EB1ng <b>Chrome</b>.</li><li>B\u1EA5m <b>\u22EE</b> g\xF3c tr\xEAn ph\u1EA3i \u2192 <b>Th\xEAm v\xE0o m\xE0n h\xECnh ch\xEDnh</b> / <b>C\xE0i \u0111\u1EB7t \u1EE9ng d\u1EE5ng</b>.</li></ol></div>\n   <div><h3>M\xE1y t\xEDnh (Chrome / Edge)</h3><ol><li>M\u1EDF link b\u1EB1ng Chrome ho\u1EB7c Edge.</li><li>B\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>C\xE0i \u0111\u1EB7t</b> (m\xE0n h\xECnh c\xF3 m\u0169i t\xEAn) \u1EDF cu\u1ED1i thanh \u0111\u1ECBa ch\u1EC9, ho\u1EB7c menu <b>\u22EE</b> \u2192 <b>Truy\u1EC1n, l\u01B0u v\xE0 chia s\u1EBB</b> \u2192 <b>C\xE0i \u0111\u1EB7t trang d\u01B0\u1EDBi d\u1EA1ng \u1EE9ng d\u1EE5ng</b>.</li><li>App m\u1EDF trong c\u1EEDa s\u1ED5 ri\xEAng, c\xF3 icon tr\xEAn Desktop/Taskbar.</li></ol>\n   <p class="small mute">B\xE0i l\xE0m, l\u1ECBch s\u1EED v\xE0 s\u1ED5 l\u1ED7i l\u01B0u ri\xEAng tr\xEAn t\u1EEBng m\xE1y.</p></div></div></details>');
+    $("#app").innerHTML = "".concat(roadmapHTML2()).concat(gmailBanner, '\n  <div class="card">\n    <div class="row" style="justify-content:space-between"><div><h1>Ch\xE0o ').concat(esc(callName()), " \xB7 \u0111\xEDch \u0111\u1EBFn ").concat(tg.toFixed(1), " \u2013 ").concat(level(tg).split(" \u2013 ")[1] || level(tg), '</h1><p class="mute">').concat(edate ? "Thi ".concat(ddmm(edate), "/").concat(edate.slice(0, 4)).concat(pf.exam.shift ? " ca " + pf.exam.shift.toLowerCase() : "").concat(pf.exam.venue ? " \xB7 " + esc(pf.exam.venue.split(",")[0]) : "", " \xB7 c\xF2n <b>").concat(days, ' ng\xE0y</b> \xB7 <a href="#exam">xem l\u1ECBch thi</a>. ') : '<a href="#profile">Th\xEAm ng\xE0y thi</a> \u0111\u1EC3 c\xF3 l\u1ED9 tr\xECnh theo ng\xE0y. ', "C\u1EA7n t\u1ED5ng 4 k\u1EF9 n\u0103ng \u2265 ").concat(need.toFixed(1), '.</p><p class="note small" style="margin:6px 0 0">').concat(focusText2(pf)).concat(pf.weakNote ? '<br><span class="mute">Ghi ch\xFA \u0111i\u1EC3m y\u1EBFu: '.concat(esc(pf.weakNote), "</span>") : "", ' <a href="#profile">S\u1EEDa h\u1ED3 s\u01A1</a></p></div>\n    <div style="text-align:right"><div class="score" style="color:').concat(ov >= 6 ? "var(--ok)" : "var(--red)", '">').concat(ov.toFixed(1), '</div><div class="small mute">\u01B0\u1EDBc t\xEDnh hi\u1EC7n t\u1EA1i \xB7 ').concat(level(ov), '</div></div></div>\n    <div class="gauge" id="gauge"><svg></svg></div>\n    <div class="grid4">').concat([["L", "Nghe", gl.L], ["R", "\u0110\u1ECDc", gl.R], ["W", "Vi\u1EBFt", gl.W], ["S", "N\xF3i", gl.S]].map(([k, n, goal]) => '<div class="card" style="margin:0;padding:12px 14px"><div class="small mute">'.concat(n, " \xB7 m\u1EE5c ti\xEAu ").concat(goal.toFixed(1), '</div><div style="font-size:28px;font-weight:800;color:').concat(cur[k] >= goal ? "var(--ok)" : "var(--ink)", '">').concat(cur[k].toFixed(1), '</div><div class="small mute">').concat(latest(k) == null ? pf.taken ? "\u0111i\u1EC3m thi g\u1EA7n nh\u1EA5t" : "ch\u01B0a c\xF3 \u0111i\u1EC3m" : "l\u1EA7n luy\u1EC7n g\u1EA7n nh\u1EA5t", "</div></div>")).join(""), '</div>\n  </div>\n  <div>\n   <div class="card"><h2>L\u1ECBch s\u1EED luy\u1EC7n</h2>').concat(store.attempts.length ? '<table><tr><th>Ng\xE0y</th><th>B\xE0i</th><th class="n">\u0110i\u1EC3m</th></tr>'.concat(store.attempts.slice(-14).reverse().map((a) => '<tr><td class="small">'.concat(new Date(a.ts).toLocaleDateString("vi-VN"), "</td><td>").concat(esc(a.label || a.skill), '</td><td class="n"><b>').concat(a.score != null ? a.score.toFixed(1) : "\u2013", "</b></td></tr>")).join(""), "</table>") : '<p class="mute">Ch\u01B0a c\xF3 b\xE0i n\xE0o. B\u1EAFt \u0111\u1EA7u v\u1EDBi bu\u1ED5i t\u1ED1i h\xF4m nay \u1EDF c\u1ED9t b\xEAn tr\xE1i.</p>', "\n   ").concat(mocks.length ? '<p class="small mute">'.concat(mocks.length, " l\u1EA7n thi th\u1EED tr\u1ECDn \u0111\u1EC1.</p>") : "", '\n   <p class="small mute">\u0110i\u1EC3m Nghe/\u0110\u1ECDc quy \u0111\u1ED5i tuy\u1EBFn t\xEDnh (s\u1ED1 c\xE2u \u0111\xFAng \xF7 t\u1ED5ng \xD7 10) \u2013 ch\u1EC9 l\xE0 \u01B0\u1EDBc t\xEDnh. Vi\u1EBFt/N\xF3i do Claude ch\u1EA5m theo ti\xEAu ch\xED VSTEP, ch\u01B0a t\xEDnh ph\xE1t \xE2m.</p></div>\n  </div>\n  ').concat(typeof Setup2 === "function" && !window.FIREBASE_CONFIG ? '<div class="card note">\u{1F510} \u0110\u0103ng nh\u1EADp Google ch\u01B0a b\u1EADt tr\xEAn trang n\xE0y \u2013 <a href="#setup">xem h\u01B0\u1EDBng d\u1EABn c\xE0i \u0111\u1EB7t t\u1EEBng b\u01B0\u1EDBc</a>.</div>' : "", '\n  <details class="card" id="install"><summary style="cursor:pointer;min-height:44px;font-weight:700;font-size:18px">\u{1F4F2} C\xE0i app ra m\xE0n h\xECnh ch\xEDnh (\u0111i\u1EC7n tho\u1EA1i & m\xE1y t\xEDnh)</summary>\n   <div class="grid2" style="margin-top:10px"><div><h3>iPhone (Safari)</h3><ol><li>M\u1EDF link b\u1EB1ng <b>Safari</b>.</li><li>B\u1EA5m n\xFAt <b>Chia s\u1EBB</b> (\xF4 vu\xF4ng c\xF3 m\u0169i t\xEAn l\xEAn).</li><li>Ch\u1ECDn <b>Th\xEAm v\xE0o MH ch\xEDnh</b> \u2192 <b>Th\xEAm</b>.</li></ol>\n   <h3>Android (Chrome)</h3><ol><li>M\u1EDF link b\u1EB1ng <b>Chrome</b>.</li><li>B\u1EA5m <b>\u22EE</b> g\xF3c tr\xEAn ph\u1EA3i \u2192 <b>Th\xEAm v\xE0o m\xE0n h\xECnh ch\xEDnh</b> / <b>C\xE0i \u0111\u1EB7t \u1EE9ng d\u1EE5ng</b>.</li></ol></div>\n   <div><h3>M\xE1y t\xEDnh (Chrome / Edge)</h3><ol><li>M\u1EDF link b\u1EB1ng Chrome ho\u1EB7c Edge.</li><li>B\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>C\xE0i \u0111\u1EB7t</b> (m\xE0n h\xECnh c\xF3 m\u0169i t\xEAn) \u1EDF cu\u1ED1i thanh \u0111\u1ECBa ch\u1EC9, ho\u1EB7c menu <b>\u22EE</b> \u2192 <b>Truy\u1EC1n, l\u01B0u v\xE0 chia s\u1EBB</b> \u2192 <b>C\xE0i \u0111\u1EB7t trang d\u01B0\u1EDBi d\u1EA1ng \u1EE9ng d\u1EE5ng</b>.</li><li>App m\u1EDF trong c\u1EEDa s\u1ED5 ri\xEAng, c\xF3 icon tr\xEAn Desktop/Taskbar.</li></ol>\n   <p class="small mute">B\xE0i l\xE0m, l\u1ECBch s\u1EED v\xE0 s\u1ED5 l\u1ED7i l\u01B0u ri\xEAng tr\xEAn t\u1EEBng m\xE1y.</p></div></div></details>');
     document.querySelectorAll("[data-go]").forEach((b) => b.onclick = () => {
       const [r, t, p, mo] = JSON.parse(b.dataset.go);
       if (r === "exam" || r === "errors" || r === "wbasic" || r === "wkey" || r === "core") return go2(r);
@@ -1828,7 +1990,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const S = (n, t, b) => '<li style="margin-bottom:14px"><b>'.concat(t, '</b><div class="small" style="margin-top:4px">').concat(b, "</div></li>");
     $("#app").innerHTML = '<div class="card" style="max-width:860px"><h1>C\xE0i \u0111\u1EB7t \u0111\u0103ng nh\u1EADp Google</h1>\n  <p class="'.concat(ok ? "" : "bad-note", '">').concat(ok ? "\u2705 Trang \u0111\xE3 c\xF3 c\u1EA5u h\xECnh Firebase \u2013 \u0111\u0103ng nh\u1EADp \u0111ang b\u1EADt." : "Trang ch\u01B0a c\xF3 c\u1EA5u h\xECnh Firebase n\xEAn \u0111ang ch\u1EA1y ch\u1EBF \u0111\u1ED9 kh\xF4ng \u0111\u0103ng nh\u1EADp. L\xE0m 5 ph\u1EA7n d\u01B0\u1EDBi (kho\u1EA3ng 15 ph\xFAt) r\u1ED3i g\u1EEDi \u0111o\u1EA1n c\u1EA5u h\xECnh cho Claude.", "</p>\n  <h2>Ph\u1EA7n A \xB7 T\u1EA1o d\u1EF1 \xE1n Firebase</h2><ol>\n  ").concat(S(1, 'M\u1EDF <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, \u0111\u0103ng nh\u1EADp b\u1EB1ng huy2908@gmail.com', "B\u1EA5m <b>Create a project</b> (ho\u1EB7c <b>Get started by setting up a Firebase project</b>)."), "\n  ").concat(S(2, "\u0110\u1EB7t t\xEAn d\u1EF1 \xE1n: <code>vstep-b4</code> \u2192 Continue", "M\xE0n h\xECnh Google Analytics: <b>t\u1EAFt</b> (kh\xF4ng c\u1EA7n) \u2192 <b>Create project</b> \u2192 ch\u1EDD ~30 gi\xE2y \u2192 <b>Continue</b>."), '\n  </ol><h2>Ph\u1EA7n B \xB7 B\u1EADt \u0111\u0103ng nh\u1EADp Google</h2><ol start="3">\n  ').concat(S(3, "C\u1ED9t tr\xE1i: <b>Build \u2192 Authentication</b> \u2192 <b>Get started</b>", "Tab <b>Sign-in method</b> \u2192 ch\u1ECDn <b>Google</b> \u2192 g\u1EA1t <b>Enable</b> \u2192 \xF4 <i>Support email</i> ch\u1ECDn huy2908@gmail.com \u2192 <b>Save</b>."), "\n  ").concat(S(4, "V\u1EABn trong Authentication: tab <b>Settings</b> \u2192 <b>Authorized domains</b> \u2192 <b>Add domain</b>", "G\xF5 \u0111\xFAng: <code>huy2908-lumos.github.io</code> \u2192 <b>Add</b>. (Kh\xF4ng c\xF3 https://, kh\xF4ng c\xF3 /vstep.)"), '\n  </ol><h2>Ph\u1EA7n C \xB7 T\u1EA1o c\u01A1 s\u1EDF d\u1EEF li\u1EC7u + d\xE1n lu\u1EADt b\u1EA3o m\u1EADt</h2><ol start="5">\n  ').concat(S(5, "C\u1ED9t tr\xE1i: <b>Build \u2192 Firestore Database</b> \u2192 <b>Create database</b>", "Location: ch\u1ECDn <b>asia-southeast1 (Singapore)</b> \u2192 Next \u2192 ch\u1ECDn <b>Start in production mode</b> \u2192 <b>Create</b>."), "\n  ").concat(S(6, "Tab <b>Rules</b>: x\xF3a h\u1EBFt n\u1ED9i dung c\u0169, d\xE1n n\u1ED9i dung file lu\u1EADt \u2192 <b>Publish</b>", 'File lu\u1EADt: <a href="firestore.rules" target="_blank">m\u1EDF firestore.rules</a> \u2192 b\xF4i \u0111en t\u1EA5t c\u1EA3 \u2192 copy \u2192 d\xE1n. Lu\u1EADt n\xE0y cho: anh (admin) duy\u1EC7t ng\u01B0\u1EDDi kh\xE1c; m\u1ED7i ng\u01B0\u1EDDi ch\u1EC9 \u0111\u1ECDc/ghi d\u1EEF li\u1EC7u c\u1EE7a m\xECnh sau khi \u0111\u01B0\u1EE3c duy\u1EC7t.'), '\n  </ol><h2>Ph\u1EA7n D \xB7 L\u1EA5y \u0111o\u1EA1n c\u1EA5u h\xECnh g\u1EEDi Claude</h2><ol start="7">\n  ').concat(S(7, "B\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>\u2699\uFE0F (b\xE1nh r\u0103ng)</b> c\u1EA1nh <i>Project Overview</i> \u2192 <b>Project settings</b>", "Tab <b>General</b> \u2192 k\xE9o xu\u1ED1ng m\u1EE5c <b>Your apps</b> \u2192 b\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>&lt;/&gt;</b> (Web)."), "\n  ").concat(S(8, "App nickname: <code>vstep-web</code> \u2192 <b>Register app</b>", "KH\xD4NG tick \u201CFirebase Hosting\u201D. M\xE0n h\xECnh hi\u1EC7n \u0111o\u1EA1n code c\xF3 <code>const firebaseConfig = { apiKey: \u2026, authDomain: \u2026, projectId: \u2026, \u2026 }</code>."), "\n  ").concat(S(9, "Copy nguy\xEAn kh\u1ED1i <code>{ \u2026 }</code> c\u1EE7a firebaseConfig, d\xE1n v\xE0o khung chat v\u1EDBi Claude", "\u0110o\u1EA1n n\xE0y <b>kh\xF4ng ph\u1EA3i m\u1EADt kh\u1EA9u</b> \u2013 n\xF3 c\xF4ng khai trong m\u1ECDi web d\xF9ng Firebase; b\u1EA3o m\u1EADt n\u1EB1m \u1EDF lu\u1EADt b\u01B0\u1EDBc 6. Claude s\u1EBD g\u1EAFn v\xE0o trang v\xE0 b\xE1o khi xong."), '\n  </ol><h2>Ph\u1EA7n E \xB7 Cho ph\xE9p app \u0111\u1ECDc Gmail (\u0111\u1EC3 t\u1EF1 l\u1EA5y SBD, ph\xF2ng thi, l\u1EC7 ph\xED, k\u1EBFt qu\u1EA3)</h2><ol start="10">\n  ').concat(S(10, 'M\u1EDF <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail API trong Google Cloud</a>', "G\xF3c tr\xEAn ch\u1ECDn \u0111\xFAng d\u1EF1 \xE1n <b>vstep-b4</b> (Firebase t\u1EF1 t\u1EA1o d\u1EF1 \xE1n c\xF9ng t\xEAn) \u2192 b\u1EA5m <b>Enable</b>."), "\n  ").concat(S(11, "V\xE0o <b>Google Auth Platform</b> (t\xEAn c\u0169: <i>OAuth consent screen</i>)", "N\u1EBFu \u0111\u01B0\u1EE3c h\u1ECFi: App name <code>VSTEP B\u1EADc 4</code>, User support email huy2908@gmail.com, Audience <b>External</b>, Contact email huy2908@gmail.com \u2192 Create."), "\n  ").concat(S(12, "M\u1EE5c <b>Audience</b> \u2192 <b>Test users</b> \u2192 <b>Add users</b>", "Th\xEAm <code>huy2908@gmail.com</code> \u2192 Save. (\u0110\u1EC3 \u1EDF ch\u1EBF \u0111\u1ED9 <b>Testing</b>, kh\xF4ng c\u1EA7n \u201CPublish\u201D.)"), "\n  ").concat(S(13, "M\u1EE5c <b>Data access</b> \u2192 <b>Add or remove scopes</b>", "T\xECm <code>gmail.readonly</code> \u2192 tick \u2192 Update \u2192 Save."), "\n  ").concat(S(14, "D\xF9ng th\u1EED", "V\xE0o app \u2192 \u0111\u0103ng nh\u1EADp \u2192 tab <b>K\u1EF3 thi</b> \u2192 <b>\u{1F504} \u0110\u1ED3ng b\u1ED9 t\u1EEB Gmail</b>. Google s\u1EBD c\u1EA3nh b\xE1o \u201C\u1EE9ng d\u1EE5ng ch\u01B0a \u0111\u01B0\u1EE3c x\xE1c minh\u201D v\xEC \u0111\xE2y l\xE0 app ri\xEAng c\u1EE7a anh \u2192 b\u1EA5m <b>N\xE2ng cao \u2192 \u0110i t\u1EDBi\u2026 (kh\xF4ng an to\xE0n)</b> \u2192 tick quy\u1EC1n \u0111\u1ECDc Gmail \u2192 Ti\u1EBFp t\u1EE5c. App ch\u1EC9 <b>\u0111\u1ECDc</b> email c\xF3 ch\u1EEF VSTEP; kh\xF4ng g\u1EEDi, kh\xF4ng x\xF3a; kh\xF4ng l\u01B0u s\u1ED1 CCCD."), "\n  </ol>\n  <h2>Sau khi xong \u2013 m\u1ECDi ng\u01B0\u1EDDi v\xE0o app th\u1EBF n\xE0o?</h2><ol>\n   <li>M\u1EDF link \u2192 m\xE0n h\xECnh \u0111\u1EA7u ti\xEAn l\xE0 <b>\u0110\u0103ng nh\u1EADp b\u1EB1ng Google</b> \u2192 ch\u1ECDn t\xE0i kho\u1EA3n Gmail (kh\xF4ng c\u1EA7n m\u1EADt kh\u1EA9u ri\xEAng; Google nh\u1EDB \u0111\u0103ng nh\u1EADp tr\xEAn m\xE1y).</li>\n   <li><b>Anh (admin)</b>: v\xE0o th\u1EB3ng, h\u1ED3 s\u01A1 v\xE0 l\u1ED9 tr\xECnh c\xF3 s\u1EB5n.</li>\n   <li><b>Ng\u01B0\u1EDDi \u0111\xE3 \u0111\u01B0\u1EE3c duy\u1EC7t</b>: v\xE0o th\u1EB3ng.</li>\n   <li><b>Ng\u01B0\u1EDDi m\u1EDBi</b>: hi\u1EC7n form H\u1ECD t\xEAn \u2013 Ng\xE0y sinh \u2013 Email \u2013 Tr\xECnh \u0111\u1ED9 \u2192 <i>G\u1EEDi y\xEAu c\u1EA7u</i> \u2192 ch\u1EDD. Anh v\xE0o <b>Duy\u1EC7t th\xE0nh vi\xEAn</b> b\u1EA5m Duy\u1EC7t.</li>\n   <li>\u0110\u01B0\u1EE3c duy\u1EC7t, l\u1EA7n \u0111\u1EA7u v\xE0o: m\xE0n h\xECnh h\u1ECFi <b>\u201C\u0110\xE3 t\u1EEBng thi VSTEP ch\u01B0a?\u201D</b> \u2192 \u0111i\u1EC1n \u0111i\u1EC3m (n\u1EBFu c\xF3) \u2192 app t\u1EA1o l\u1ED9 tr\xECnh theo \u0111i\u1EC3m y\u1EBFu.</li></ol></div>");
   };
-  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, Mock = Mock2, gate = gate2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
+  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, Mock = Mock2, gate = gate2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const md = (s) => esc(s).replace(/\*\*\s*\*\*/g, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(?!\s)(.+?)\*/g, "<i>$1</i>");
@@ -1958,7 +2120,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, true);
   const todayStr = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
   const ICON = { core: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', wkey: '<path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.8-2.6 1.6-3.4C10 10 11 10.5 11.5 10 11 7 12 5 12 3z"/><path d="M6 15a6 6 0 0 0 12 0"/>', exam: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/>', topics: '<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12M8 8h7"/>', home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', mock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', listening: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>', reading: '<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', writing: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', speaking: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>', errors: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l6 6M15 12l-6 6"/>' };
-  const ROUTES = [["home", "T\u1ED5ng quan"], ["exam", "K\u1EF3 thi"], ["wkey", "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m"], ["core", "C\u1EA9m nang"], ["topics", "Ch\u1EE7 \u0111\u1EC1"], ["mock", "Thi th\u1EED"], ["listening", "Nghe"], ["reading", "\u0110\u1ECDc"], ["writing", "Vi\u1EBFt"], ["speaking", "N\xF3i"], ["errors", "S\u1ED5 l\u1ED7i"]];
+  const ROUTES = [["home", "L\u1ED9 tr\xECnh \xF4n thi"], ["exam", "K\u1EF3 thi"], ["listening", "Nghe"], ["reading", "\u0110\u1ECDc"], ["writing", "Vi\u1EBFt"], ["speaking", "N\xF3i"], ["mock", "Thi th\u1EED"], ["wkey", "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m"], ["core", "C\u1EA9m nang"], ["topics", "Ch\u1EE7 \u0111\u1EC1"], ["errors", "S\u1ED5 l\u1ED7i"]];
   let param = {}, lastP = {};
   const ART = location.href.split("#")[0];
   const hashOf = (r, p = {}) => r + (p.test ? "-t" + p.test : "") + (p.part ? "-p" + p.part : "") + (p.mode ? "-" + p.mode : "");
@@ -2195,6 +2357,51 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   let KEYT = [];
   const TW = (id) => +id > 10 ? KEYT[+id - 11] : T[+id - 1];
   const keySel = (id, v) => '<select id="'.concat(id, '">').concat(KEYT.map((k) => '<option value="'.concat(k.id, '" ').concat(+v === k.id ? "selected" : "", ">\u0110\u1EC1 T\u0110 ").concat(k.no, "</option>")).join(""), "</select>");
+  const RNAME = { home: "L\u1ED9 tr\xECnh", exam: "K\u1EF3 thi", wkey: "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m", core: "C\u1EA9m nang", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i", wbasic: "N\u1EC1n t\u1EA3ng Task 2", profile: "H\u1ED3 s\u01A1", admin: "Duy\u1EC7t th\xE0nh vi\xEAn", setup: "C\xE0i \u0111\u1EB7t" };
+  const SKILL_OF = { writing: "W", speaking: "S", listening: "L", reading: "R", mock: "MOCK" };
+  const READ_TASK = (r) => ["errors", "wbasic", "core", "exam", "wkey"].includes(r);
+  const allTasks = () => planDays2().flatMap((d) => d.exam ? [] : d.tasks);
+  const isDone = (id) => !!(store.done && store.done[id]);
+  const findTask = (id) => allTasks().find((t) => t.id === id);
+  const _addAttempt = addAttempt2;
+  addAttempt2 = function(a) {
+    _addAttempt(a);
+    const t = store.cur && findTask(store.cur);
+    if (!t) return;
+    const sk = SKILL_OF[t.l[0]];
+    if (sk && String(a.skill || "").startsWith(sk === "MOCK" ? "MOCK" : sk)) {
+      setDone2(t.id, true);
+      const n = nextTask2();
+      toast2("\u2705 Xong: <b>".concat(esc(t.label), "</b>").concat(n ? " \xB7 Ti\u1EBFp theo: ".concat(esc(n.label), ' <button class="pri small" onclick="startTask(\'').concat(n.id, "')\">\u25B6 L\xE0m ti\u1EBFp</button>") : " \xB7 H\u1EBFt b\u01B0\u1EDBc h\xF4m nay \u{1F389}", ' <button class="small" onclick="location.hash=\'#home\'">\u2630 L\u1ED9 tr\xECnh</button>'), 12e3);
+      drawBar2();
+    }
+  };
+  const SCROLL = {};
+  let NAVSTACK = [];
+  try {
+    NAVSTACK = JSON.parse(sessionStorage.getItem("vstep_nav") || "[]");
+  } catch (e) {
+  }
+  window.addEventListener("scroll", () => {
+    SCROLL[location.hash] = window.scrollY;
+  }, { passive: true });
+  document.addEventListener("change", (e) => {
+    const id = e.target.dataset && e.target.dataset.tk;
+    if (!id) return;
+    setDone2(id, e.target.checked);
+    if (location.hash === "" || location.hash === "#home") render2();
+  });
+  window.skipOwed = () => {
+    const td = todayStr();
+    allTasks().filter((t) => t.day < td && !isDone(t.id)).forEach((t) => {
+      store.done = store.done || {};
+      store.done[t.id] = -1;
+    });
+    persist2();
+    render2();
+  };
+  window.startTask = startTask2;
+  window.setDone = setDone2;
   let G = null;
   document.addEventListener("toggle", (e) => {
     const d = e.target;
