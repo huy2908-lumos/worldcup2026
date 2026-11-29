@@ -266,6 +266,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (VOICE[sp]) return VOICE[sp];
     return /woman|girl|mother|mrs|ms|sarah|kate|jane|lisa|mary/i.test(sp) ? "airy" : "glassy";
   }, stopSpeak2 = function() {
+    SPTOK++;
     try {
       cap.tts && cap.tts.stop();
     } catch (e) {
@@ -682,10 +683,13 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (!l && !today) return "";
     return '<div class="card" style="border:2px solid var(--ok);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">\n   <div>'.concat(l ? '<div class="small mute">\u0110ang \xF4n d\u1EDF \xB7 '.concat(new Date(l.ts).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }), '</div><div style="font-size:20px;font-weight:800">').concat(esc(lab)).concat(dw ? ' <span class="small mute">(b\u1EA3n nh\xE1p '.concat(dw, " t\u1EEB)</span>") : "", "</div>") : "", "\n   ").concat(today ? '<div class="small" style="margin-top:4px">T\u1ED1i nay: <b>'.concat(esc(today[1]), "</b></div>") : "", '</div>\n   <div class="row">').concat(l ? '<a class="pri" style="text-decoration:none;padding:10px 18px;border-radius:10px;background:var(--ok);color:#fff;font-weight:700" href="#'.concat(l.h, '">\u25B6 \xD4n ti\u1EBFp</a>') : "").concat(today && today[3][0] ? "<button data-go='".concat(JSON.stringify(today[3][0]), "'>B\u1EAFt \u0111\u1EA7u bu\u1ED5i t\u1ED1i nay</button>") : "", "</div></div>");
   }, vocMp32 = function(t) {
-    const s = VOC[normW(t)];
+    const n = normW(t);
+    const s = VOC[n];
     if (s) return "audio/vocab/" + s + ".mp3";
-    const h = SPK[normW(t)];
-    return h ? "audio/speak/" + h + ".mp3" : null;
+    const h = SPK[n];
+    if (h) return "audio/speak/" + h + ".mp3";
+    const a = ALLM[n];
+    return a ? "audio/tts/" + a + ".mp3" : null;
   }, lookup2 = function(text) {
     text = String(text || "").trim().replace(/^[^A-Za-z]+|[^A-Za-z']+$/g, "");
     if (!text || text.length > 60) return;
@@ -2063,8 +2067,40 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     });
   });
   const VOICE = { A: "buttery", B: "airy" };
+  let SPTOK = 0;
   async function speakLines(lines, rate = 1) {
     if (!lines || !lines.length) return;
+    const mp = (l) => {
+      try {
+        return vocMp32(l.t);
+      } catch (e) {
+        return null;
+      }
+    };
+    if (lines.some(mp)) {
+      const tok = ++SPTOK;
+      for (const l of lines) {
+        if (tok !== SPTOK) return;
+        const m = mp(l);
+        if (m) {
+          try {
+            await playMp3(m, rate);
+          } catch (e) {
+          }
+        } else await ttsLines([l], rate);
+      }
+      return;
+    }
+    if (lines.length === 1 && /^[A-Za-z'-]+$/.test(lines[0].t.trim())) {
+      try {
+        const d = await dictLookup(lines[0].t.trim());
+        if (d && d.audio) return await playMp3(d.audio, rate);
+      } catch (e) {
+      }
+    }
+    return ttsLines(lines, rate);
+  }
+  async function ttsLines(lines, rate = 1) {
     if (cap.tts) {
       return cap.tts.speak(lines.map((l) => ({ text: l.t.slice(0, 1900), voice: voiceFor2(l.sp), language: "en", rate })));
     }
@@ -2208,13 +2244,15 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const RLABEL = { listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", mock: "Thi th\u1EED" };
   let VOC = {};
   const normW = (t) => String(t).toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, " ").trim();
+  let ALLM = {};
   async function sayUS(text) {
     const mp = vocMp32(text);
     if (mp) {
       try {
-        return await playMp3(mp, 1);
+        await playMp3(mp, 1);
       } catch (e) {
       }
+      return;
     }
     const w = normW(text);
     if (/^[a-z'-]+$/.test(w)) {
@@ -2736,6 +2774,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     try {
       buildKey2();
+    } catch (e) {
+    }
+    try {
+      const am = await fetch("audio/tts/index.json");
+      if (am.ok) {
+        const j = await am.json();
+        for (const k in j) ALLM[normW(k)] = j[k];
+      }
     } catch (e) {
     }
     try {
