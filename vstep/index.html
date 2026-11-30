@@ -107,6 +107,7 @@ details.day{border-top:1px solid var(--line);padding:4px 0}details.day>summary{c
 ul.adv,ol.adv{padding-left:20px}ul.adv li,ol.adv li{margin-bottom:6px}.cont{margin-bottom:14px;gap:12px}
 .prbar{position:sticky;top:64px;z-index:20;border-left:4px solid var(--ok)}@media(max-width:899px){.prbar{top:110px}}
 .fxmsgs{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}.fxm{padding:10px 12px;border-radius:12px;max-width:88%;line-height:1.5}.fxm.u{align-self:flex-end;background:var(--blue,#2563eb);color:#fff}.fxm.a{align-self:flex-start;background:var(--soft,#f1f5f9)}.fxerr{padding:8px 0;border-bottom:1px solid var(--line,#e5e7eb)}mark.fxe{background:#fde2e2;border-bottom:2px solid var(--red)}mark.fxe sup{color:var(--red);font-weight:700}
+.mgrid td{text-align:center}.mgrid td:first-child{text-align:left}.mtc.ok{border-left:5px solid var(--ok)}.mtc.on{border-left:5px solid var(--red)}
 .lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:10px}
 .lleft{position:sticky;top:120px;align-self:start}
 .ltr{max-height:calc(100vh - 230px);overflow:auto;font-size:15px;line-height:1.6;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -325,7 +326,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const m = h.match(/^([a-z]+)(?:-t(\d+))?(?:-p(\w+?))?(?:-(full|step))?$/) || [];
     const r = m[1] || "home";
     if (m[2] || m[3] || m[4]) param = { test: m[2], part: m[3], mode: m[4] };
-    const EXTRA = { sua: Fix2, kq: Results2, mrev: MockReview2, wbasic: Wbasic2, profile: Profile2, admin: typeof Admin === "function" ? Admin : null, setup: typeof Setup2 === "function" ? Setup2 : null };
+    const EXTRA = { tienbo: Tienbo2, sua: Fix2, kq: Results2, mrev: MockReview2, wbasic: Wbasic2, profile: Profile2, admin: typeof Admin === "function" ? Admin : null, setup: typeof Setup2 === "function" ? Setup2 : null };
     const route = ROUTES.some((x) => x[0] === r) || EXTRA[r] ? r : "home";
     const SHORT = { sua: "S\u1EEDa c\xE2u", kq: "K\u1EBFt qu\u1EA3", core: "C\u1EA9m nang", wkey: "Tr\u1ECDng \u0111i\u1EC3m", exam: "K\u1EF3 thi", home: "L\u1ED9 tr\xECnh", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i" };
     const NAVH = { listening: "Luy\u1EC7n theo k\u1EF9 n\u0103ng", wkey: "T\xE0i li\u1EC7u \xF4n" };
@@ -1053,6 +1054,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     }
     b.style.display = "block";
     const onTask = t && h === t.hash;
+    if (r === "mock" || r === "mrev" || r === "tienbo") {
+      const mm = h.match(/^mock-t(\d+)/);
+      const curM = store.mock;
+      const tn = mm ? +mm[1] : r === "mrev" && /^mrev-t0/.test(h) && curM ? curM.test : null;
+      const back = r === "mock" && !mm ? '<a class="btn pri small" href="#home">\u2630 Quay l\u1EA1i L\u1ED9 tr\xECnh</a>' : r === "mrev" ? '<a class="btn pri small" href="'.concat(tn ? "#mock-t" + tn : "#mock", '">\u21A9 Quay l\u1EA1i \u0111\u1EC1 thi th\u1EED').concat(tn ? " Test " + tn : "", '</a><a class="btn small" href="#home">\u2630 L\u1ED9 tr\xECnh</a>') : '<a class="btn pri small" href="#mock">\u21A9 Quay l\u1EA1i Thi th\u1EED 10 \u0111\u1EC1</a><a class="btn small" href="#home">\u2630 L\u1ED9 tr\xECnh</a>';
+      b.innerHTML = '<div class="tb"><div class="tbl"><a href="#home">\u2630 L\u1ED9 tr\xECnh</a> \u203A <a href="#mock">Thi th\u1EED</a>'.concat(tn ? " \u203A <b>Test " + tn + "</b>" : "").concat(r === "mrev" ? " \u203A <b>Ph\xE2n t\xEDch</b>" : r === "tienbo" ? " \u203A <b>T\u1ED5ng h\u1EE3p ti\u1EBFn b\u1ED9</b>" : "", '</div><div class="row" style="gap:6px">').concat(back, "</div></div>");
+      return;
+    }
     if (t && !isDone(t.id)) {
       const dt = planDays2().find((d2) => d2.day === t.day);
       const k = dt.tasks.findIndex((x) => x.id === t.id);
@@ -1929,45 +1938,25 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     stopMockInt2();
     const p = param;
     const m = store.mock;
-    if (m && m.stage === "Send") return mockFinal();
-    if (m && /end$/.test(m.stage)) return sectionEnd2(m.stage[0]);
+    if (!p.test && m && m.stage === "Send") {
+      if (["L", "R", "W", "S"].every((k) => secDone(m, k))) return mockFinal();
+      return sectionEnd2("S");
+    }
+    if (!p.test && m && /end$/.test(m.stage)) return sectionEnd2(m.stage[0]);
     if (m && (p.go || window.__MOCKGO)) {
       window.__MOCKGO = 0;
       return mockRunStage2();
     }
-    const hist = store.mocks || [];
-    $("#app").innerHTML = "".concat(m ? '<div class="card" style="border:2px solid var(--red)"><div class="small mute">\u0110ANG THI D\u1EDE \xB7 l\u01B0u l\xFAc '.concat(new Date(m.upd).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }), '</div><h1 style="margin:4px 0">Thi th\u1EED Test ').concat(m.test, " \u2013 ").concat(esc(mockStageLabel2(m)), '</h1>\n     <div class="mprog">').concat(["L", "R", "W", "S"].map((k) => {
-      const i = MSTAGES.indexOf(m.stage), d = MSTAGES.indexOf(k === "W" ? "Wend" : k + "end");
-      return '<span class="'.concat(i > d ? "ok" : m.stage[0] === k ? "on" : "", '">').concat(MNAME[k]).concat(i > d ? " \u2713" : "", "</span>");
-    }).join(""), '</div>\n     <div class="row" style="margin-top:10px"><button class="red big" id="mres">\u25B6 Thi ti\u1EBFp</button><button class="small" id="mdrop">B\u1ECF b\xE0i thi n\xE0y</button></div>\n     <div style="margin-top:12px"><div class="small" style="font-weight:700;margin-bottom:6px">\u{1F4CA} Xem \u0111i\u1EC3m \xB7 \u0111\xE1p \xE1n \xB7 l\u1EDDi gi\u1EA3i \xB7 TIP t\u1EEBng ph\u1EA7n (k\u1EC3 c\u1EA3 ph\u1EA7n \u0111ang l\xE0m d\u1EDF):</div>').concat(mockTabs2(m, 0, ""), '</div>\n     <p class="small mute" style="margin-bottom:0">\u0110\xE1p \xE1n, \u0111o\u1EA1n \u0111\xE3 nghe, th\u1EDDi gian c\xF2n l\u1EA1i v\xE0 b\xE0i vi\u1EBFt \u0111\u01B0\u1EE3c l\u01B0u t\u1EF1 \u0111\u1ED9ng. R\u1EDDi trang = t\u1EA1m d\u1EEBng \u0111\u1ED3ng h\u1ED3.</p></div>') : "", "\n   <div class=\"card\"><h1>Thi th\u1EED tr\u1ECDn \u0111\u1EC1</h1><p>\u0110\xFAng th\u1EE9 t\u1EF1 ph\xF2ng thi: <b>Nghe</b> (m\u1ED7i \u0111o\u1EA1n nghe 1 l\u1EA7n, ~40') \u2192 <b>\u0110\u1ECDc 60'</b> \u2192 <b>Vi\u1EBFt 60'</b> (Task 2 tr\u01B0\u1EDBc) \u2192 <b>N\xF3i</b> 3 ph\u1EA7n (~12'). <b>H\u1EBFt m\u1ED7i ph\u1EA7n anh ch\u1ECDn:</b> xem \u0111i\u1EC3m & ph\xE2n t\xEDch l\u1ED7i, ho\u1EB7c thi ti\u1EBFp. Mu\u1ED1n ngh\u1EC9 th\xEC c\u1EE9 tho\xE1t \u2013 v\xE0o l\u1EA1i b\u1EA5m <b>Thi ti\u1EBFp</b>.</p>\n   <div class=\"row\">").concat(testSel("mt", +(p.test || (m ? m.test : 3))), '<button class="').concat(m ? "" : "red", '" id="mgo">').concat(m ? "Thi \u0111\u1EC1 m\u1EDBi (b\u1ECF b\xE0i d\u1EDF)" : "B\u1EAFt \u0111\u1EA7u thi th\u1EED", "</button></div></div>\n   ").concat(hist.length ? '<div class="card"><h2>L\u1ECBch s\u1EED thi th\u1EED</h2><table class="stack"><thead><tr><th>Ng\xE0y</th><th>\u0110\u1EC1</th><th>Nghe</th><th>\u0110\u1ECDc</th><th>Vi\u1EBFt</th><th>N\xF3i</th><th>T\u1ED5ng</th><th>Xem l\u1EA1i</th></tr></thead><tbody>'.concat(hist.map((h, i) => {
-      const s = h.final || {};
-      const f = (v) => v != null ? (+v).toFixed(1) : "\u2013";
-      return "<tr><td>".concat(new Date(h.startedAt).toLocaleDateString("vi-VN"), "</td><td>Test ").concat(h.test, "</td><td>").concat(f(h.L.score), "</td><td>").concat(f(h.R.score), "</td><td>").concat(f(s.W), "</td><td>").concat(f(s.S), "</td><td><b>").concat(f(s.ov), '</b></td><td class="row" style="gap:4px"><a class="btn small" href="#mrev-t').concat(i + 1, '-pL">Nghe</a><a class="btn small" href="#mrev-t').concat(i + 1, '-pR">\u0110\u1ECDc</a><a class="btn small" href="#mrev-t').concat(i + 1, '-pF">T\u1ED5ng</a></td></tr>');
-    }).join(""), "</tbody></table></div>") : "");
-    if (m) {
-      $("#mres").onclick = () => mockRunStage2();
-      $("#mdrop").onclick = () => {
-        if (confirm("B\u1ECF b\xE0i thi d\u1EDF n\xE0y? K\u1EBFt qu\u1EA3 c\xE1c ph\u1EA7n \u0111\xE3 thi s\u1EBD m\u1EA5t.")) {
-          store.mock = null;
-          persist2();
-          Mock2();
-        }
-      };
-    }
-    $("#mgo").onclick = () => {
-      if (m && !confirm("\u0110ang c\xF3 b\xE0i thi d\u1EDF. B\u1EAFt \u0111\u1EA7u \u0111\u1EC1 m\u1EDBi s\u1EBD x\xF3a b\xE0i d\u1EDF. Ti\u1EBFp t\u1EE5c?")) return;
-      mockNew2(+$("#mt").value);
-      mockRunStage2();
-    };
-    if (p.test && !m && location.hash.startsWith("#mock-t")) {
-      $("#mt").value = p.test;
-    }
+    if (p.test) return MockTest2(+p.test);
+    return MockHome2();
   }, mockRunStage2 = function() {
     const m = store.mock;
     if (!m) return Mock2();
     stopMockInt2();
     window.__MOCK = true;
     const test = m.test, st = m.stage;
+    m.pos = m.pos || {};
+    if (!/end$|Send|done/.test(st)) m.pos[st[0]] = st;
     const head = (sec) => '<div class="mhead"><b>Thi th\u1EED Test '.concat(test, "</b> \xB7 ").concat(MNAME[sec], ' <span class="mprog sm">').concat(["L", "R", "W", "S"].map((k) => '<span class="'.concat(MSTAGES.indexOf(st) > MSTAGES.indexOf(k === "W" ? "Wend" : k + "end") ? "ok" : st[0] === k ? "on" : "", '">').concat(MNAME[k], "</span>")).join(""), '</span><button class="small" id="mpart">\u{1F4CA} Ch\u1EA5m ph\u1EA7n \u0111\xE3 l\xE0m</button><button class="small" id="mpause">\u23F8 T\u1EA1m d\u1EEBng</button></div>');
     const pauseBind = () => {
       const b = $("#mpause");
@@ -2118,13 +2107,22 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       body = '<div class="row" style="gap:24px;align-items:flex-end"><div><div class="small mute">'.concat(MNAME[sec], '</div><div class="score" style="color:').concat(d.score >= goalOf2(sec) ? "var(--ok)" : "var(--red)", '">').concat((+d.score).toFixed(1), '</div><div class="small mute">').concat(d.right, "/").concat(tot, " c\xE2u \u0111\xFAng \xB7 m\u1EE5c ti\xEAu ").concat(goalOf2(sec).toFixed(1), '</div></div>\n      <div style="flex:1;min-width:240px">').concat(st.groups.map((g) => bar(g.name, g.r, g.n)).join(""), "</div></div>");
     } else if (sec === "W") body = "<p>\u0110\xE3 n\u1ED9p: <b>Task 2</b> ".concat(words(m.W.t2 || ""), " t\u1EEB").concat(words(m.W.t2 || "") < 250 ? ' <span class="tag r">thi\u1EBFu so v\u1EDBi 250</span>' : "", " \xB7 <b>Task 1</b> ").concat(words(m.W.t1 || ""), " t\u1EEB").concat(words(m.W.t1 || "") < 120 ? ' <span class="tag r">thi\u1EBFu so v\u1EDBi 120</span>' : "", '.</p><p class="small mute">B\xE0i Vi\u1EBFt \u0111\u01B0\u1EE3c ch\u1EA5m ngay b\xEAn d\u01B0\u1EDBi (m\xE1y ch\u1EA5m nhanh; c\xF3 Claude th\xEC Claude ch\u1EA5m k\u1EF9 th\xEAm). \u0110i\u1EC3m n\xE0y c\u0169ng d\xF9ng cho k\u1EBFt qu\u1EA3 t\u1ED5ng.</p>');
     else body = "<p>\u0110\xE3 xong 3 ph\u1EA7n N\xF3i. B\xE0i n\xF3i \u0111\u01B0\u1EE3c ch\u1EA5m ngay b\xEAn d\u01B0\u1EDBi.</p>";
-    $("#app").innerHTML = '<div class="card"><div class="small mute">THI TH\u1EEC TEST '.concat(m.test, '</div><h1 style="margin:4px 0">\u2705 Xong ph\u1EA7n ').concat(MNAME[sec], "</h1>").concat(body, '\n    <div class="row" style="margin-top:16px">').concat(sec === "L" || sec === "R" ? '<button class="pri big" id="srev">\u{1F4CB} Xem \u0111i\u1EC3m & ph\xE2n t\xEDch l\u1ED7i</button>' : "", '<button class="').concat(sec === "L" || sec === "R" ? "" : "pri big", '" id="snext">\u25B6 ').concat(sec === "S" ? "Xem k\u1EBFt qu\u1EA3 t\u1ED5ng" : "Thi ti\u1EBFp: " + next[0], ' <span class="small" style="font-weight:500">(').concat(next[1], ')</span></button><button class="small" id="sstop">\u23F8 Ngh\u1EC9, thi ti\u1EBFp sau</button></div>\n    <p class="small mute" style="margin-bottom:0">Xem ph\xE2n t\xEDch xong v\u1EABn quay l\u1EA1i \u0111\xE2y \u0111\u1EC3 thi ti\u1EBFp. M\u1ECDi th\u1EE9 \u0111\xE3 \u0111\u01B0\u1EE3c l\u01B0u.</p></div><div id="secgrade"></div>');
+    $("#app").innerHTML = '<div class="card"><div class="small mute">THI TH\u1EEC TEST '.concat(m.test, '</div><h1 style="margin:4px 0">\u2705 Xong ph\u1EA7n ').concat(MNAME[sec], "</h1>").concat(body, '\n    <div class="row" style="margin-top:16px">').concat(sec === "L" || sec === "R" ? '<button class="pri big" id="srev">\u{1F4CB} Xem \u0111i\u1EC3m & ph\xE2n t\xEDch l\u1ED7i</button>' : "", '<button class="').concat(sec === "L" || sec === "R" ? "" : "pri big", '" id="snext">').concat((() => {
+      const ns = nextUndone(m);
+      return ns ? "\u25B6 Thi ti\u1EBFp: ".concat(MNAME[ns]) : "\u{1F3C1} Xem k\u1EBFt qu\u1EA3 t\u1ED5ng c\u1EA3 \u0111\u1EC1";
+    })(), '</button><a class="btn" href="#mock-t').concat(m.test, '">\u{1F4C2} V\u1EC1 \u0111\u1EC1 Test ').concat(m.test, '</a><a class="btn small" href="#mock">\u2190 10 \u0111\u1EC1</a></div>\n    <p class="small mute" style="margin-bottom:0">Xem ph\xE2n t\xEDch xong v\u1EABn quay l\u1EA1i \u0111\xE2y \u0111\u1EC3 thi ti\u1EBFp. M\u1ECDi th\u1EE9 \u0111\xE3 \u0111\u01B0\u1EE3c l\u01B0u.</p></div><div id="secgrade"></div>');
     if (sec === "W" || sec === "S") gradeMockSec(m, sec, $("#secgrade")).catch(() => {
     });
     if ($("#srev")) $("#srev").onclick = () => go2("mrev", { test: "0", part: sec });
-    $("#snext").onclick = () => mockNext2();
-    $("#sstop").onclick = () => {
-      location.hash = "#home";
+    if (sec === "L" || sec === "R") logSec2(m, sec);
+    $("#snext").onclick = () => {
+      const ns = nextUndone(m);
+      if (ns) mStartSec2(m.test, ns, false);
+      else {
+        m.stage = "Send";
+        persist2();
+        mockFinal();
+      }
     };
   }, goalOf2 = function(sec) {
     const p = P();
@@ -2201,7 +2199,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const sc = k === "L" || k === "R" ? m[k] && m[k].score != null && st.done ? " \xB7 " + (+m[k].score).toFixed(1) : "" : "";
       const lab = st.done ? "\u2713".concat(sc) : st.cur && st.has ? "\xB7 \u0111ang l\xE0m (ch\u1EA5m t\u1EA1m)" : st.has ? "\xB7 l\xE0m d\u1EDF" : "\xB7 ch\u01B0a thi";
       return st.done || st.has ? '<a class="btn small'.concat(k === cur ? " pri" : "", '" href="#mrev-t').concat(idx, "-p").concat(k, '">').concat(MNAME[k], " ").concat(lab, "</a>") : '<span class="btn small" style="opacity:.45;cursor:default">'.concat(MNAME[k], " ").concat(lab, "</span>");
-    }).join("")).concat(idx && m.final ? '<a class="btn small'.concat(cur === "F" ? " pri" : "", '" href="#mrev-t').concat(idx, '-pF">T\u1ED5ng</a>') : "", "</div>");
+    }).join("")).concat(idx && m.final || !idx && ["L", "R", "W", "S"].every((k) => secDone(m, k)) ? '<a class="btn small'.concat(cur === "F" ? " pri" : "", '" href="#mrev-t').concat(idx, '-pF">T\u1ED5ng</a>') : "", "</div>");
   }, wsReview2 = function(m, sec, idx) {
     const t = T[m.test - 1];
     const back = idx ? '<a class="btn" href="#mock">\u2190 L\u1ECBch s\u1EED thi th\u1EED</a>' : '<button class="pri" onclick="mockResume()">\u25B6 Thi ti\u1EBFp '.concat(esc(mockStageLabel2(m)), "</button>");
@@ -2234,6 +2232,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           m.grades[k] = g;
           mockSave2();
           draw(g, "");
+          if (st.done) logSec2(m, "W");
         });
       }
     } else {
@@ -2264,6 +2263,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
           m.grades.s = arr;
           mockSave2();
           draw(g, "");
+          if (st.done) logSec2(m, "S");
         });
       }
     }
@@ -2277,6 +2277,12 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return;
     }
     if (sec === "F" && idx) return finalView2(m, true);
+    if (sec === "F") {
+      if (m.final) return finalView2(m, true);
+      if (["L", "R", "W", "S"].every((k) => secDone(m, k))) return mockFinal();
+      go2("mock", { test: String(m.test) });
+      return;
+    }
     if (sec === "W" || sec === "S") return wsReview2(m, sec, idx);
     const d = m[sec];
     if (!d || !d.done && (idx || !(sec === "L" || sec === "R"))) {
@@ -2881,6 +2887,163 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     } catch (e) {
     }
     return '<div class="whybox"><div>\u2705 <b>\u0110\xE1p \xE1n '.concat(k, ":</b> ").concat(md(q.opts[k] || "")).concat(a && a !== k ? " \xB7 anh ch\u1ECDn ".concat(a) : "", "</div>").concat(best ? "<div>\u{1F3AF} <b>C\xE2u li\xEAn quan nh\u1EA5t trong b\xE0i:</b> \u201C".concat(esc(best.t.trim()), "\u201D</div>") : "", "<div>\u{1F4A1} <b>TIP d\u1EA1ng ").concat(esc(ty), ":</b> ").concat(esc(tip0), "</div></div>");
+  }, mGet2 = function(test) {
+    test = +test;
+    if (store.mock && store.mock.test === test) return store.mock;
+    return (store.mockBy || {})[test] || null;
+  }, mActivate2 = function(test) {
+    test = +test;
+    store.mockBy = store.mockBy || {};
+    if (store.mock && store.mock.test === test) return store.mock;
+    if (store.mock) store.mockBy[store.mock.test] = store.mock;
+    store.mock = store.mockBy[test] || null;
+    delete store.mockBy[test];
+    if (!store.mock) mockNew2(test);
+    return store.mock;
+  }, secResetObj2 = function(k) {
+    return k === "L" ? { ans: {}, played: {} } : k === "R" ? { ans: {}, rem: 3600 } : k === "W" ? { rem: 3600, t2: "", t1: "" } : {};
+  }, mStartSec2 = function(test, k, fresh) {
+    const m = mActivate2(test);
+    m.only = k;
+    m.pos = m.pos || {};
+    m.grades = m.grades || {};
+    if (fresh) {
+      m[k] = secResetObj2(k);
+      if (k === "W") {
+        delete m.grades.w1;
+        delete m.grades.w2;
+      }
+      if (k === "S") delete m.grades.s;
+      delete m.final;
+      m.saved = false;
+      m.stage = SEC_START[k];
+      m.pos[k] = SEC_START[k];
+    } else m.stage = secDone(m, k) ? SEC_START[k] : m.pos[k] || SEC_START[k];
+    mockSave2();
+    persist2();
+    window.__MOCKGO = 1;
+    if (location.hash === "#mock") render2();
+    else location.hash = "#mock";
+  }, logSec2 = function(m, k) {
+    if (!m || !m[k] || m[k].logged) return;
+    store.secRes = store.secRes || [];
+    let e = { id: Date.now() + Math.random(), test: m.test, sec: k, ts: Date.now() };
+    if (k === "L" || k === "R") {
+      if (m[k].score == null) return;
+      e = __spreadProps(__spreadValues({}, e), { score: +m[k].score, right: m[k].right, n: k === "L" ? 35 : 40, ans: __spreadValues({}, m[k].ans || {}) });
+    } else if (k === "W") {
+      const g1 = (m.grades || {}).w1, g2 = (m.grades || {}).w2;
+      if (!g1 || !g2) return;
+      e = __spreadProps(__spreadValues({}, e), { score: r05((+g1.band + 2 * +g2.band) / 3), crit: ["tf", "org", "voc", "gra"].reduce((o, c) => (o[c] = r05(((+g1[c] || 0) + 2 * (+g2[c] || 0)) / 3), o), {}), pri: [...g2.priorities || [], ...g1.priorities || []].slice(0, 5) });
+    } else {
+      const gs = (m.grades || {}).s || [];
+      if (gs.filter(Boolean).length < 3) return;
+      e = __spreadProps(__spreadValues({}, e), { score: r05(gs.reduce((a, g) => a + +g.band, 0) / 3), crit: ["gra", "voc", "dis", "len"].reduce((o, c) => (o[c] = r05(gs.reduce((a, g) => a + (+g[c] || 0), 0) / 3), o), {}), pri: gs.flatMap((g) => g.priorities || []).slice(0, 5) });
+    }
+    store.secRes.push(e);
+    m[k].logged = 1;
+    persist2();
+  }, allRes2 = function() {
+    if (!store.secRes) {
+      store.secRes = [];
+      (store.mocks || []).forEach((h) => {
+        ["L", "R"].forEach((k) => {
+          if (h[k] && h[k].done && h[k].score != null) store.secRes.push({ id: h.id + k, test: h.test, sec: k, ts: h.startedAt, score: +h[k].score, right: h[k].right, n: k === "L" ? 35 : 40, ans: h[k].ans || {} });
+        });
+        const f = h.final || {};
+        if (f.W != null) store.secRes.push({ id: h.id + "W", test: h.test, sec: "W", ts: h.startedAt, score: +f.W });
+        if (f.S != null) store.secRes.push({ id: h.id + "S", test: h.test, sec: "S", ts: h.startedAt, score: +f.S });
+      });
+      persist2();
+    }
+    return store.secRes;
+  }, cellOf2 = function(test, k) {
+    const m = mGet2(test);
+    if (m) {
+      const st = mockSecState2(m, k);
+      if (st.done) {
+        const v = k === "L" || k === "R" ? m[k].score : k === "W" && m.grades && m.grades.w1 && m.grades.w2 ? r05((+m.grades.w1.band + 2 * +m.grades.w2.band) / 3) : k === "S" && m.grades && m.grades.s && m.grades.s.filter(Boolean).length === 3 ? r05(m.grades.s.reduce((a, g) => a + +g.band, 0) / 3) : null;
+        return v != null ? scoreTag(v, k) : "\u2713";
+      }
+      if (st.has) return '<span class="tag a">\u0111ang l\xE0m</span>';
+    }
+    const last = allRes2().filter((x) => x.test === +test && x.sec === k).slice(-1)[0];
+    return last ? scoreTag(last.score, k) : '<span class="mute">\u2013</span>';
+  }, MockHome2 = function() {
+    const m = store.mock;
+    const hist = store.mocks || [];
+    const active = m && !["L", "R", "W", "S"].every((k) => secDone(m, k)) && ["L", "R", "W", "S"].some((k) => mockSecState2(m, k).has);
+    $("#app").innerHTML = "".concat(active ? '<div class="card" style="border:2px solid var(--red)"><div class="small mute">\u0110ANG THI D\u1EDE \xB7 l\u01B0u l\xFAc '.concat(new Date(m.upd).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }), '</div><h1 style="margin:4px 0">Thi th\u1EED Test ').concat(m.test, " \u2013 ").concat(esc(mockStageLabel2(m)), '</h1>\n     <div class="row" style="margin-top:10px"><button class="red big" id="mres">\u25B6 Thi ti\u1EBFp</button><a class="btn" href="#mock-t').concat(m.test, '">\u{1F4C2} M\u1EDF \u0111\u1EC1 Test ').concat(m.test, '</a></div>\n     <div style="margin-top:12px"><div class="small" style="font-weight:700;margin-bottom:6px">\u{1F4CA} Xem \u0111i\u1EC3m \xB7 \u0111\xE1p \xE1n \xB7 l\u1EDDi gi\u1EA3i \xB7 TIP t\u1EEBng ph\u1EA7n (k\u1EC3 c\u1EA3 ph\u1EA7n \u0111ang l\xE0m d\u1EDF):</div>').concat(mockTabs2(m, 0, ""), "</div></div>") : "", '\n   <div class="card"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Thi th\u1EED \xB7 10 \u0111\u1EC1</h1><a class="btn pri" href="#tienbo">\u{1F4C8} T\u1ED5ng h\u1EE3p \u0111\xE1nh gi\xE1 & c\u1EA3i thi\u1EC7n</a></div>\n    <p class="mute">B\u1EA5m v\xE0o m\u1ED9t \u0111\u1EC1 \u0111\u1EC3: <b>l\xE0m m\u1EDBi</b>, <b>thi ti\u1EBFp</b> ph\u1EA7n \u0111ang d\u1EDF, <b>xem k\u1EBFt qu\u1EA3</b> t\u1EEBng ph\u1EA7n, ho\u1EB7c <b>thi l\u1EA1i</b> \u0111\u1EC3 c\u1EA3i thi\u1EC7n. C\xF3 th\u1EC3 ch\u1EC9 luy\u1EC7n m\u1ED9t ph\u1EA7n (vd. Nghe) qua nhi\u1EC1u \u0111\u1EC1.</p>\n    <table class="stack mgrid"><thead><tr><th>\u0110\u1EC1</th><th>Nghe</th><th>\u0110\u1ECDc</th><th>Vi\u1EBFt</th><th>N\xF3i</th><th></th></tr></thead><tbody>').concat(T.map((_, i) => {
+      const n = i + 1;
+      return "<tr".concat(active && m.test === n ? ' style="background:var(--red-soft)"' : "", "><td><b>Test ").concat(n, "</b></td>").concat(["L", "R", "W", "S"].map((k) => '<td><a href="#mock-t'.concat(n, '" style="text-decoration:none">').concat(cellOf2(n, k), "</a></td>")).join(""), '<td><a class="btn small" href="#mock-t').concat(n, '">M\u1EDF \u0111\u1EC1 \u2192</a></td></tr>');
+    }).join(""), '</tbody></table>\n    <p class="small mute" style="margin-bottom:0">\u0110i\u1EC3m xanh = \u0111\u1EA1t m\u1EE5c ti\xEAu \xB7 \u0111\u1ECF = ch\u01B0a \u0111\u1EA1t \xB7 \u201C\u0111ang l\xE0m\u201D = c\xF3 ph\u1EA7n d\u1EDF.</p></div>\n   ').concat(hist.length ? '<div class="card"><h2>L\u1ECBch s\u1EED thi tr\u1ECDn \u0111\u1EC1</h2><table class="stack"><thead><tr><th>Ng\xE0y</th><th>\u0110\u1EC1</th><th>Nghe</th><th>\u0110\u1ECDc</th><th>Vi\u1EBFt</th><th>N\xF3i</th><th>T\u1ED5ng</th><th>Xem l\u1EA1i</th></tr></thead><tbody>'.concat(hist.map((h, i) => {
+      const s = h.final || {};
+      const f = (v) => v != null ? (+v).toFixed(1) : "\u2013";
+      return "<tr><td>".concat(new Date(h.startedAt).toLocaleDateString("vi-VN"), "</td><td>Test ").concat(h.test, "</td><td>").concat(f(h.L.score), "</td><td>").concat(f(h.R.score), "</td><td>").concat(f(s.W), "</td><td>").concat(f(s.S), "</td><td><b>").concat(f(s.ov), '</b></td><td class="row" style="gap:4px">').concat(["L", "R", "W", "S"].map((k) => '<a class="btn small" href="#mrev-t'.concat(i + 1, "-p").concat(k, '">').concat(MNAME[k], "</a>")).join(""), '<a class="btn small" href="#mrev-t').concat(i + 1, '-pF">T\u1ED5ng</a></td></tr>');
+    }).join(""), "</tbody></table></div>") : "");
+    if (active) $("#mres").onclick = () => mockRunStage2();
+  }, MockTest2 = function(n) {
+    const m = mGet2(n);
+    const t = T[n - 1];
+    const R = allRes2().filter((x) => x.test === n);
+    const card = (k) => {
+      const st = m ? mockSecState2(m, k) : { done: false, has: false, cur: false };
+      const prev = R.filter((x) => x.sec === k);
+      const info = { L: "35 c\xE2u \xB7 m\u1ED7i \u0111o\u1EA1n nghe 1 l\u1EA7n \xB7 ~40 ph\xFAt", R: "4 b\xE0i \xB7 40 c\xE2u \xB7 60 ph\xFAt", W: "Task 2 (\u2265250 t\u1EEB) r\u1ED3i Task 1 (\u2265120 t\u1EEB) \xB7 60 ph\xFAt", S: "3 ph\u1EA7n \xB7 ~12 ph\xFAt" }[k];
+      const status = st.done ? "\u2705 \u0110\xE3 xong \xB7 ".concat(cellOf2(n, k)) : st.has ? "\u23F8 \u0110ang l\xE0m d\u1EDF".concat(m.stage[0] === k ? " \xB7 " + esc(mockStageLabel2(m)) : "") : "Ch\u01B0a l\xE0m";
+      const btns = st.done ? '<button class="pri" onclick="mView('.concat(n, ",'").concat(k, '\')">\u{1F4CA} Xem k\u1EBFt qu\u1EA3 & \u0111\xE1p \xE1n</button><button onclick="mStart(').concat(n, ",'").concat(k, "',true)\">\u{1F501} Thi l\u1EA1i ph\u1EA7n n\xE0y</button>") : st.has ? '<button class="pri" onclick="mStart('.concat(n, ",'").concat(k, '\',false)">\u25B6 Thi ti\u1EBFp</button><button onclick="mView(').concat(n, ",'").concat(k, '\')">\u{1F4CA} Ch\u1EA5m t\u1EA1m ph\u1EA7n \u0111\xE3 l\xE0m</button><button class="small" onclick="mStart(').concat(n, ",'").concat(k, "',true)\">\u{1F501} L\xE0m l\u1EA1i t\u1EEB \u0111\u1EA7u</button>") : '<button class="pri" onclick="mStart('.concat(n, ",'").concat(k, "',false)\">\u25B6 L\xE0m ph\u1EA7n ").concat(MNAME[k], "</button>");
+      return '<div class="card mtc'.concat(st.done ? " ok" : st.has ? " on" : "", '"><div class="row" style="justify-content:space-between"><h2 style="margin:0">').concat(MNAME[k], "</h2><span>").concat(status, '</span></div><div class="small mute">').concat(info, "</div>\n      ").concat(prev.length ? '<div class="small" style="margin-top:6px">C\xE1c l\u1EA7n \u0111\xE3 thi: '.concat(prev.map((x) => scoreTag(x.score, k)).join(" \u2192 "), "</div>") : "", '<div class="row" style="margin-top:10px;gap:6px">').concat(btns, '</div>\n      <div class="small" style="margin-top:8px">Luy\u1EC7n ').concat(MNAME[k], " \u1EDF \u0111\u1EC1 kh\xE1c: ").concat(T.map((_, i) => i + 1).filter((x) => x !== n).map((x) => '<a href="#mock-t'.concat(x, '">T').concat(x, "</a>")).join(" \xB7 "), "</div></div>");
+    };
+    const nu = m ? nextUndone(m) : "L";
+    $("#app").innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><h1 style="margin:0">Thi th\u1EED \xB7 Test '.concat(n, '</h1><div class="row" style="gap:6px">').concat(testSel("mtn", n), '<a class="btn" href="#mock">\u2190 10 \u0111\u1EC1</a></div></div>\n     <p class="mute" style="margin-bottom:0">L\xE0m t\u1EEBng ph\u1EA7n theo \xFD anh, ho\u1EB7c thi tr\u1ECDn \u0111\u1EC1 theo th\u1EE9 t\u1EF1. M\u1ECDi th\u1EE9 t\u1EF1 l\u01B0u; tho\xE1t ra v\xE0o l\u1EA1i v\u1EABn ti\u1EBFp \u0111\u01B0\u1EE3c.</p>\n     <div class="row" style="margin-top:10px">').concat(nu ? '<button class="red big" onclick="mStart('.concat(n, ",'").concat(nu, "',false)\">\u25B6 ").concat(m && ["L", "R", "W", "S"].some((k) => mockSecState2(m, k).has) ? "Thi ti\u1EBFp ph\u1EA7n c\xF2n l\u1EA1i" : "Thi tr\u1ECDn \u0111\u1EC1", ": ").concat(MNAME[nu], "</button>") : '<button class="pri big" onclick="mView('.concat(n, ",'F')\">\u{1F3C1} Xem k\u1EBFt qu\u1EA3 t\u1ED5ng</button>")).concat(m && ["L", "R", "W", "S"].some((k) => mockSecState2(m, k).has) ? '<button class="small" onclick="mResetAll('.concat(n, ')">\u{1F5D1} L\xE0m l\u1EA1i c\u1EA3 \u0111\u1EC1</button>') : "", '<a class="btn" href="#tienbo">\u{1F4C8} T\u1ED5ng h\u1EE3p ti\u1EBFn b\u1ED9</a></div></div>\n   <div class="grid2">').concat(["L", "R", "W", "S"].map(card).join(""), "</div>");
+    const sel = $("#mtn");
+    if (sel) sel.onchange = () => location.hash = "#mock-t" + sel.value;
+  }, Tienbo2 = function() {
+    [store.mock, ...Object.values(store.mockBy || {})].forEach((m) => m && ["L", "R"].forEach((k) => {
+      if (secDone(m, k)) logSec2(m, k);
+    }));
+    const R = allRes2();
+    const sec = (k) => {
+      const L = R.filter((x) => x.sec === k).sort((a, b) => a.ts - b.ts);
+      const g = goalOf2(k);
+      const done = new Set(L.map((x) => x.test));
+      const untouched = T.map((_, i) => i + 1).filter((n) => !done.has(n) && !(mGet2(n) && mockSecState2(mGet2(n), k).has));
+      if (!L.length) return '<div class="card"><h2>'.concat(MNAME[k], '</h2><p class="mute">Ch\u01B0a c\xF3 l\u1EA7n thi n\xE0o.</p><button class="pri" onclick="mStart(').concat(untouched[0] || 1, ",'").concat(k, "',false)\">\u25B6 L\xE0m ").concat(MNAME[k], " Test ").concat(untouched[0] || 1, "</button></div>");
+      const avg = r05(L.reduce((a, x) => a + x.score, 0) / L.length), last = L[L.length - 1].score, first = L[0].score, best = Math.max(...L.map((x) => x.score));
+      const worst = L.slice().sort((a, b) => a.score - b.score)[0];
+      let types = "";
+      if (k === "L" || k === "R") {
+        const agg = {};
+        L.forEach((x) => {
+          const t = T[x.test - 1];
+          if (!t || !x.ans) return;
+          const key = k === "L" ? t.keyL : t.keyR;
+          const Q = k === "L" ? t.listening : t.reading.flatMap((p) => p.qs);
+          Q.forEach((q) => {
+            const [ty, tip] = (k === "L" ? lqType2 : rqType2)(q);
+            agg[ty] = agg[ty] || { name: ty, tip, r: 0, n: 0 };
+            agg[ty].n++;
+            if (x.ans[q.n] === key[q.n]) agg[ty].r++;
+          });
+        });
+        const arr = Object.values(agg).filter((a) => a.n >= 3).sort((a, b) => a.r / a.n - b.r / b.n);
+        types = arr.length ? "<h3>Theo d\u1EA1ng c\xE2u h\u1ECFi (g\u1ED9p ".concat(L.length, " l\u1EA7n thi)</h3>").concat(arr.map((a) => bar(a.name, a.r, a.n)).join(""), '<ul class="adv">').concat(arr.slice(0, 3).filter((a) => a.r / a.n < 0.7).map((a) => "<li>\u{1F50E} <b>".concat(esc(a.name), "</b> \u0111\xFAng ").concat(Math.round(a.r / a.n * 100), "%. M\u1EB9o: ").concat(esc(a.tip), "</li>")).join(""), "</ul>") : "";
+      } else {
+        const cn = k === "W" ? { tf: "\u0110\xE1p \u1EE9ng \u0111\u1EC1", org: "T\u1ED5 ch\u1EE9c", voc: "T\u1EEB v\u1EF1ng", gra: "Ng\u1EEF ph\xE1p" } : { gra: "Ng\u1EEF ph\xE1p", voc: "T\u1EEB v\u1EF1ng", dis: "Ph\xE1t tri\u1EC3n \xFD", len: "\u0110\u1ED9 d\xE0i" };
+        const C = L.filter((x) => x.crit);
+        if (C.length) {
+          const av = (c) => r05(C.reduce((a, x) => a + (+x.crit[c] || 0), 0) / C.length);
+          const ks = Object.keys(cn).sort((a, b) => av(a) - av(b));
+          types = "<h3>Theo ti\xEAu ch\xED (trung b\xECnh)</h3>".concat(ks.map((c) => '<div class="crit"><span style="flex:0 0 150px">'.concat(cn[c], '</span><span class="minibar"><i style="width:').concat(av(c) * 10, "%;background:").concat(av(c) >= g ? "var(--ok)" : "var(--red)", '"></i></span><b style="flex:0 0 64px;text-align:right">').concat(av(c).toFixed(1), "</b></div>")).join(""), "\n        ").concat((() => {
+            const pr = [...new Set(C.slice(-2).flatMap((x) => x.pri || []))].slice(0, 4);
+            return pr.length ? '<h3>Vi\u1EC7c c\u1EA7n s\u1EEDa (t\u1EEB c\xE1c l\u1EA7n g\u1EA7n nh\u1EA5t)</h3><ul class="adv">'.concat(pr.map((x) => "<li>".concat(esc(x), "</li>")).join(""), "</ul>") : "";
+          })());
+        }
+      }
+      const trend = last > first ? "\u{1F4C8} t\u0103ng ".concat((last - first).toFixed(1), " so v\u1EDBi l\u1EA7n \u0111\u1EA7u") : last < first ? "\u{1F4C9} gi\u1EA3m ".concat((first - last).toFixed(1), " so v\u1EDBi l\u1EA7n \u0111\u1EA7u") : "\u2796 ch\u01B0a \u0111\u1ED5i so v\u1EDBi l\u1EA7n \u0111\u1EA7u";
+      return '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">'.concat(MNAME[k], '</h2><span class="tag ').concat(last >= g ? "g" : "r", '">g\u1EA7n nh\u1EA5t ').concat(last.toFixed(1), " \xB7 m\u1EE5c ti\xEAu ").concat(g.toFixed(1), "</span></div>\n      <p>").concat(L.length, " l\u1EA7n thi \xB7 TB <b>").concat(avg.toFixed(1), "</b> \xB7 cao nh\u1EA5t <b>").concat(best.toFixed(1), "</b> \xB7 ").concat(trend).concat(last < g ? " \xB7 c\u1EA7n th\xEAm <b>".concat((g - last).toFixed(1), "</b> \u0111i\u1EC3m") : " \xB7 \u2705 \u0111\u1EA1t m\u1EE5c ti\xEAu", "</p>\n      <div>").concat(L.map((x) => '<div class="crit" style="gap:10px"><span style="flex:0 0 150px">Test '.concat(x.test, " \xB7 ").concat(new Date(x.ts).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" }), '</span><span class="minibar"><i style="width:').concat(x.score * 10, "%;background:").concat(x.score >= g ? "var(--ok)" : "var(--red)", '"></i></span><b style="flex:0 0 64px;text-align:right">').concat(x.score.toFixed(1), "</b></div>")).join(""), "</div>\n      ").concat(types, '\n      <h3>R\xE8n luy\u1EC7n c\u1EA3i thi\u1EC7n</h3><div class="row" style="gap:6px"><button class="pri" onclick="mStart(').concat(worst.test, ",'").concat(k, "',true)\">\u{1F501} Thi l\u1EA1i ").concat(MNAME[k], " Test ").concat(worst.test, " (\u0111i\u1EC3m th\u1EA5p nh\u1EA5t ").concat(worst.score.toFixed(1), ")</button>").concat(untouched.length ? '<button onclick="mStart('.concat(untouched[0], ",'").concat(k, "',false)\">\u25B6 L\xE0m ").concat(MNAME[k], " \u0111\u1EC1 m\u1EDBi: Test ").concat(untouched[0], "</button>") : "").concat(k === "L" || k === "R" ? '<a class="btn" href="#'.concat(k === "L" ? "listening" : "reading", "-t").concat(worst.test, '-pall">\u{1F4DD} Luy\u1EC7n l\u1EA1i (kh\xF4ng gi\u1EDBi h\u1EA1n th\u1EDDi gian)</a>') : "", "</div></div>");
+    };
+    $("#app").innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><h1 style="margin:0">\u{1F4C8} T\u1ED5ng h\u1EE3p \u0111\xE1nh gi\xE1 & c\u1EA3i thi\u1EC7n</h1><a class="btn" href="#mock">\u2190 Thi th\u1EED 10 \u0111\u1EC1</a></div><p class="mute" style="margin-bottom:0">G\u1ED9p m\u1ECDi l\u1EA7n thi th\u1EED t\u1EEBng ph\u1EA7n (k\u1EC3 c\u1EA3 thi l\u1EA1i). M\u1ED7i k\u1EF9 n\u0103ng: \u0111i\u1EC3m t\u1EEBng l\u1EA7n, xu h\u01B0\u1EDBng, d\u1EA1ng c\xE2u / ti\xEAu ch\xED y\u1EBFu nh\u1EA5t v\xE0 n\xFAt thi l\u1EA1i \u0111\u1EC3 c\u1EA3i thi\u1EC7n.</p></div>'.concat(["L", "R", "W", "S"].map(sec).join(""));
   }, Errors2 = function() {
     const E = store.errors, open = E.filter((e) => e.ok < 2);
     const types = {};
@@ -3046,7 +3209,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const S = (n, t, b) => '<li style="margin-bottom:14px"><b>'.concat(t, '</b><div class="small" style="margin-top:4px">').concat(b, "</div></li>");
     $("#app").innerHTML = '<div class="card" style="max-width:860px"><h1>C\xE0i \u0111\u1EB7t \u0111\u0103ng nh\u1EADp Google</h1>\n  <p class="'.concat(ok ? "" : "bad-note", '">').concat(ok ? "\u2705 Trang \u0111\xE3 c\xF3 c\u1EA5u h\xECnh Firebase \u2013 \u0111\u0103ng nh\u1EADp \u0111ang b\u1EADt." : "Trang ch\u01B0a c\xF3 c\u1EA5u h\xECnh Firebase n\xEAn \u0111ang ch\u1EA1y ch\u1EBF \u0111\u1ED9 kh\xF4ng \u0111\u0103ng nh\u1EADp. L\xE0m 5 ph\u1EA7n d\u01B0\u1EDBi (kho\u1EA3ng 15 ph\xFAt) r\u1ED3i g\u1EEDi \u0111o\u1EA1n c\u1EA5u h\xECnh cho Claude.", "</p>\n  <h2>Ph\u1EA7n A \xB7 T\u1EA1o d\u1EF1 \xE1n Firebase</h2><ol>\n  ").concat(S(1, 'M\u1EDF <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, \u0111\u0103ng nh\u1EADp b\u1EB1ng huy2908@gmail.com', "B\u1EA5m <b>Create a project</b> (ho\u1EB7c <b>Get started by setting up a Firebase project</b>)."), "\n  ").concat(S(2, "\u0110\u1EB7t t\xEAn d\u1EF1 \xE1n: <code>vstep-b4</code> \u2192 Continue", "M\xE0n h\xECnh Google Analytics: <b>t\u1EAFt</b> (kh\xF4ng c\u1EA7n) \u2192 <b>Create project</b> \u2192 ch\u1EDD ~30 gi\xE2y \u2192 <b>Continue</b>."), '\n  </ol><h2>Ph\u1EA7n B \xB7 B\u1EADt \u0111\u0103ng nh\u1EADp Google</h2><ol start="3">\n  ').concat(S(3, "C\u1ED9t tr\xE1i: <b>Build \u2192 Authentication</b> \u2192 <b>Get started</b>", "Tab <b>Sign-in method</b> \u2192 ch\u1ECDn <b>Google</b> \u2192 g\u1EA1t <b>Enable</b> \u2192 \xF4 <i>Support email</i> ch\u1ECDn huy2908@gmail.com \u2192 <b>Save</b>."), "\n  ").concat(S(4, "V\u1EABn trong Authentication: tab <b>Settings</b> \u2192 <b>Authorized domains</b> \u2192 <b>Add domain</b>", "G\xF5 \u0111\xFAng: <code>huy2908-lumos.github.io</code> \u2192 <b>Add</b>. (Kh\xF4ng c\xF3 https://, kh\xF4ng c\xF3 /vstep.)"), '\n  </ol><h2>Ph\u1EA7n C \xB7 T\u1EA1o c\u01A1 s\u1EDF d\u1EEF li\u1EC7u + d\xE1n lu\u1EADt b\u1EA3o m\u1EADt</h2><ol start="5">\n  ').concat(S(5, "C\u1ED9t tr\xE1i: <b>Build \u2192 Firestore Database</b> \u2192 <b>Create database</b>", "Location: ch\u1ECDn <b>asia-southeast1 (Singapore)</b> \u2192 Next \u2192 ch\u1ECDn <b>Start in production mode</b> \u2192 <b>Create</b>."), "\n  ").concat(S(6, "Tab <b>Rules</b>: x\xF3a h\u1EBFt n\u1ED9i dung c\u0169, d\xE1n n\u1ED9i dung file lu\u1EADt \u2192 <b>Publish</b>", 'File lu\u1EADt: <a href="firestore.rules" target="_blank">m\u1EDF firestore.rules</a> \u2192 b\xF4i \u0111en t\u1EA5t c\u1EA3 \u2192 copy \u2192 d\xE1n. Lu\u1EADt n\xE0y cho: anh (admin) duy\u1EC7t ng\u01B0\u1EDDi kh\xE1c; m\u1ED7i ng\u01B0\u1EDDi ch\u1EC9 \u0111\u1ECDc/ghi d\u1EEF li\u1EC7u c\u1EE7a m\xECnh sau khi \u0111\u01B0\u1EE3c duy\u1EC7t.'), '\n  </ol><h2>Ph\u1EA7n D \xB7 L\u1EA5y \u0111o\u1EA1n c\u1EA5u h\xECnh g\u1EEDi Claude</h2><ol start="7">\n  ').concat(S(7, "B\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>\u2699\uFE0F (b\xE1nh r\u0103ng)</b> c\u1EA1nh <i>Project Overview</i> \u2192 <b>Project settings</b>", "Tab <b>General</b> \u2192 k\xE9o xu\u1ED1ng m\u1EE5c <b>Your apps</b> \u2192 b\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>&lt;/&gt;</b> (Web)."), "\n  ").concat(S(8, "App nickname: <code>vstep-web</code> \u2192 <b>Register app</b>", "KH\xD4NG tick \u201CFirebase Hosting\u201D. M\xE0n h\xECnh hi\u1EC7n \u0111o\u1EA1n code c\xF3 <code>const firebaseConfig = { apiKey: \u2026, authDomain: \u2026, projectId: \u2026, \u2026 }</code>."), "\n  ").concat(S(9, "Copy nguy\xEAn kh\u1ED1i <code>{ \u2026 }</code> c\u1EE7a firebaseConfig, d\xE1n v\xE0o khung chat v\u1EDBi Claude", "\u0110o\u1EA1n n\xE0y <b>kh\xF4ng ph\u1EA3i m\u1EADt kh\u1EA9u</b> \u2013 n\xF3 c\xF4ng khai trong m\u1ECDi web d\xF9ng Firebase; b\u1EA3o m\u1EADt n\u1EB1m \u1EDF lu\u1EADt b\u01B0\u1EDBc 6. Claude s\u1EBD g\u1EAFn v\xE0o trang v\xE0 b\xE1o khi xong."), '\n  </ol><h2>Ph\u1EA7n E \xB7 Cho ph\xE9p app \u0111\u1ECDc Gmail (\u0111\u1EC3 t\u1EF1 l\u1EA5y SBD, ph\xF2ng thi, l\u1EC7 ph\xED, k\u1EBFt qu\u1EA3)</h2><ol start="10">\n  ').concat(S(10, 'M\u1EDF <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail API trong Google Cloud</a>', "G\xF3c tr\xEAn ch\u1ECDn \u0111\xFAng d\u1EF1 \xE1n <b>vstep-b4</b> (Firebase t\u1EF1 t\u1EA1o d\u1EF1 \xE1n c\xF9ng t\xEAn) \u2192 b\u1EA5m <b>Enable</b>."), "\n  ").concat(S(11, "V\xE0o <b>Google Auth Platform</b> (t\xEAn c\u0169: <i>OAuth consent screen</i>)", "N\u1EBFu \u0111\u01B0\u1EE3c h\u1ECFi: App name <code>VSTEP B\u1EADc 4</code>, User support email huy2908@gmail.com, Audience <b>External</b>, Contact email huy2908@gmail.com \u2192 Create."), "\n  ").concat(S(12, "M\u1EE5c <b>Audience</b> \u2192 <b>Test users</b> \u2192 <b>Add users</b>", "Th\xEAm <code>huy2908@gmail.com</code> \u2192 Save. (\u0110\u1EC3 \u1EDF ch\u1EBF \u0111\u1ED9 <b>Testing</b>, kh\xF4ng c\u1EA7n \u201CPublish\u201D.)"), "\n  ").concat(S(13, "M\u1EE5c <b>Data access</b> \u2192 <b>Add or remove scopes</b>", "T\xECm <code>gmail.readonly</code> \u2192 tick \u2192 Update \u2192 Save."), "\n  ").concat(S(14, "D\xF9ng th\u1EED", "V\xE0o app \u2192 \u0111\u0103ng nh\u1EADp \u2192 tab <b>K\u1EF3 thi</b> \u2192 <b>\u{1F504} \u0110\u1ED3ng b\u1ED9 t\u1EEB Gmail</b>. Google s\u1EBD c\u1EA3nh b\xE1o \u201C\u1EE9ng d\u1EE5ng ch\u01B0a \u0111\u01B0\u1EE3c x\xE1c minh\u201D v\xEC \u0111\xE2y l\xE0 app ri\xEAng c\u1EE7a anh \u2192 b\u1EA5m <b>N\xE2ng cao \u2192 \u0110i t\u1EDBi\u2026 (kh\xF4ng an to\xE0n)</b> \u2192 tick quy\u1EC1n \u0111\u1ECDc Gmail \u2192 Ti\u1EBFp t\u1EE5c. App ch\u1EC9 <b>\u0111\u1ECDc</b> email c\xF3 ch\u1EEF VSTEP; kh\xF4ng g\u1EEDi, kh\xF4ng x\xF3a; kh\xF4ng l\u01B0u s\u1ED1 CCCD."), "\n  </ol>\n  <h2>Sau khi xong \u2013 m\u1ECDi ng\u01B0\u1EDDi v\xE0o app th\u1EBF n\xE0o?</h2><ol>\n   <li>M\u1EDF link \u2192 m\xE0n h\xECnh \u0111\u1EA7u ti\xEAn l\xE0 <b>\u0110\u0103ng nh\u1EADp b\u1EB1ng Google</b> \u2192 ch\u1ECDn t\xE0i kho\u1EA3n Gmail (kh\xF4ng c\u1EA7n m\u1EADt kh\u1EA9u ri\xEAng; Google nh\u1EDB \u0111\u0103ng nh\u1EADp tr\xEAn m\xE1y).</li>\n   <li><b>Anh (admin)</b>: v\xE0o th\u1EB3ng, h\u1ED3 s\u01A1 v\xE0 l\u1ED9 tr\xECnh c\xF3 s\u1EB5n.</li>\n   <li><b>Ng\u01B0\u1EDDi \u0111\xE3 \u0111\u01B0\u1EE3c duy\u1EC7t</b>: v\xE0o th\u1EB3ng.</li>\n   <li><b>Ng\u01B0\u1EDDi m\u1EDBi</b>: hi\u1EC7n form H\u1ECD t\xEAn \u2013 Ng\xE0y sinh \u2013 Email \u2013 Tr\xECnh \u0111\u1ED9 \u2192 <i>G\u1EEDi y\xEAu c\u1EA7u</i> \u2192 ch\u1EDD. Anh v\xE0o <b>Duy\u1EC7t th\xE0nh vi\xEAn</b> b\u1EA5m Duy\u1EC7t.</li>\n   <li>\u0110\u01B0\u1EE3c duy\u1EC7t, l\u1EA7n \u0111\u1EA7u v\xE0o: m\xE0n h\xECnh h\u1ECFi <b>\u201C\u0110\xE3 t\u1EEBng thi VSTEP ch\u01B0a?\u201D</b> \u2192 \u0111i\u1EC1n \u0111i\u1EC3m (n\u1EBFu c\xF3) \u2192 app t\u1EA1o l\u1ED9 tr\xECnh theo \u0111i\u1EC3m y\u1EBFu.</li></ol></div>");
   };
-  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, packURL = packURL2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, gradeBlock0 = gradeBlock02, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, mockNew = mockNew2, mockSave = mockSave2, mockStageLabel = mockStageLabel2, mockNext = mockNext2, stopMockInt = stopMockInt2, Mock = Mock2, mockRunStage = mockRunStage2, sectionEnd = sectionEnd2, goalOf = goalOf2, sectionStats = sectionStats2, advice = advice2, hl = hl2, bestLine = bestLine2, mockSecState = mockSecState2, mockTabs = mockTabs2, wsReview = wsReview2, MockReview = MockReview2, mockWPrompt = mockWPrompt2, finalView = finalView2, continueCards = continueCards2, scopeQs = scopeQs2, gradeScope = gradeScope2, statsScope = statsScope2, adviceScope = adviceScope2, reviewView = reviewView2, pracSave = pracSave2, pracGrade = pracGrade2, pracEnhance = pracEnhance2, Results = Results2, mdLite = mdLite2, fixPrompt = fixPrompt2, fixCopyBox = fixCopyBox2, Fix = Fix2, ruleErrors = ruleErrors2, b2Set = b2Set2, textStats = textStats2, coverage = coverage2, evSents = evSents2, overlap = overlap2, locateEvidence = locateEvidence2, testOfQ = testOfQ2, hiSyn = hiSyn2, lqBlock = lqBlock2, lSegHTML = lSegHTML2, bindJump = bindJump2, whyOffline = whyOffline2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
+  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, packURL = packURL2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, gradeBlock0 = gradeBlock02, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, mockNew = mockNew2, mockSave = mockSave2, mockStageLabel = mockStageLabel2, mockNext = mockNext2, stopMockInt = stopMockInt2, Mock = Mock2, mockRunStage = mockRunStage2, sectionEnd = sectionEnd2, goalOf = goalOf2, sectionStats = sectionStats2, advice = advice2, hl = hl2, bestLine = bestLine2, mockSecState = mockSecState2, mockTabs = mockTabs2, wsReview = wsReview2, MockReview = MockReview2, mockWPrompt = mockWPrompt2, finalView = finalView2, continueCards = continueCards2, scopeQs = scopeQs2, gradeScope = gradeScope2, statsScope = statsScope2, adviceScope = adviceScope2, reviewView = reviewView2, pracSave = pracSave2, pracGrade = pracGrade2, pracEnhance = pracEnhance2, Results = Results2, mdLite = mdLite2, fixPrompt = fixPrompt2, fixCopyBox = fixCopyBox2, Fix = Fix2, ruleErrors = ruleErrors2, b2Set = b2Set2, textStats = textStats2, coverage = coverage2, evSents = evSents2, overlap = overlap2, locateEvidence = locateEvidence2, testOfQ = testOfQ2, hiSyn = hiSyn2, lqBlock = lqBlock2, lSegHTML = lSegHTML2, bindJump = bindJump2, whyOffline = whyOffline2, mGet = mGet2, mActivate = mActivate2, secResetObj = secResetObj2, mStartSec = mStartSec2, logSec = logSec2, allRes = allRes2, cellOf = cellOf2, MockHome = MockHome2, MockTest = MockTest2, Tienbo = Tienbo2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const md = (s) => esc(s).replace(/\*\*\s*\*\*/g, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(?!\s)(.+?)\*/g, "<i>$1</i>");
@@ -3461,7 +3624,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   let KEYT = [];
   const TW = (id) => +id > 10 ? KEYT[+id - 11] : T[+id - 1];
   const keySel = (id, v) => '<select id="'.concat(id, '">').concat(KEYT.map((k) => '<option value="'.concat(k.id, '" ').concat(+v === k.id ? "selected" : "", ">\u0110\u1EC1 T\u0110 ").concat(k.no, "</option>")).join(""), "</select>");
-  const RNAME = { sua: "S\u1EEDa c\xE2u", kq: "K\u1EBFt qu\u1EA3", mrev: "Ph\xE2n t\xEDch b\xE0i thi", home: "L\u1ED9 tr\xECnh", exam: "K\u1EF3 thi", wkey: "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m", core: "C\u1EA9m nang", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i", wbasic: "N\u1EC1n t\u1EA3ng Task 2", profile: "H\u1ED3 s\u01A1", admin: "Duy\u1EC7t th\xE0nh vi\xEAn", setup: "C\xE0i \u0111\u1EB7t" };
+  const RNAME = { tienbo: "T\u1ED5ng h\u1EE3p ti\u1EBFn b\u1ED9", sua: "S\u1EEDa c\xE2u", kq: "K\u1EBFt qu\u1EA3", mrev: "Ph\xE2n t\xEDch b\xE0i thi", home: "L\u1ED9 tr\xECnh", exam: "K\u1EF3 thi", wkey: "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m", core: "C\u1EA9m nang", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i", wbasic: "N\u1EC1n t\u1EA3ng Task 2", profile: "H\u1ED3 s\u01A1", admin: "Duy\u1EC7t th\xE0nh vi\xEAn", setup: "C\xE0i \u0111\u1EB7t" };
   const SKILL_OF = { writing: "W", speaking: "S", listening: "L", reading: "R", mock: "MOCK" };
   const READ_TASK = (r) => ["errors", "wbasic", "core", "exam", "wkey"].includes(r);
   const allTasks = () => planDays2().flatMap((d) => d.exam ? [] : d.tasks);
@@ -3586,6 +3749,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         draw(m.grades[k], "");
         mockSave2();
       }
+      if (m.W.done) logSec2(m, "W");
     } else {
       const arr = m.grades.s || [];
       for (const k of [1, 2, 3]) {
@@ -3607,6 +3771,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         m.grades.s = arr;
         mockSave2();
       }
+      if (m.S.done) logSec2(m, "S");
     }
     persist2();
   }
@@ -3637,7 +3802,14 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       addAttempt2({ skill: "MOCK", label: "Thi th\u1EED T".concat(m.test, " \u2013 T\u1ED5ng"), score: ov, detail: { L, R, W, S } });
       m.saved = true;
     }
+    logSec2(m, "L");
+    logSec2(m, "R");
+    logSec2(m, "W");
+    logSec2(m, "S");
+    m.stage = "done";
     store.mocks = [m, ...store.mocks || []].slice(0, 20);
+    store.mockBy = store.mockBy || {};
+    store.mockBy[m.test] = JSON.parse(JSON.stringify(m));
     store.mock = null;
     persist2();
     go2("mrev", { test: "1", part: "F" });
@@ -3893,6 +4065,32 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   const matchTok = (a, b) => a === b || a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a));
   let EVID = {};
   const evOf = (test, n) => (EVID[test] || {})[n] || null;
+  const SEC_START = { L: "L", R: "R", W: "W2", S: "S1" };
+  const secDone = (m, k) => !!m && mockSecState2(m, k).done;
+  const nextUndone = (m) => ["L", "R", "W", "S"].find((k) => !secDone(m, k));
+  window.mStart = (t, k, f) => {
+    if (f && mGet2(t) && mockSecState2(mGet2(t), k).has && !confirm("L\xE0m l\u1EA1i ph\u1EA7n ".concat(MNAME[k], " c\u1EE7a Test ").concat(t, " t\u1EEB \u0111\u1EA7u? K\u1EBFt qu\u1EA3 c\u0169 v\u1EABn \u0111\u01B0\u1EE3c gi\u1EEF trong \u201CT\u1ED5ng h\u1EE3p ti\u1EBFn b\u1ED9\u201D."))) return;
+    mStartSec2(t, k, f);
+  };
+  window.mView = (t, k) => {
+    mActivate2(t);
+    persist2();
+    go2("mrev", { test: "0", part: k });
+  };
+  window.mResetAll = (t) => {
+    if (!confirm("L\xE0m l\u1EA1i c\u1EA3 \u0111\u1EC1 Test ".concat(t, "? K\u1EBFt qu\u1EA3 c\u0169 v\u1EABn \u0111\u01B0\u1EE3c gi\u1EEF trong \u201CT\u1ED5ng h\u1EE3p ti\u1EBFn b\u1ED9\u201D."))) return;
+    const m = mActivate2(t);
+    ["L", "R", "W", "S"].forEach((k) => m[k] = secResetObj2(k));
+    m.grades = {};
+    delete m.final;
+    m.saved = false;
+    m.stage = "L";
+    m.pos = {};
+    m.only = null;
+    persist2();
+    render2();
+  };
+  const scoreTag = (v, k) => v == null ? '<span class="mute">\u2013</span>' : '<b style="color:'.concat(v >= goalOf2(k) ? "var(--ok)" : "var(--red)", '">').concat((+v).toFixed(1), "</b>");
   const SPELL = ["environment", "government", "necessary", "advantage", "disadvantage", "beneficial", "convenient", "technology", "opportunity", "development", "knowledge", "achieve", "believe", "receive", "recommend", "accommodation", "responsible", "successful", "communicate", "especially", "definitely", "separate", "business", "interesting", "pollution", "transportation", "traditional", "experience", "their", "which"];
   const norm = (s) => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
   let FB = null, fbUser = null, MEMBER = null;
@@ -3952,7 +4150,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const snap = await ref.get();
       if (snap.exists) {
         const d = snap.data() || {};
-        const merged = { done: __spreadValues(__spreadValues({}, d.done || {}), store.done || {}), cur: store.cur || d.cur || null, last: store.last && (!d.last || store.last.ts > d.last.ts) ? store.last : d.last || null, mock: store.mock && (!d.mock || store.mock.upd >= d.mock.upd) ? store.mock : d.mock || null, mocks: d.mocks && d.mocks.length >= (store.mocks || []).length ? d.mocks : store.mocks || [], checks: d.checks && d.checks.length >= (store.checks || []).length ? d.checks : store.checks || [], results: d.results && d.results.length >= (store.results || []).length ? d.results : store.results || [], prac: __spreadValues(__spreadValues({}, d.prac || {}), store.prac || {}), profile: d.profile || store.profile, attempts: [...d.attempts || []], errors: [...d.errors || []], drafts: __spreadValues(__spreadValues({}, d.drafts || {}), store.drafts || {}), hist: __spreadValues(__spreadValues({}, d.hist || {}), store.hist || {}) };
+        const merged = { done: __spreadValues(__spreadValues({}, d.done || {}), store.done || {}), cur: store.cur || d.cur || null, last: store.last && (!d.last || store.last.ts > d.last.ts) ? store.last : d.last || null, mock: store.mock && (!d.mock || store.mock.upd >= d.mock.upd) ? store.mock : d.mock || null, mocks: d.mocks && d.mocks.length >= (store.mocks || []).length ? d.mocks : store.mocks || [], mockBy: __spreadValues(__spreadValues({}, d.mockBy || {}), store.mockBy || {}), secRes: d.secRes && d.secRes.length >= (store.secRes || []).length ? d.secRes : store.secRes || [], checks: d.checks && d.checks.length >= (store.checks || []).length ? d.checks : store.checks || [], results: d.results && d.results.length >= (store.results || []).length ? d.results : store.results || [], prac: __spreadValues(__spreadValues({}, d.prac || {}), store.prac || {}), profile: d.profile || store.profile, attempts: [...d.attempts || []], errors: [...d.errors || []], drafts: __spreadValues(__spreadValues({}, d.drafts || {}), store.drafts || {}), hist: __spreadValues(__spreadValues({}, d.hist || {}), store.hist || {}) };
         for (const a of store.attempts || []) if (!merged.attempts.some((x) => x.ts === a.ts)) merged.attempts.push(a);
         for (const e of store.errors || []) if (!merged.errors.some((x) => x.id === e.id)) merged.errors.push(e);
         merged.attempts.sort((a, b) => a.ts - b.ts);
