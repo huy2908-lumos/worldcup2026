@@ -106,6 +106,7 @@ details.day{border-top:1px solid var(--line);padding:4px 0}details.day>summary{c
 .rv.bad{border-left:4px solid var(--red)}.trx{max-height:420px;overflow:auto;padding:8px 10px;background:var(--bg);border-radius:10px;line-height:1.6}.trx p{margin:0 0 6px}.trx .mk,.trx mark{background:#fff3a3;color:#111;border-radius:4px}
 ul.adv,ol.adv{padding-left:20px}ul.adv li,ol.adv li{margin-bottom:6px}.cont{margin-bottom:14px;gap:12px}
 .prbar{position:sticky;top:64px;z-index:20;border-left:4px solid var(--ok)}@media(max-width:899px){.prbar{top:110px}}
+.fxmsgs{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}.fxm{padding:10px 12px;border-radius:12px;max-width:88%;line-height:1.5}.fxm.u{align-self:flex-end;background:var(--blue,#2563eb);color:#fff}.fxm.a{align-self:flex-start;background:var(--soft,#f1f5f9)}.fxerr{padding:8px 0;border-bottom:1px solid var(--line,#e5e7eb)}mark.fxe{background:#fde2e2;border-bottom:2px solid var(--red)}mark.fxe sup{color:var(--red);font-weight:700}
 #trabtn{position:absolute;z-index:200;display:none;min-height:40px;padding:0 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #msheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:85;background:rgba(0,0,0,.4);display:none;align-items:flex-end}
 #msheet .sbox{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
@@ -300,9 +301,9 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const m = h.match(/^([a-z]+)(?:-t(\d+))?(?:-p(\w+?))?(?:-(full|step))?$/) || [];
     const r = m[1] || "home";
     if (m[2] || m[3] || m[4]) param = { test: m[2], part: m[3], mode: m[4] };
-    const EXTRA = { kq: Results2, mrev: MockReview2, wbasic: Wbasic2, profile: Profile2, admin: typeof Admin === "function" ? Admin : null, setup: typeof Setup2 === "function" ? Setup2 : null };
+    const EXTRA = { sua: Fix2, kq: Results2, mrev: MockReview2, wbasic: Wbasic2, profile: Profile2, admin: typeof Admin === "function" ? Admin : null, setup: typeof Setup2 === "function" ? Setup2 : null };
     const route = ROUTES.some((x) => x[0] === r) || EXTRA[r] ? r : "home";
-    const SHORT = { kq: "K\u1EBFt qu\u1EA3", core: "C\u1EA9m nang", wkey: "Tr\u1ECDng \u0111i\u1EC3m", exam: "K\u1EF3 thi", home: "L\u1ED9 tr\xECnh", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i" };
+    const SHORT = { sua: "S\u1EEDa c\xE2u", kq: "K\u1EBFt qu\u1EA3", core: "C\u1EA9m nang", wkey: "Tr\u1ECDng \u0111i\u1EC3m", exam: "K\u1EF3 thi", home: "L\u1ED9 tr\xECnh", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i" };
     const NAVH = { listening: "Luy\u1EC7n theo k\u1EF9 n\u0103ng", wkey: "T\xE0i li\u1EC7u \xF4n" };
     $("#nav").innerHTML = ROUTES.map(([k, v]) => "".concat(NAVH[k] ? '<div class="navh desk">'.concat(NAVH[k], "</div>") : "", '<a href="#').concat(k, '" class="').concat(k === route ? "on" : "").concat(NAV_MAIN.includes(k) ? "" : " mx", '" aria-label="').concat(v, '"><svg viewBox="0 0 24 24">').concat(ICON[k], "</svg><span>").concat(SHORT[k], "</span></a>")).join("") + '<a href="javascript:void 0" id="navmore" class="mob'.concat(NAV_MAIN.includes(route) ? "" : " on", '" aria-label="Th\xEAm"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Th\xEAm</span></a>');
     $("#navmore").onclick = () => moreSheet2(route);
@@ -812,7 +813,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         if (e.target === s || e.target.closest("a")) s.style.display = "none";
       };
     }
-    const items = [["kq", "\u{1F5C2}", "K\u1EBFt qu\u1EA3 & ch\u1EA5m \u0111i\u1EC3m"], ["core", "\u{1F9ED}", "C\u1EA9m nang c\u1ED1t l\xF5i"], ["wkey", "\u{1F525}", "15 \u0111\u1EC1 Vi\u1EBFt tr\u1ECDng \u0111i\u1EC3m"], ["wbasic", "\u{1F4D8}", "N\u1EC1n t\u1EA3ng Task 2"], ["exam", "\u{1F4C5}", "K\u1EF3 thi & l\u1ECBch thi"], ["mock", "\u23F1\uFE0F", "Thi th\u1EED tr\u1ECDn \u0111\u1EC1"], ["topics", "\u{1F4DA}", "12 ch\u1EE7 \u0111\u1EC1"], ["errors", "\u{1F4DD}", "S\u1ED5 l\u1ED7i"], ["profile", "\u{1F464}", "H\u1ED3 s\u01A1 & l\u1ED9 tr\xECnh"]].concat(typeof isAdmin === "function" && isAdmin() ? [["admin", "\u2705", "Duy\u1EC7t th\xE0nh vi\xEAn"]] : []);
+    const items = [["sua", "\u270D\uFE0F", "S\u1EEDa c\xE2u & chat"], ["kq", "\u{1F5C2}", "K\u1EBFt qu\u1EA3 & ch\u1EA5m \u0111i\u1EC3m"], ["core", "\u{1F9ED}", "C\u1EA9m nang c\u1ED1t l\xF5i"], ["wkey", "\u{1F525}", "15 \u0111\u1EC1 Vi\u1EBFt tr\u1ECDng \u0111i\u1EC3m"], ["wbasic", "\u{1F4D8}", "N\u1EC1n t\u1EA3ng Task 2"], ["exam", "\u{1F4C5}", "K\u1EF3 thi & l\u1ECBch thi"], ["mock", "\u23F1\uFE0F", "Thi th\u1EED tr\u1ECDn \u0111\u1EC1"], ["topics", "\u{1F4DA}", "12 ch\u1EE7 \u0111\u1EC1"], ["errors", "\u{1F4DD}", "S\u1ED5 l\u1ED7i"], ["profile", "\u{1F464}", "H\u1ED3 s\u01A1 & l\u1ED9 tr\xECnh"]].concat(typeof isAdmin === "function" && isAdmin() ? [["admin", "\u2705", "Duy\u1EC7t th\xE0nh vi\xEAn"]] : []);
     s.innerHTML = '<div class="sbox">'.concat(searchBox2(), '<div class="sgrid">').concat(items.map(([k, i, l]) => '<a href="#'.concat(k, '" class="').concat(k === route ? "on" : "", '"><span style="font-size:26px">').concat(i, "</span><span>").concat(l, "</span></a>")).join(""), "</div>").concat(typeof fbUser !== "undefined" && fbUser ? '<p class="small mute" style="margin:10px 0 0">\u{1F464} '.concat(esc(fbUser.email), ' \xB7 <a href="javascript:void 0" onclick="signOutApp()">\u0110\u0103ng xu\u1EA5t</a></p>') : "", "</div>");
     s.style.display = "flex";
   }, karaoke2 = function(lines, title) {
@@ -2307,6 +2308,148 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const f = h.final || {}, v = (x) => x != null ? (+x).toFixed(1) : "\u2013";
       return "<tr><td>".concat(new Date(h.startedAt).toLocaleDateString("vi-VN"), "</td><td>Test ").concat(h.test, "</td><td>").concat(v(h.L.score), "</td><td>").concat(v(h.R.score), "</td><td>").concat(v(f.W), "</td><td>").concat(v(f.S), "</td><td><b>").concat(v(f.ov), '</b></td><td class="row" style="gap:4px"><a class="btn small" href="#mrev-t').concat(i + 1, '-pL">Nghe</a><a class="btn small" href="#mrev-t').concat(i + 1, '-pR">\u0110\u1ECDc</a><a class="btn small" href="#mrev-t').concat(i + 1, '-pF">T\u1ED5ng</a></td></tr>');
     }).join(""), "</tbody></table></div>") : "", "\n   ").concat(store.mock && (store.mock.L.done || store.mock.R.done) ? '<div class="card"><h2>B\xE0i thi th\u1EED \u0111ang d\u1EDF \xB7 Test '.concat(store.mock.test, '</h2><div class="row">').concat(store.mock.L.done ? '<a class="btn" href="#mrev-t0-pL">\u{1F4CA} Ph\xE2n t\xEDch Nghe</a>' : "").concat(store.mock.R.done ? '<a class="btn" href="#mrev-t0-pR">\u{1F4CA} Ph\xE2n t\xEDch \u0110\u1ECDc</a>' : "", '<a class="btn pri" href="#mock">\u25B6 Thi ti\u1EBFp</a></div></div>') : "", '\n   <div class="card"><h2>Luy\u1EC7n Nghe / \u0110\u1ECDc</h2>').concat(R.length ? '<table class="stack"><thead><tr><th>L\xFAc</th><th>K\u1EF9 n\u0103ng</th><th>\u0110\u1EC1</th><th>Ph\u1EA7n</th><th>K\u1EBFt qu\u1EA3</th><th></th></tr></thead><tbody>'.concat(R.map(row).join(""), "</tbody></table>") : '<p class="mute">Ch\u01B0a c\xF3 l\u1EA7n ch\u1EA5m n\xE0o. V\xE0o Nghe ho\u1EB7c \u0110\u1ECDc, l\xE0m b\xE0i r\u1ED3i b\u1EA5m \u201C\u{1F4CA} Ch\u1EA5m \u0111i\u1EC3m & ph\xE2n t\xEDch\u201D.</p>', "</div>");
+  }, mdLite2 = function(t) {
+    return esc(t || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\n)[-•] (.+)/g, "$1\u2022 $2").replace(/`(.+?)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
+  }, fixPrompt2 = function(text, ctx) {
+    return "You are a meticulous English teacher helping a Vietnamese adult reach VSTEP B2 (B\u1EADc 4). Context: ".concat(FIXCTX[ctx] || FIXCTX.chung, '.\nCheck the learner\'s text below for GRAMMAR, VOCABULARY (word choice, collocation, word form), STYLE/REGISTER, SPELLING, PUNCTUATION and COHERENCE. Be precise: do not "fix" things that are already correct; keep the learner\'s meaning.\nTEXT:\n"""').concat(text, '"""\nReturn JSON:\n{"level":"estimated CEFR of this text e.g. B1","summary":"1-2 sentences in Vietnamese: overall comment",\n"corrected":"the full text with ONLY necessary corrections (minimal edits)",\n"upgraded":"the same ideas rewritten at a strong B2 level for VSTEP (natural, not overly complex)",\n"errors":[{"wrong":"exact wrong fragment from the text","right":"corrected fragment","type":"one of: Ng\u1EEF ph\xE1p | T\u1EEB v\u1EF1ng | Collocation | Phong c\xE1ch | Ch\xEDnh t\u1EA3 | D\u1EA5u c\xE2u | M\u1EA1ch l\u1EA1c","why":"short explanation in Vietnamese, include the rule/structure"}],\n"structures":[{"name":"a useful B2 structure (Vietnamese name + English pattern)","example":"an example sentence applying it to this content"}],\n"vocab":[{"word":"better word/phrase used in upgraded","vi":"ngh\u0129a ti\u1EBFng Vi\u1EC7t"}]}\nGive up to 12 errors, 2-3 structures, 3-6 vocab items. If the text has no errors, return an empty errors array and say so in summary.');
+  }, fixCopyBox2 = function(prompt) {
+    return '<div class="small mute" style="margin-top:6px">Ch\u01B0a g\u1ECDi \u0111\u01B0\u1EE3c Claude trong app. Anh c\xF3 th\u1EC3 b\u1EA5m <b>Copy l\u1EC7nh</b> r\u1ED3i d\xE1n v\xE0o Claude \u0111\u1EC3 \u0111\u01B0\u1EE3c s\u1EEDa.</div><button class="small" onclick="navigator.clipboard.writeText('.concat(esc(JSON.stringify(prompt)), ").then(()=>toast('\u0110\xE3 copy \u2013 d\xE1n v\xE0o Claude'))\">\u{1F4CB} Copy l\u1EC7nh</button>");
+  }, Fix2 = function() {
+    const p = param;
+    store.checks = store.checks || [];
+    const C = store.checks;
+    let cur = p.test ? C.find((c) => String(c.id) === String(p.test)) : null;
+    const ctx0 = cur && cur.ctx || store.fixctx || "chung";
+    $("#app").innerHTML = '<div class="card"><h1>\u270D\uFE0F S\u1EEDa c\xE2u \u2013 ng\u1EEF ph\xE1p \xB7 t\u1EEB v\u1EF1ng \xB7 phong c\xE1ch</h1>\n   <p class="mute">D\xE1n m\u1ED9t c\xE2u ho\u1EB7c m\u1ED9t \u0111o\u1EA1n (th\u01B0, lu\u1EADn, c\xE2u tr\u1EA3 l\u1EDDi n\xF3i). App ch\u1EC9 ra t\u1EEBng l\u1ED7i, gi\u1EA3i th\xEDch b\u1EB1ng ti\u1EBFng Vi\u1EC7t, \u0111\u01B0a b\u1EA3n s\u1EEDa v\xE0 b\u1EA3n n\xE2ng l\xEAn B2. Sau \u0111\xF3 anh <b>chat h\u1ECFi th\xEAm</b> ngay b\xEAn d\u01B0\u1EDBi.</p>\n   <div class="row" style="gap:6px;margin-bottom:8px">'.concat(Object.entries({ chung: "C\xE2u th\u01B0\u1EDDng", thu: "Vi\u1EBFt th\u01B0", luan: "Vi\u1EBFt lu\u1EADn", noi: "B\xE0i n\xF3i" }).map(([k, v]) => '<button class="small fxctx'.concat(k === ctx0 ? " pri" : "", '" data-k="').concat(k, '">').concat(v, "</button>")).join(""), '</div>\n   <textarea id="fxin" spellcheck="false" style="min-height:120px" placeholder="VD: In my opinion, I think the goverment should to invest more money for public transport because it help reduce traffic jam.">').concat(esc(cur ? cur.text : store.fixdraft || ""), '</textarea>\n   <div class="row" style="margin-top:8px;justify-content:space-between"><div class="row" style="gap:6px"><button class="pri" id="fxgo">\u{1F50D} Ki\u1EC3m tra & s\u1EEDa</button><button id="fxnew" class="small">\uFF0B C\xE2u m\u1EDBi</button></div><span class="small mute" id="fxwc"></span></div><div id="fxst" class="small"></div></div>\n   <div id="fxout"></div>\n   <div class="card" id="fxchat"><h2>\u{1F4AC} Trao \u0111\u1ED5i</h2><p class="small mute" style="margin-top:-4px">H\u1ECFi b\u1EA5t c\u1EE9 g\xEC v\u1EC1 c\xE2u n\xE0y: v\xEC sao sai, c\xE1ch n\xF3i kh\xE1c, \u0111\u1EB7t th\xEAm v\xED d\u1EE5, vi\u1EBFt l\u1EA1i trang tr\u1ECDng h\u01A1n\u2026 (c\xF3 th\u1EC3 chat c\u1EA3 khi ch\u01B0a b\u1EA5m ki\u1EC3m tra)</p>\n    <div id="fxmsgs" class="fxmsgs"></div>\n    <div class="row" style="gap:6px;margin:8px 0">').concat(["V\xEC sao c\xE2u n\xE0y sai?", "Cho 3 c\xE2u v\xED d\u1EE5 d\xF9ng c\u1EA5u tr\xFAc n\xE0y", "Vi\u1EBFt l\u1EA1i trang tr\u1ECDng h\u01A1n", "C\xE1ch n\xF3i kh\xE1c cho \xFD n\xE0y", "T\xF4i s\u1EEDa l\u1EA1i r\u1ED3i, ki\u1EC3m tra gi\xFAp"].map((q) => '<button class="small fxq">'.concat(q, "</button>")).join(""), '</div>\n    <div class="row" style="flex-wrap:nowrap;gap:6px"><textarea id="fxmsg" rows="2" style="min-height:48px" placeholder="Nh\u1EADp c\xE2u h\u1ECFi (ti\u1EBFng Vi\u1EC7t ho\u1EB7c Anh)\u2026"></textarea><button class="pri" id="fxsend" style="flex:none">G\u1EEDi</button></div></div>\n   ').concat(C.length ? '<div class="card"><h2>\u{1F558} C\xE2u \u0111\xE3 s\u1EEDa</h2><table class="stack"><thead><tr><th>L\xFAc</th><th>C\xE2u</th><th>L\u1ED7i</th><th></th></tr></thead><tbody>'.concat(C.slice(0, 30).map((c) => "<tr><td>".concat(new Date(c.id).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }), "</td><td>").concat(esc(c.text.slice(0, 90))).concat(c.text.length > 90 ? "\u2026" : "", "</td><td>").concat(c.res ? (c.res.errors || []).length : "\u2013", '</td><td><a class="btn small" href="#sua-t').concat(c.id, '">M\u1EDF</a></td></tr>')).join(""), "</tbody></table></div>") : "");
+    let ctx = ctx0;
+    const ta = $("#fxin");
+    const wc = () => {
+      $("#fxwc").textContent = words(ta.value) + " t\u1EEB";
+    };
+    wc();
+    ta.oninput = () => {
+      wc();
+      if (!cur) {
+        store.fixdraft = ta.value;
+        try {
+          localStorage.setItem("vstep4", JSON.stringify(store));
+        } catch (e) {
+        }
+      }
+    };
+    document.querySelectorAll(".fxctx").forEach((b) => b.onclick = () => {
+      ctx = b.dataset.k;
+      store.fixctx = ctx;
+      document.querySelectorAll(".fxctx").forEach((x) => x.classList.toggle("pri", x === b));
+    });
+    $("#fxnew").onclick = () => {
+      store.fixdraft = "";
+      persist2();
+      location.hash = "#sua";
+    };
+    const showRes = () => {
+      const o = $("#fxout");
+      if (!cur || !cur.res) {
+        o.innerHTML = "";
+        return;
+      }
+      const r = cur.res;
+      let hlText = esc(cur.text);
+      (r.errors || []).forEach((e, i) => {
+        if (!e.wrong) return;
+        const w = esc(e.wrong);
+        const j = hlText.indexOf(w);
+        if (j >= 0) hlText = hlText.slice(0, j) + '<mark class="fxe" title="'.concat(esc(e.right), '">').concat(w, "<sup>").concat(i + 1, "</sup></mark>") + hlText.slice(j + w.length);
+      });
+      o.innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">K\u1EBFt qu\u1EA3</h2><span class="tag '.concat((r.errors || []).length ? "r" : "g", '">').concat((r.errors || []).length, " l\u1ED7i \xB7 tr\xECnh \u0111\u1ED9 \u01B0\u1EDBc t\xEDnh ").concat(esc(r.level || "?"), "</span></div>\n      <p>").concat(esc(r.summary || ""), '</p>\n      <div class="grid2"><div><h3>C\xE2u c\u1EE7a anh</h3><div class="trx" style="max-height:none">').concat(hlText, '</div></div>\n       <div><h3>\u2705 B\u1EA3n s\u1EEDa (t\u1ED1i thi\u1EC3u) <button class="small" data-say="c">\u{1F50A}</button> <button class="small" data-cp="corrected">\u{1F4CB}</button></h3><div class="trx" style="max-height:none">').concat(esc(r.corrected || ""), '</div></div></div>\n      <h3>\u2B50 B\u1EA3n n\xE2ng l\xEAn B2 <button class="small" data-say="u">\u{1F50A}</button> <button class="small" data-cp="upgraded">\u{1F4CB}</button></h3><div class="trx" style="max-height:none;border-left:4px solid var(--ok)">').concat(esc(r.upgraded || ""), "</div>\n      ").concat((r.errors || []).length ? '<h3>L\u1ED7i chi ti\u1EBFt</h3><div class="fxerrs">'.concat(r.errors.map((e, i) => '<div class="fxerr"><span class="tag '.concat(FIXTYPE[e.type] || "b", '">').concat(esc(e.type || "L\u1ED7i"), "</span> <b>").concat(i + 1, '.</b> <s style="color:var(--red)">').concat(esc(e.wrong), '</s> \u2192 <b style="color:var(--ok)">').concat(esc(e.right), '</b><div class="small">').concat(esc(e.why || ""), '</div><button class="small fxask" data-i="').concat(i, '">\u{1F4AC} H\u1ECFi th\xEAm l\u1ED7i n\xE0y</button></div>')).join(""), '</div>\n        <div class="row" style="margin-top:8px"><button id="fxsave">\u{1F4D5} L\u01B0u ').concat(r.errors.length, ' l\u1ED7i v\xE0o S\u1ED5 l\u1ED7i</button><a class="btn small" href="#errors">M\u1EDF S\u1ED5 l\u1ED7i</a></div>') : "", "\n      ").concat((r.structures || []).length ? "<h3>C\u1EA5u tr\xFAc B2 n\xEAn d\xF9ng</h3><ul>".concat(r.structures.map((s) => "<li><b>".concat(esc(s.name), "</b><br><i>").concat(esc(s.example), "</i></li>")).join(""), "</ul>") : "", "\n      ").concat((r.vocab || []).length ? '<h3>T\u1EEB v\u1EF1ng n\xE2ng c\u1EA5p</h3><div class="row" style="gap:6px">'.concat(r.vocab.map((v) => '<span class="tag b" style="cursor:pointer" data-w="'.concat(esc(v.word), '">\u{1F50A} ').concat(esc(v.word), " \xB7 ").concat(esc(v.vi || ""), "</span>")).join(""), "</div>") : "", "</div>");
+      o.querySelectorAll("[data-say]").forEach((b) => b.onclick = () => speakLines([{ t: b.dataset.say === "c" ? r.corrected : r.upgraded }]));
+      o.querySelectorAll("[data-cp]").forEach((b) => b.onclick = () => navigator.clipboard.writeText(r[b.dataset.cp] || "").then(() => toast2("\u0110\xE3 copy")));
+      o.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => sayUS(b.dataset.w));
+      o.querySelectorAll(".fxask").forEach((b) => b.onclick = () => {
+        const e = r.errors[+b.dataset.i];
+        $("#fxmsg").value = 'Gi\u1EA3i th\xEDch k\u1EF9 h\u01A1n l\u1ED7i "'.concat(e.wrong, '" \u2192 "').concat(e.right, '" v\xE0 cho 3 v\xED d\u1EE5 \u0111\xFAng.');
+        send();
+      });
+      const sv = $("#fxsave");
+      if (sv) sv.onclick = () => {
+        const n = addErrors2(r.errors, "W", "S\u1EEDa c\xE2u");
+        sv.disabled = true;
+        sv.textContent = n ? "\u0110\xE3 l\u01B0u ".concat(n, " l\u1ED7i m\u1EDBi") : "C\xE1c l\u1ED7i n\xE0y \u0111\xE3 c\xF3 trong S\u1ED5 l\u1ED7i";
+      };
+    };
+    const chat = () => cur ? cur.chat = cur.chat || [] : Fix2.tmp = Fix2.tmp || [];
+    const showChat = () => {
+      const m = chat();
+      $("#fxmsgs").innerHTML = m.length ? m.map((x) => '<div class="fxm '.concat(x.r, '">').concat(x.r === "u" ? esc(x.t).replace(/\n/g, "<br>") : mdLite2(x.t), "</div>")).join("") : '<div class="small mute">Ch\u01B0a c\xF3 tin nh\u1EAFn.</div>';
+      const b = $("#fxmsgs");
+      b.scrollTop = b.scrollHeight;
+    };
+    const send = async () => {
+      const q = $("#fxmsg").value.trim();
+      if (!q) return;
+      const m = chat();
+      m.push({ r: "u", t: q });
+      $("#fxmsg").value = "";
+      m.push({ r: "a", t: "\u2026\u0111ang tr\u1EA3 l\u1EDDi" });
+      showChat();
+      const text = ta.value.trim();
+      const hist = m.slice(0, -2).slice(-10).map((x) => (x.r === "u" ? "Learner: " : "Tutor: ") + x.t).join("\n");
+      const prompt = "You are a friendly, precise English tutor for a Vietnamese adult preparing for VSTEP B2 (exam on 06/12/2026). Answer in Vietnamese (English examples in **bold**), concise, practical, max ~180 words, use short bullet points when useful.\n".concat(text ? 'The learner\'s text:\n"""'.concat(text, '"""\n') : "").concat(cur && cur.res ? "Your earlier correction: ".concat(cur.res.corrected, "\nErrors found: ").concat((cur.res.errors || []).map((e) => e.wrong + " -> " + e.right).join("; "), "\n") : "").concat(hist ? "Conversation so far:\n".concat(hist, "\n") : "", "Learner's new message: ").concat(q);
+      try {
+        const a = await askText(prompt);
+        m[m.length - 1] = { r: "a", t: a };
+      } catch (e) {
+        m[m.length - 1] = { r: "a", t: "\u26A0\uFE0F " + (e && e.message || "Ch\u01B0a g\u1ECDi \u0111\u01B0\u1EE3c Claude.") };
+        showChat();
+        $("#fxmsgs").insertAdjacentHTML("beforeend", fixCopyBox2(prompt));
+        return;
+      }
+      if (cur) persist2();
+      showChat();
+    };
+    $("#fxsend").onclick = send;
+    $("#fxmsg").onkeydown = (e) => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        send();
+      }
+    };
+    document.querySelectorAll(".fxq").forEach((b) => b.onclick = () => {
+      $("#fxmsg").value = b.textContent;
+      send();
+    });
+    $("#fxgo").onclick = async () => {
+      const text = ta.value.trim();
+      if (!text) {
+        $("#fxst").textContent = "Anh nh\u1EADp c\xE2u tr\u01B0\u1EDBc nh\xE9.";
+        return;
+      }
+      $("#fxgo").disabled = true;
+      $("#fxst").textContent = "\u23F3 \u0110ang ki\u1EC3m tra\u2026";
+      const prompt = fixPrompt2(text, ctx);
+      try {
+        const res = await askJSON(prompt);
+        if (cur && cur.text === text && cur.ctx === ctx) {
+          cur.res = res;
+        } else {
+          cur = { id: Date.now(), text, ctx, res, chat: Fix2.tmp || [] };
+          Fix2.tmp = null;
+          C.unshift(cur);
+          store.checks = C.slice(0, 100);
+        }
+        store.fixdraft = "";
+        persist2();
+        $("#fxst").textContent = "";
+        if (!location.hash.endsWith("t" + cur.id)) history.replaceState(null, "", "#sua-t" + cur.id);
+        showRes();
+        $("#fxout").scrollIntoView({ behavior: "smooth" });
+      } catch (e) {
+        $("#fxst").innerHTML = "\u26A0\uFE0F " + esc(e && e.message || "L\u1ED7i") + fixCopyBox2(prompt);
+      }
+      $("#fxgo").disabled = false;
+    };
+    showRes();
+    showChat();
   }, Errors2 = function() {
     const E = store.errors, open = E.filter((e) => e.ok < 2);
     const types = {};
@@ -2472,7 +2615,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const S = (n, t, b) => '<li style="margin-bottom:14px"><b>'.concat(t, '</b><div class="small" style="margin-top:4px">').concat(b, "</div></li>");
     $("#app").innerHTML = '<div class="card" style="max-width:860px"><h1>C\xE0i \u0111\u1EB7t \u0111\u0103ng nh\u1EADp Google</h1>\n  <p class="'.concat(ok ? "" : "bad-note", '">').concat(ok ? "\u2705 Trang \u0111\xE3 c\xF3 c\u1EA5u h\xECnh Firebase \u2013 \u0111\u0103ng nh\u1EADp \u0111ang b\u1EADt." : "Trang ch\u01B0a c\xF3 c\u1EA5u h\xECnh Firebase n\xEAn \u0111ang ch\u1EA1y ch\u1EBF \u0111\u1ED9 kh\xF4ng \u0111\u0103ng nh\u1EADp. L\xE0m 5 ph\u1EA7n d\u01B0\u1EDBi (kho\u1EA3ng 15 ph\xFAt) r\u1ED3i g\u1EEDi \u0111o\u1EA1n c\u1EA5u h\xECnh cho Claude.", "</p>\n  <h2>Ph\u1EA7n A \xB7 T\u1EA1o d\u1EF1 \xE1n Firebase</h2><ol>\n  ").concat(S(1, 'M\u1EDF <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, \u0111\u0103ng nh\u1EADp b\u1EB1ng huy2908@gmail.com', "B\u1EA5m <b>Create a project</b> (ho\u1EB7c <b>Get started by setting up a Firebase project</b>)."), "\n  ").concat(S(2, "\u0110\u1EB7t t\xEAn d\u1EF1 \xE1n: <code>vstep-b4</code> \u2192 Continue", "M\xE0n h\xECnh Google Analytics: <b>t\u1EAFt</b> (kh\xF4ng c\u1EA7n) \u2192 <b>Create project</b> \u2192 ch\u1EDD ~30 gi\xE2y \u2192 <b>Continue</b>."), '\n  </ol><h2>Ph\u1EA7n B \xB7 B\u1EADt \u0111\u0103ng nh\u1EADp Google</h2><ol start="3">\n  ').concat(S(3, "C\u1ED9t tr\xE1i: <b>Build \u2192 Authentication</b> \u2192 <b>Get started</b>", "Tab <b>Sign-in method</b> \u2192 ch\u1ECDn <b>Google</b> \u2192 g\u1EA1t <b>Enable</b> \u2192 \xF4 <i>Support email</i> ch\u1ECDn huy2908@gmail.com \u2192 <b>Save</b>."), "\n  ").concat(S(4, "V\u1EABn trong Authentication: tab <b>Settings</b> \u2192 <b>Authorized domains</b> \u2192 <b>Add domain</b>", "G\xF5 \u0111\xFAng: <code>huy2908-lumos.github.io</code> \u2192 <b>Add</b>. (Kh\xF4ng c\xF3 https://, kh\xF4ng c\xF3 /vstep.)"), '\n  </ol><h2>Ph\u1EA7n C \xB7 T\u1EA1o c\u01A1 s\u1EDF d\u1EEF li\u1EC7u + d\xE1n lu\u1EADt b\u1EA3o m\u1EADt</h2><ol start="5">\n  ').concat(S(5, "C\u1ED9t tr\xE1i: <b>Build \u2192 Firestore Database</b> \u2192 <b>Create database</b>", "Location: ch\u1ECDn <b>asia-southeast1 (Singapore)</b> \u2192 Next \u2192 ch\u1ECDn <b>Start in production mode</b> \u2192 <b>Create</b>."), "\n  ").concat(S(6, "Tab <b>Rules</b>: x\xF3a h\u1EBFt n\u1ED9i dung c\u0169, d\xE1n n\u1ED9i dung file lu\u1EADt \u2192 <b>Publish</b>", 'File lu\u1EADt: <a href="firestore.rules" target="_blank">m\u1EDF firestore.rules</a> \u2192 b\xF4i \u0111en t\u1EA5t c\u1EA3 \u2192 copy \u2192 d\xE1n. Lu\u1EADt n\xE0y cho: anh (admin) duy\u1EC7t ng\u01B0\u1EDDi kh\xE1c; m\u1ED7i ng\u01B0\u1EDDi ch\u1EC9 \u0111\u1ECDc/ghi d\u1EEF li\u1EC7u c\u1EE7a m\xECnh sau khi \u0111\u01B0\u1EE3c duy\u1EC7t.'), '\n  </ol><h2>Ph\u1EA7n D \xB7 L\u1EA5y \u0111o\u1EA1n c\u1EA5u h\xECnh g\u1EEDi Claude</h2><ol start="7">\n  ').concat(S(7, "B\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>\u2699\uFE0F (b\xE1nh r\u0103ng)</b> c\u1EA1nh <i>Project Overview</i> \u2192 <b>Project settings</b>", "Tab <b>General</b> \u2192 k\xE9o xu\u1ED1ng m\u1EE5c <b>Your apps</b> \u2192 b\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>&lt;/&gt;</b> (Web)."), "\n  ").concat(S(8, "App nickname: <code>vstep-web</code> \u2192 <b>Register app</b>", "KH\xD4NG tick \u201CFirebase Hosting\u201D. M\xE0n h\xECnh hi\u1EC7n \u0111o\u1EA1n code c\xF3 <code>const firebaseConfig = { apiKey: \u2026, authDomain: \u2026, projectId: \u2026, \u2026 }</code>."), "\n  ").concat(S(9, "Copy nguy\xEAn kh\u1ED1i <code>{ \u2026 }</code> c\u1EE7a firebaseConfig, d\xE1n v\xE0o khung chat v\u1EDBi Claude", "\u0110o\u1EA1n n\xE0y <b>kh\xF4ng ph\u1EA3i m\u1EADt kh\u1EA9u</b> \u2013 n\xF3 c\xF4ng khai trong m\u1ECDi web d\xF9ng Firebase; b\u1EA3o m\u1EADt n\u1EB1m \u1EDF lu\u1EADt b\u01B0\u1EDBc 6. Claude s\u1EBD g\u1EAFn v\xE0o trang v\xE0 b\xE1o khi xong."), '\n  </ol><h2>Ph\u1EA7n E \xB7 Cho ph\xE9p app \u0111\u1ECDc Gmail (\u0111\u1EC3 t\u1EF1 l\u1EA5y SBD, ph\xF2ng thi, l\u1EC7 ph\xED, k\u1EBFt qu\u1EA3)</h2><ol start="10">\n  ').concat(S(10, 'M\u1EDF <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail API trong Google Cloud</a>', "G\xF3c tr\xEAn ch\u1ECDn \u0111\xFAng d\u1EF1 \xE1n <b>vstep-b4</b> (Firebase t\u1EF1 t\u1EA1o d\u1EF1 \xE1n c\xF9ng t\xEAn) \u2192 b\u1EA5m <b>Enable</b>."), "\n  ").concat(S(11, "V\xE0o <b>Google Auth Platform</b> (t\xEAn c\u0169: <i>OAuth consent screen</i>)", "N\u1EBFu \u0111\u01B0\u1EE3c h\u1ECFi: App name <code>VSTEP B\u1EADc 4</code>, User support email huy2908@gmail.com, Audience <b>External</b>, Contact email huy2908@gmail.com \u2192 Create."), "\n  ").concat(S(12, "M\u1EE5c <b>Audience</b> \u2192 <b>Test users</b> \u2192 <b>Add users</b>", "Th\xEAm <code>huy2908@gmail.com</code> \u2192 Save. (\u0110\u1EC3 \u1EDF ch\u1EBF \u0111\u1ED9 <b>Testing</b>, kh\xF4ng c\u1EA7n \u201CPublish\u201D.)"), "\n  ").concat(S(13, "M\u1EE5c <b>Data access</b> \u2192 <b>Add or remove scopes</b>", "T\xECm <code>gmail.readonly</code> \u2192 tick \u2192 Update \u2192 Save."), "\n  ").concat(S(14, "D\xF9ng th\u1EED", "V\xE0o app \u2192 \u0111\u0103ng nh\u1EADp \u2192 tab <b>K\u1EF3 thi</b> \u2192 <b>\u{1F504} \u0110\u1ED3ng b\u1ED9 t\u1EEB Gmail</b>. Google s\u1EBD c\u1EA3nh b\xE1o \u201C\u1EE9ng d\u1EE5ng ch\u01B0a \u0111\u01B0\u1EE3c x\xE1c minh\u201D v\xEC \u0111\xE2y l\xE0 app ri\xEAng c\u1EE7a anh \u2192 b\u1EA5m <b>N\xE2ng cao \u2192 \u0110i t\u1EDBi\u2026 (kh\xF4ng an to\xE0n)</b> \u2192 tick quy\u1EC1n \u0111\u1ECDc Gmail \u2192 Ti\u1EBFp t\u1EE5c. App ch\u1EC9 <b>\u0111\u1ECDc</b> email c\xF3 ch\u1EEF VSTEP; kh\xF4ng g\u1EEDi, kh\xF4ng x\xF3a; kh\xF4ng l\u01B0u s\u1ED1 CCCD."), "\n  </ol>\n  <h2>Sau khi xong \u2013 m\u1ECDi ng\u01B0\u1EDDi v\xE0o app th\u1EBF n\xE0o?</h2><ol>\n   <li>M\u1EDF link \u2192 m\xE0n h\xECnh \u0111\u1EA7u ti\xEAn l\xE0 <b>\u0110\u0103ng nh\u1EADp b\u1EB1ng Google</b> \u2192 ch\u1ECDn t\xE0i kho\u1EA3n Gmail (kh\xF4ng c\u1EA7n m\u1EADt kh\u1EA9u ri\xEAng; Google nh\u1EDB \u0111\u0103ng nh\u1EADp tr\xEAn m\xE1y).</li>\n   <li><b>Anh (admin)</b>: v\xE0o th\u1EB3ng, h\u1ED3 s\u01A1 v\xE0 l\u1ED9 tr\xECnh c\xF3 s\u1EB5n.</li>\n   <li><b>Ng\u01B0\u1EDDi \u0111\xE3 \u0111\u01B0\u1EE3c duy\u1EC7t</b>: v\xE0o th\u1EB3ng.</li>\n   <li><b>Ng\u01B0\u1EDDi m\u1EDBi</b>: hi\u1EC7n form H\u1ECD t\xEAn \u2013 Ng\xE0y sinh \u2013 Email \u2013 Tr\xECnh \u0111\u1ED9 \u2192 <i>G\u1EEDi y\xEAu c\u1EA7u</i> \u2192 ch\u1EDD. Anh v\xE0o <b>Duy\u1EC7t th\xE0nh vi\xEAn</b> b\u1EA5m Duy\u1EC7t.</li>\n   <li>\u0110\u01B0\u1EE3c duy\u1EC7t, l\u1EA7n \u0111\u1EA7u v\xE0o: m\xE0n h\xECnh h\u1ECFi <b>\u201C\u0110\xE3 t\u1EEBng thi VSTEP ch\u01B0a?\u201D</b> \u2192 \u0111i\u1EC1n \u0111i\u1EC3m (n\u1EBFu c\xF3) \u2192 app t\u1EA1o l\u1ED9 tr\xECnh theo \u0111i\u1EC3m y\u1EBFu.</li></ol></div>");
   };
-  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, mockNew = mockNew2, mockSave = mockSave2, mockStageLabel = mockStageLabel2, mockNext = mockNext2, stopMockInt = stopMockInt2, Mock = Mock2, mockRunStage = mockRunStage2, sectionEnd = sectionEnd2, goalOf = goalOf2, sectionStats = sectionStats2, advice = advice2, hl = hl2, bestLine = bestLine2, MockReview = MockReview2, finalView = finalView2, continueCards = continueCards2, scopeQs = scopeQs2, gradeScope = gradeScope2, statsScope = statsScope2, adviceScope = adviceScope2, reviewView = reviewView2, pracSave = pracSave2, pracGrade = pracGrade2, pracEnhance = pracEnhance2, Results = Results2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
+  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, mockNew = mockNew2, mockSave = mockSave2, mockStageLabel = mockStageLabel2, mockNext = mockNext2, stopMockInt = stopMockInt2, Mock = Mock2, mockRunStage = mockRunStage2, sectionEnd = sectionEnd2, goalOf = goalOf2, sectionStats = sectionStats2, advice = advice2, hl = hl2, bestLine = bestLine2, MockReview = MockReview2, finalView = finalView2, continueCards = continueCards2, scopeQs = scopeQs2, gradeScope = gradeScope2, statsScope = statsScope2, adviceScope = adviceScope2, reviewView = reviewView2, pracSave = pracSave2, pracGrade = pracGrade2, pracEnhance = pracEnhance2, Results = Results2, mdLite = mdLite2, fixPrompt = fixPrompt2, fixCopyBox = fixCopyBox2, Fix = Fix2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const md = (s) => esc(s).replace(/\*\*\s*\*\*/g, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(?!\s)(.+?)\*/g, "<i>$1</i>");
@@ -2633,8 +2776,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     });
   }, true);
   const todayStr = () => new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10);
-  const ICON = { kq: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', core: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', wkey: '<path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.8-2.6 1.6-3.4C10 10 11 10.5 11.5 10 11 7 12 5 12 3z"/><path d="M6 15a6 6 0 0 0 12 0"/>', exam: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/>', topics: '<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12M8 8h7"/>', home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', mock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', listening: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>', reading: '<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', writing: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', speaking: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>', errors: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l6 6M15 12l-6 6"/>' };
-  const ROUTES = [["home", "L\u1ED9 tr\xECnh \xF4n thi"], ["exam", "K\u1EF3 thi"], ["listening", "Nghe"], ["reading", "\u0110\u1ECDc"], ["writing", "Vi\u1EBFt"], ["speaking", "N\xF3i"], ["mock", "Thi th\u1EED"], ["kq", "K\u1EBFt qu\u1EA3"], ["wkey", "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m"], ["core", "C\u1EA9m nang"], ["topics", "Ch\u1EE7 \u0111\u1EC1"], ["errors", "S\u1ED5 l\u1ED7i"]];
+  const ICON = { sua: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>', kq: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', core: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>', wkey: '<path d="M12 3c1 3 4 4.5 4 8.5A4 4 0 0 1 8 12c0-1.5.8-2.6 1.6-3.4C10 10 11 10.5 11.5 10 11 7 12 5 12 3z"/><path d="M6 15a6 6 0 0 0 12 0"/>', exam: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/>', topics: '<path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12M8 8h7"/>', home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', mock: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>', listening: '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>', reading: '<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', writing: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>', speaking: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>', errors: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12l6 6M15 12l-6 6"/>' };
+  const ROUTES = [["home", "L\u1ED9 tr\xECnh \xF4n thi"], ["exam", "K\u1EF3 thi"], ["listening", "Nghe"], ["reading", "\u0110\u1ECDc"], ["writing", "Vi\u1EBFt"], ["speaking", "N\xF3i"], ["mock", "Thi th\u1EED"], ["sua", "S\u1EEDa c\xE2u"], ["kq", "K\u1EBFt qu\u1EA3"], ["wkey", "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m"], ["core", "C\u1EA9m nang"], ["topics", "Ch\u1EE7 \u0111\u1EC1"], ["errors", "S\u1ED5 l\u1ED7i"]];
   let param = {}, lastP = {};
   const ART = location.href.split("#")[0];
   const hashOf = (r, p = {}) => r + (p.test ? "-t" + p.test : "") + (p.part ? "-p" + p.part : "") + (p.mode ? "-" + p.mode : "");
@@ -2873,7 +3016,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   let KEYT = [];
   const TW = (id) => +id > 10 ? KEYT[+id - 11] : T[+id - 1];
   const keySel = (id, v) => '<select id="'.concat(id, '">').concat(KEYT.map((k) => '<option value="'.concat(k.id, '" ').concat(+v === k.id ? "selected" : "", ">\u0110\u1EC1 T\u0110 ").concat(k.no, "</option>")).join(""), "</select>");
-  const RNAME = { kq: "K\u1EBFt qu\u1EA3", mrev: "Ph\xE2n t\xEDch b\xE0i thi", home: "L\u1ED9 tr\xECnh", exam: "K\u1EF3 thi", wkey: "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m", core: "C\u1EA9m nang", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i", wbasic: "N\u1EC1n t\u1EA3ng Task 2", profile: "H\u1ED3 s\u01A1", admin: "Duy\u1EC7t th\xE0nh vi\xEAn", setup: "C\xE0i \u0111\u1EB7t" };
+  const RNAME = { sua: "S\u1EEDa c\xE2u", kq: "K\u1EBFt qu\u1EA3", mrev: "Ph\xE2n t\xEDch b\xE0i thi", home: "L\u1ED9 tr\xECnh", exam: "K\u1EF3 thi", wkey: "\u0110\u1EC1 tr\u1ECDng \u0111i\u1EC3m", core: "C\u1EA9m nang", topics: "Ch\u1EE7 \u0111\u1EC1", mock: "Thi th\u1EED", listening: "Nghe", reading: "\u0110\u1ECDc", writing: "Vi\u1EBFt", speaking: "N\xF3i", errors: "S\u1ED5 l\u1ED7i", wbasic: "N\u1EC1n t\u1EA3ng Task 2", profile: "H\u1ED3 s\u01A1", admin: "Duy\u1EC7t th\xE0nh vi\xEAn", setup: "C\xE0i \u0111\u1EB7t" };
   const SKILL_OF = { writing: "W", speaking: "S", listening: "L", reading: "R", mock: "MOCK" };
   const READ_TASK = (r) => ["errors", "wbasic", "core", "exam", "wkey"].includes(r);
   const allTasks = () => planDays2().flatMap((d) => d.exam ? [] : d.tasks);
@@ -3045,6 +3188,8 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const el = $("#prcount");
     if (el) el.textContent = Object.keys(a).length + " c\xE2u \u0111\xE3 ch\u1ECDn";
   });
+  const FIXCTX = { chung: "general English (target CEFR B2)", thu: "a VSTEP Writing Task 1 letter/email (B2, correct register: formal or informal as the text implies)", luan: "a VSTEP Writing Task 2 academic essay (B2, formal academic style)", noi: "a VSTEP Speaking answer (natural spoken B2 English, can be less formal)" };
+  const FIXTYPE = { "Ng\u1EEF ph\xE1p": "r", "T\u1EEB v\u1EF1ng": "a", "Collocation": "a", "Phong c\xE1ch": "b", "Ch\xEDnh t\u1EA3": "r", "D\u1EA5u c\xE2u": "mute", "M\u1EA1ch l\u1EA1c": "b" };
   const SPELL = ["environment", "government", "necessary", "advantage", "disadvantage", "beneficial", "convenient", "technology", "opportunity", "development", "knowledge", "achieve", "believe", "receive", "recommend", "accommodation", "responsible", "successful", "communicate", "especially", "definitely", "separate", "business", "interesting", "pollution", "transportation", "traditional", "experience", "their", "which"];
   const norm = (s) => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
   let FB = null, fbUser = null, MEMBER = null;
@@ -3104,7 +3249,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       const snap = await ref.get();
       if (snap.exists) {
         const d = snap.data() || {};
-        const merged = { done: __spreadValues(__spreadValues({}, d.done || {}), store.done || {}), cur: store.cur || d.cur || null, last: store.last && (!d.last || store.last.ts > d.last.ts) ? store.last : d.last || null, mock: store.mock && (!d.mock || store.mock.upd >= d.mock.upd) ? store.mock : d.mock || null, mocks: d.mocks && d.mocks.length >= (store.mocks || []).length ? d.mocks : store.mocks || [], results: d.results && d.results.length >= (store.results || []).length ? d.results : store.results || [], prac: __spreadValues(__spreadValues({}, d.prac || {}), store.prac || {}), profile: d.profile || store.profile, attempts: [...d.attempts || []], errors: [...d.errors || []], drafts: __spreadValues(__spreadValues({}, d.drafts || {}), store.drafts || {}), hist: __spreadValues(__spreadValues({}, d.hist || {}), store.hist || {}) };
+        const merged = { done: __spreadValues(__spreadValues({}, d.done || {}), store.done || {}), cur: store.cur || d.cur || null, last: store.last && (!d.last || store.last.ts > d.last.ts) ? store.last : d.last || null, mock: store.mock && (!d.mock || store.mock.upd >= d.mock.upd) ? store.mock : d.mock || null, mocks: d.mocks && d.mocks.length >= (store.mocks || []).length ? d.mocks : store.mocks || [], checks: d.checks && d.checks.length >= (store.checks || []).length ? d.checks : store.checks || [], results: d.results && d.results.length >= (store.results || []).length ? d.results : store.results || [], prac: __spreadValues(__spreadValues({}, d.prac || {}), store.prac || {}), profile: d.profile || store.profile, attempts: [...d.attempts || []], errors: [...d.errors || []], drafts: __spreadValues(__spreadValues({}, d.drafts || {}), store.drafts || {}), hist: __spreadValues(__spreadValues({}, d.hist || {}), store.hist || {}) };
         for (const a of store.attempts || []) if (!merged.attempts.some((x) => x.ts === a.ts)) merged.attempts.push(a);
         for (const e of store.errors || []) if (!merged.errors.some((x) => x.id === e.id)) merged.errors.push(e);
         merged.attempts.sort((a, b) => a.ts - b.ts);
