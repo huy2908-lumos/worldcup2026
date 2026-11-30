@@ -107,6 +107,19 @@ details.day{border-top:1px solid var(--line);padding:4px 0}details.day>summary{c
 ul.adv,ol.adv{padding-left:20px}ul.adv li,ol.adv li{margin-bottom:6px}.cont{margin-bottom:14px;gap:12px}
 .prbar{position:sticky;top:64px;z-index:20;border-left:4px solid var(--ok)}@media(max-width:899px){.prbar{top:110px}}
 .fxmsgs{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px}.fxm{padding:10px 12px;border-radius:12px;max-width:88%;line-height:1.5}.fxm.u{align-self:flex-end;background:var(--blue,#2563eb);color:#fff}.fxm.a{align-self:flex-start;background:var(--soft,#f1f5f9)}.fxerr{padding:8px 0;border-bottom:1px solid var(--line,#e5e7eb)}mark.fxe{background:#fde2e2;border-bottom:2px solid var(--red)}mark.fxe sup{color:var(--red);font-weight:700}
+.lgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:10px}
+.lleft{position:sticky;top:120px;align-self:start}
+.ltr{max-height:calc(100vh - 230px);overflow:auto;font-size:15px;line-height:1.6;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.ltr p{margin:0 0 8px}
+mark.ev{border-radius:4px;padding:1px 2px;color:inherit;scroll-margin:60px}mark.evok{background:rgba(19,122,67,.22)}mark.evbad{background:rgba(212,42,34,.22)}mark.ev sup{font-weight:800;margin-left:2px}
+mark.flash{animation:evfl 1.6s}@keyframes evfl{0%,70%{outline:3px solid var(--blue);outline-offset:2px}100%{outline:0}}
+.lq{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}.lq.ok{border-left-color:var(--ok)}.lq.bad,.lq.blank{border-left-color:var(--red)}
+.lqh{font-weight:600;margin-bottom:6px;line-height:1.45}.lqa{margin-bottom:6px;display:grid;gap:2px}
+.lqrow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;margin:7px 0;font-size:14.5px;line-height:1.5}.lql{font-weight:700;font-size:13px;color:var(--mute)}.lqq{font-style:italic}
+b.hs{background:var(--hl);border-radius:3px;font-style:normal;color:var(--ink);padding:0 2px}.syn1{background:var(--blue-soft);color:var(--ink);padding:1px 6px;border-radius:5px}.syn2{background:var(--hl);color:var(--ink);padding:1px 6px;border-radius:5px}
+.lqtip{background:var(--ok-soft);color:var(--ink);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:14.5px;line-height:1.5}
+.whybox{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;display:grid;gap:5px;line-height:1.5}
+@media(max-width:899px){.lgrid{grid-template-columns:minmax(0,1fr)}.lleft{position:static}.ltr{max-height:45vh}.lqrow{grid-template-columns:minmax(0,1fr);gap:2px}}
 #trabtn{position:absolute;z-index:200;display:none;min-height:40px;padding:0 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #msheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:85;background:rgba(0,0,0,.4);display:none;align-items:flex-end}
 #msheet .sbox{width:100%;background:var(--card);border-radius:18px 18px 0 0;padding:16px 14px calc(16px + env(safe-area-inset-bottom))}
@@ -1139,7 +1152,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     return qs.map((q) => '<div class="q" id="'.concat(pre, "q").concat(q.n, '"><b>').concat(q.n, ".</b> ").concat(md(q.q)).concat(tag ? "<div>".concat(tag(q), "</div>") : "", '<div class="opts">').concat("ABCD".split("").filter((k) => q.opts[k] != null).map((k) => {
       const cls = key ? k === key[q.n] ? "right" : ans[q.n] === k ? "wrong" : "" : "";
       return '<label class="opt '.concat(cls, '"><input type="radio" name="').concat(pre).concat(q.n, '" value="').concat(k, '" ').concat(ans[q.n] === k ? "checked" : "", " ").concat(key ? "disabled" : "", "><span><b>").concat(k, ".</b> ").concat(md(q.opts[k]), "</span></label>");
-    }).join(""), "</div>").concat(key && ans[q.n] !== key[q.n] ? '<div class="row small" style="margin-top:6px"><span class="tag r">\u0110\xE1p \xE1n '.concat(key[q.n], '</span><button class="small" style="min-height:34px" data-why="').concat(q.n, '">V\xEC sao?</button><span class="why mute small"></span></div>') : "", "</div>")).join("");
+    }).join(""), "</div>").concat(key && ans[q.n] !== key[q.n] ? '<div class="row small" style="margin-top:6px"><span class="tag r">\u0110\xE1p \xE1n '.concat(key[q.n], '</span><button class="small" style="min-height:34px" data-why="').concat(q.n, '">V\xEC sao?</button><div class="why small" style="flex-basis:100%"></div></div>') : "", "</div>")).join("");
   }, readAns2 = function(pre, qs) {
     const a = {};
     qs.forEach((q) => {
@@ -1148,14 +1161,29 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     });
     return a;
   }, bindWhy2 = function(qs, key, ans, ctxFn) {
-    document.querySelectorAll("[data-why]").forEach((b) => b.onclick = async () => {
+    document.querySelectorAll("[data-why]").forEach((b) => b.onclick = () => {
       const n = +b.dataset.why, q = qs.find((x) => x.n === n), out = b.nextElementSibling;
-      out.innerHTML = '<span class="loading">\u0110ang gi\u1EA3i th\xEDch\u2026</span>';
-      try {
-        out.textContent = await askText("Explain in Vietnamese, at most 70 words, why the correct answer to this VSTEP question is ".concat(key[n], ". Quote the key English phrase from the source (in quotes). The candidate chose ").concat(ans[n] || "nothing", "; say briefly why that is wrong.\nSOURCE:\n").concat(ctxFn(q).slice(0, 6e3), "\nQUESTION: ").concat(q.q, "\nOPTIONS: ").concat(Object.entries(q.opts).map(([k, v]) => k + ". " + v).join(" | ")));
-      } catch (e) {
-        out.textContent = e.message;
+      if (!q || !out) return;
+      if (out.dataset.open) {
+        out.innerHTML = "";
+        delete out.dataset.open;
+        b.textContent = "V\xEC sao?";
+        return;
       }
+      out.dataset.open = 1;
+      b.textContent = "\u1EA8n gi\u1EA3i th\xEDch";
+      out.innerHTML = whyOffline2(q, key, ans, ctxFn(q)) + (hasClaude() ? '<button class="small whyai" style="margin-top:6px">\u2728 Claude gi\u1EA3i th\xEDch k\u1EF9 h\u01A1n</button><div class="whyai-out" style="margin-top:6px"></div>' : "");
+      const ai = out.querySelector(".whyai");
+      if (ai) ai.onclick = async () => {
+        const o = out.querySelector(".whyai-out");
+        o.innerHTML = '<span class="loading">\u0110ang gi\u1EA3i th\xEDch\u2026</span>';
+        ai.disabled = true;
+        try {
+          o.textContent = await askText("Explain in Vietnamese, at most 70 words, why the correct answer to this VSTEP question is ".concat(key[n], ". Quote the key English phrase from the source (in quotes). The candidate chose ").concat(ans[n] || "nothing", "; say briefly why that is wrong.\nSOURCE:\n").concat(ctxFn(q).slice(0, 6e3), "\nQUESTION: ").concat(q.q, "\nOPTIONS: ").concat(Object.entries(q.opts).map(([k, v]) => k + ". " + v).join(" | ")));
+        } catch (e) {
+          o.textContent = e.message;
+        }
+      };
     });
   }, guideBox2 = function(skill, extra = "") {
     const g = G && G.general[skill];
@@ -1181,7 +1209,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
   }, lqType2 = function(q) {
     const s = q.q.replace(/\*/g, "");
     if (/\bNOT\b/.test(s)) return ["Th\xF4ng tin KH\xD4NG nh\u1EAFc", "\u0110\xE1nh d\u1EA5u 3 \u0111\xE1p \xE1n nghe th\u1EA5y; c\xF2n l\u1EA1i l\xE0 \u0111\xE1p \xE1n."];
-    if (/what time|when|how long|how much|how many|how often|date|price|cost/i.test(s)) return ["S\u1ED1 / th\u1EDDi gian", "Nghe s\u1ED1, gi\u1EDD, gi\xE1. C\u1EA9n th\u1EADn \u0111\u1ED5i \xFD: th\u01B0\u1EDDng \u0111\xE1p \xE1n l\xE0 s\u1ED1 \u0111\u01B0\u1EE3c n\xF3i SAU (but, actually, late\u2026)."];
+    if (/what time|^when\b|\bwhen (is|are|does|do|did|will|was|were)\b|how long|how much|how many|how often|\bdate\b|price|cost/i.test(s)) return ["S\u1ED1 / th\u1EDDi gian", "Nghe s\u1ED1, gi\u1EDD, gi\xE1. C\u1EA9n th\u1EADn \u0111\u1ED5i \xFD: th\u01B0\u1EDDng \u0111\xE1p \xE1n l\xE0 s\u1ED1 \u0111\u01B0\u1EE3c n\xF3i SAU (but, actually, late\u2026)."];
     if (/where/i.test(s)) return ["\u0110\u1ECBa \u0111i\u1EC3m", "Nghe t\xEAn n\u01A1i ch\u1ED1n, gi\u1EDBi t\u1EEB (next to, behind, opposite)."];
     if (/why|reason/i.test(s)) return ["L\xFD do", "Ch\u1EDD because / so / that's why / the reason is."];
     if (/purpose|mainly|main|about\?|talk about|topic/i.test(s)) return ["\xDD ch\xEDnh / m\u1EE5c \u0111\xEDch", "Nghe k\u1EF9 2\u20133 c\xE2u \u0110\u1EA6U: ng\u01B0\u1EDDi n\xF3i th\u01B0\u1EDDng n\xEAu m\u1EE5c \u0111\xEDch ngay."];
@@ -2275,18 +2303,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const gr = gradeScope2(test, sec, scope, ans), st = statsScope2(test, sec, scope, ans);
     let body = "";
     if (sec === "L") {
-      body = scopeQs2(test, "L", scope).segs.map(([k, ns]) => {
-        const qs = t.listening.filter((q) => ns.includes(q.n));
-        const wrong = qs.filter((q) => ans[q.n] !== key[q.n]);
-        const tr = t.transcript[k] || [];
-        const lines = tr.map((l) => l.t);
-        const marks = {};
-        qs.forEach((q) => {
-          const i = bestLine2(lines, [q.opts[key[q.n]] || "", q.q.replace(/\*/g, "")]);
-          if (i >= 0) (marks[i] = marks[i] || []).push(q.n);
-        });
-        return '<div class="card rv'.concat(wrong.length ? " bad" : "", '"><div class="row" style="justify-content:space-between"><h3 style="margin:0">').concat(k[0] === "Q" ? "Part 1 \xB7 C\xE2u " + ns[0] : k[0] === "C" ? "Part 2 \xB7 H\u1ED9i tho\u1EA1i " + k[1] + " (c\xE2u " + ns[0] + "\u2013" + ns[ns.length - 1] + ")" : "Part 3 \xB7 B\xE0i n\xF3i " + k[1] + " (c\xE2u " + ns[0] + "\u2013" + ns[ns.length - 1] + ")", '</h3><span class="tag ').concat(wrong.length ? "r" : "g", '">').concat(qs.length - wrong.length, "/").concat(qs.length, " \u0111\xFAng</span></div>\n       ").concat(AUDIO.has("t".concat(test, "/").concat(k)) ? '<div class="row" style="margin:8px 0;flex-wrap:nowrap"><span class="small mute" style="flex:none">\u{1F50A} \u0110o\u1EA1n \xE2m</span><audio controls preload="none" src="audio/t'.concat(test, "/").concat(k, '.mp3" style="width:100%"></audio></div>') : "", "\n       ").concat(mcqHTML2(qs, "L", ans, key, (q) => tagHTML(lqType2(q))), "\n       <details ").concat(wrong.length ? "open" : "", '><summary class="small" style="cursor:pointer;min-height:36px;font-weight:700">\u{1F4DC} N\u1ED9i dung b\xE0i nghe \u2013 c\xE2u ch\u1EE9a \u0111\xE1p \xE1n t\xF4 v\xE0ng</summary><div class="trx">').concat(tr.map((l, i) => "<p".concat(marks[i] ? ' class="mk"' : "", ">").concat(l.sp ? "<b>".concat(esc(l.sp), ":</b> ") : "").concat(esc(l.t)).concat(marks[i] ? " <sup>c\xE2u ".concat(marks[i].join(", "), "</sup>") : "", "</p>")).join(""), "</div></details></div>");
-      }).join("");
+      body = scopeQs2(test, "L", scope).segs.map(([k, ns]) => lSegHTML2(test, k, ns, key, ans)).join("");
     } else {
       body = scopeQs2(test, "R", scope).ps.map(([ps, pi]) => {
         const wrong = ps.qs.filter((q) => ans[q.n] !== key[q.n]);
@@ -2301,7 +2318,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
         return '<div class="card rv'.concat(wrong.length ? " bad" : "", '"><div class="row" style="justify-content:space-between"><h3 style="margin:0">B\xE0i ').concat(pi + 1).concat(ps.title ? " \xB7 " + esc(ps.title) : "", '</h3><span class="tag ').concat(wrong.length ? "r" : "g", '">').concat(ps.qs.length - wrong.length, "/").concat(ps.qs.length, ' \u0111\xFAng</span></div>\n       <div class="grid2" style="margin-top:8px"><details ').concat(wrong.length ? "open" : "", '><summary class="small" style="cursor:pointer;min-height:36px;font-weight:700">\u{1F4C4} B\xE0i \u0111\u1ECDc \u2013 c\xE2u ch\u1EE9a \u0111\xE1p \xE1n c\u1EE7a c\xE2u sai t\xF4 v\xE0ng</summary><div class="trx">').concat(sents.map((s, i) => marks[i] ? "<mark>".concat(esc(s), " <sup>c\xE2u ").concat(marks[i].join(", "), "</sup></mark> ") : esc(s) + " ").join(""), "</div></details>\n       <div>").concat(mcqHTML2(ps.qs, "R", ans, key, (q) => tagHTML(rqType2(q))), "</div></div></div>");
       }).join("");
     }
-    $("#app").innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><h1 style="margin:0">\u{1F4CA} '.concat(esc(title), '</h1><div class="row" style="gap:6px">').concat(backHTML || "", '</div></div>\n    <div class="row" style="gap:24px;align-items:flex-end;margin-top:10px"><div><div class="score" style="color:').concat(gr.right / gr.n * 10 >= goalOf2(sec) ? "var(--ok)" : "var(--red)", '">').concat(gr.score != null ? gr.score.toFixed(1) : gr.right + "/" + gr.n, '</div><div class="small mute">').concat(gr.right, "/").concat(gr.n, " c\xE2u \u0111\xFAng").concat(gr.score != null ? "" : " \xB7 " + Math.round(gr.right / gr.n * 100) + "%", " \xB7 m\u1EE5c ti\xEAu ").concat(goalOf2(sec).toFixed(1)).concat(saved ? " \xB7 ch\u1EA5m l\xFAc " + new Date(saved).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) : "", '</div></div>\n     <div style="flex:1;min-width:260px">').concat(st.groups.map((g) => bar(g.name, g.r, g.n)).join(""), '</div></div>\n    <h3>C\u1EA7n r\xE8n luy\u1EC7n</h3><ul class="adv">').concat(adviceScope2(test, sec, scope, ans), '</ul>\n    <details><summary style="cursor:pointer;font-weight:700;min-height:40px">Theo d\u1EA1ng c\xE2u h\u1ECFi</summary>').concat(st.types.sort((a, b) => a.r / a.n - b.r / b.n).map((x) => bar(x.name, x.r, x.n)).join(""), '</details>\n    <div class="row" style="margin-top:8px"><label class="small row" style="gap:6px"><input type="checkbox" id="onlyWrong"> Ch\u1EC9 hi\u1EC7n ').concat(sec === "L" ? "\u0111o\u1EA1n" : "b\xE0i", " c\xF3 c\xE2u sai</label>").concat(sec === "L" ? '<span class="small mute">\u25B6 nghe l\u1EA1i kh\xF4ng gi\u1EDBi h\u1EA1n \xB7 \u201CV\xEC sao?\u201D \u0111\u1EC3 \u0111\u01B0\u1EE3c gi\u1EA3i th\xEDch</span>' : "", "</div></div>").concat(body, '\n    <div class="card row">').concat(backHTML || "", '<a class="btn" href="#kq">\u{1F5C2} T\u1EA5t c\u1EA3 k\u1EBFt qu\u1EA3</a></div>');
+    $("#app").innerHTML = '<div class="card"><div class="row" style="justify-content:space-between"><h1 style="margin:0">\u{1F4CA} '.concat(esc(title), '</h1><div class="row" style="gap:6px">').concat(backHTML || "", '</div></div>\n    <div class="row" style="gap:24px;align-items:flex-end;margin-top:10px"><div><div class="score" style="color:').concat(gr.right / gr.n * 10 >= goalOf2(sec) ? "var(--ok)" : "var(--red)", '">').concat(gr.score != null ? gr.score.toFixed(1) : gr.right + "/" + gr.n, '</div><div class="small mute">').concat(gr.right, "/").concat(gr.n, " c\xE2u \u0111\xFAng").concat(gr.score != null ? "" : " \xB7 " + Math.round(gr.right / gr.n * 100) + "%", " \xB7 m\u1EE5c ti\xEAu ").concat(goalOf2(sec).toFixed(1)).concat(saved ? " \xB7 ch\u1EA5m l\xFAc " + new Date(saved).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" }) : "", '</div></div>\n     <div style="flex:1;min-width:260px">').concat(st.groups.map((g) => bar(g.name, g.r, g.n)).join(""), '</div></div>\n    <h3>C\u1EA7n r\xE8n luy\u1EC7n</h3><ul class="adv">').concat(adviceScope2(test, sec, scope, ans), '</ul>\n    <details><summary style="cursor:pointer;font-weight:700;min-height:40px">Theo d\u1EA1ng c\xE2u h\u1ECFi</summary>').concat(st.types.sort((a, b) => a.r / a.n - b.r / b.n).map((x) => bar(x.name, x.r, x.n)).join(""), '</details>\n    <div class="row" style="margin-top:8px"><label class="small row" style="gap:6px"><input type="checkbox" id="onlyWrong"> Ch\u1EC9 hi\u1EC7n ').concat(sec === "L" ? "\u0111o\u1EA1n" : "b\xE0i", " c\xF3 c\xE2u sai</label>").concat(sec === "L" ? '<span class="small mute">Tr\xE1i: \xE2m thanh + b\xE0i nghe \xB7 Ph\u1EA3i: \u0111\xE1p \xE1n, c\xE2u quy\u1EBFt \u0111\u1ECBnh, \u0111\u1ED3ng ngh\u0129a, b\u1EABy, TIP \xB7 b\u1EA5m \u201C\u2196 Xem trong b\xE0i\u201D \u0111\u1EC3 nh\u1EA3y t\u1EDBi \u0111\xFAng c\xE2u</span>' : "", "</div></div>").concat(body, '\n    <div class="card row">').concat(backHTML || "", '<a class="btn" href="#kq">\u{1F5C2} T\u1EA5t c\u1EA3 k\u1EBFt qu\u1EA3</a></div>');
     bindWhy2(sec === "L" ? t.listening : t.reading.flatMap((p) => p.qs), key, ans, (q) => {
       if (sec === "L") {
         const seg = LSEG.find((s) => s[1].includes(q.n));
@@ -2310,6 +2327,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return t.reading.find((p) => p.qs.includes(q)).text;
     });
     $("#onlyWrong").onchange = (e) => document.querySelectorAll(".rv:not(.bad)").forEach((c) => c.style.display = e.target.checked ? "none" : "");
+    bindJump2();
   }, pracSave2 = function(sec, test, scope, ans) {
     store.prac = store.prac || {};
     store.prac[pracKey(sec, test, scope)] = { ans, ts: Date.now() };
@@ -2595,6 +2613,200 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     if (!ws.length) return { r: 1, miss: [] };
     const miss = ws.filter((w) => !lw.includes(w.slice(0, Math.max(5, w.length - 2))));
     return { r: 1 - miss.length / ws.length, miss };
+  }, evSents2 = function(lines) {
+    const out = [];
+    lines.forEach((l, li) => {
+      const txt = l.t || "";
+      const parts = txt.split(new RegExp('(?<=[.!?\u2026])\\s+(?=[A-Z"\u201C\u2018(])'));
+      parts.forEach((p) => {
+        const s = p.trim();
+        if (s) out.push({ li, t: s, sp: l.sp || "", toks: evToks(s).map(stem) });
+      });
+    });
+    return out;
+  }, overlap2 = function(optToks, sToks, syn) {
+    let lit = [], sy = [];
+    for (const o of optToks) {
+      if (sToks.some((t) => matchTok(o, t))) {
+        lit.push(o);
+        continue;
+      }
+      if (syn) {
+        const ss = synOf(o);
+        if (sToks.some((t) => [...ss].some((x) => matchTok(x, t)))) sy.push(o);
+      }
+    }
+    return { lit, sy };
+  }, locateEvidence2 = function(qs, key, lines) {
+    const S = evSents2(lines);
+    if (!S.length) return {};
+    const score = (q, si) => {
+      const s = S[si], c = key[q.n], qt = evToks(q.q.replace(/\*/g, "")).map(stem);
+      const isNot = /\bNOT\b/.test(q.q);
+      if (isNot) {
+        let sc = 0;
+        for (const k in q.opts) {
+          if (k === c) continue;
+          const o = overlap2(evToks(q.opts[k]).map(stem), s.toks, true);
+          sc += o.lit.length * 2 + o.sy.length;
+        }
+        return sc + overlap2(qt, s.toks, false).lit.length * 0.5;
+      }
+      const oc = overlap2(evToks(q.opts[c] || "").map(stem), s.toks, true), oq = overlap2(qt, s.toks, true);
+      let wrong = 0;
+      for (const k in q.opts) if (k !== c) {
+        const o = overlap2(evToks(q.opts[k]).map(stem), s.toks, false);
+        wrong = Math.max(wrong, o.lit.length);
+      }
+      const sig = /\b(but|however|actually|in the end|finally|what i love|the main|most|best|instead|so|because|that's why|decided)\b/i.test(s.t) ? 0.4 : 0;
+      const qs1 = si > 0 ? overlap2(qt, S[si - 1].toks, false).lit.length : 0, qs2 = si > 1 ? overlap2(qt, S[si - 2].toks, false).lit.length : 0;
+      const echo = oq.lit.length >= 3 && oq.lit.length >= qt.length * 0.5 ? 0.45 : 1;
+      return (oc.lit.length * 3 + oc.sy.length * 2) * echo + oq.lit.length * 0.35 + Math.max(qs1 * 0.6, qs2 * 0.4) + sig - wrong * 0.9;
+    };
+    const n = qs.length, m = S.length;
+    const M = qs.map((q) => S.map((_, si) => score(q, si)));
+    const isMain = (q) => /main (purpose|idea|topic)|mainly about|mainly discuss|what is the (talk|lecture|conversation|announcement|message) (mainly )?about|purpose of the (talk|announcement|message|call)/i.test(q.q);
+    const pick = new Array(n);
+    let prev = 0;
+    qs.forEach((q, i) => {
+      if (isMain(q)) {
+        pick[i] = 0;
+        return;
+      }
+      let bj = 0, bs = -1e9;
+      for (let j = 0; j < m; j++) {
+        const v = M[i][j] + (j >= prev ? 0.5 : 0);
+        if (v > bs) {
+          bs = v;
+          bj = j;
+        }
+      }
+      pick[i] = bj;
+      prev = bj;
+    });
+    const res = {};
+    qs.forEach((q, i) => {
+      const si = pick[i];
+      const c = key[q.n];
+      const s = S[si];
+      const isNot = /\bNOT\b/.test(q.q);
+      const quote = [s];
+      if (si + 1 < m && S[si + 1].li === s.li && M[i][si + 1] >= M[i][si] * 0.6 && M[i][si + 1] > 1) quote.push(S[si + 1]);
+      const ct = evToks(q.opts[c] || "").map(stem);
+      const ov = overlap2(ct, quote.flatMap((x) => x.toks), true);
+      const traps = [];
+      if (!isNot) for (const k in q.opts) {
+        if (k === c) continue;
+        const ot = evToks(q.opts[k]).map(stem);
+        let bestT = null, bs = 0;
+        S.forEach((x) => {
+          const o = overlap2(ot, x.toks, false);
+          if (o.lit.length > bs) {
+            bs = o.lit.length;
+            bestT = x;
+          }
+        });
+        if (bestT && bs >= 1) traps.push({ k, t: bestT.t, li: bestT.li, words: ot });
+      }
+      const mentioned = isNot ? Object.keys(q.opts).filter((k) => k !== c).map((k) => {
+        const ot = evToks(q.opts[k]).map(stem);
+        let bt = null, bs = 0;
+        S.forEach((x) => {
+          const o = overlap2(ot, x.toks, true);
+          const sc = o.lit.length * 2 + o.sy.length;
+          if (sc > bs) {
+            bs = sc;
+            bt = x;
+          }
+        });
+        return { k, t: bt && bt.t, li: bt && bt.li };
+      }) : null;
+      res[q.n] = { li: s.li, quote: quote.map((x) => x.t).join(" "), sp: s.sp, lit: ov.lit, sy: ov.sy, conf: M[i][si], traps: traps.slice(0, 2), mentioned, optToks: ct };
+    });
+    return res;
+  }, testOfQ2 = function(q) {
+    for (let i = 0; i < T.length; i++) {
+      if (T[i].listening.includes(q)) return { test: i + 1, sec: "L" };
+      if (T[i].reading.some((p) => p.qs.includes(q))) return { test: i + 1, sec: "R" };
+    }
+    return null;
+  }, hiSyn2 = function(text, syn) {
+    let h = esc(text);
+    (syn || []).forEach(([, b]) => {
+      String(b).split(/\s*…\s*|\s*\.\.\.\s*/).map((x) => x.replace(/^\(|\)$/g, "").trim()).filter((x) => x.length > 2).forEach((part) => {
+        const e = esc(part);
+        const i = h.toLowerCase().indexOf(e.toLowerCase());
+        if (i >= 0) h = h.slice(0, i) + '<b class="hs">' + h.slice(i, i + e.length) + "</b>" + h.slice(i + e.length);
+      });
+    });
+    return h;
+  }, lqBlock2 = function(test, q, key, ans) {
+    const e = evOf(test, q.n), k = key[q.n], a = ans[q.n], ok = a === k;
+    const [ty, tip0] = lqType2(q);
+    const fixed = ((EVID[test] || {})._fix || {})[q.n];
+    return '<div class="lq '.concat(ok ? "ok" : a ? "bad" : "blank", '" id="lq').concat(q.n, '">\n    <div class="lqh"><b>').concat(q.n, ".</b> ").concat(md(q.q.replace(/\*\*/g, "")), ' <span class="tag ').concat(ok ? "g" : "r", '">').concat(ok ? "\u2713 \u0110\xFAng" : a ? "\u2717 Sai" : "B\u1ECF tr\u1ED1ng", '</span></div>\n    <div class="lqa"><div>\u2705 <b>\u0110\xE1p \xE1n ').concat(k, ".</b> ").concat(md(q.opts[k] || "")).concat(fixed ? ' <span class="tag a" title="\u0110\xE1p \xE1n g\u1ED1c c\u1EE7a \u0111\u1EC1 b\u1ECB sai, \u0111\xE3 s\u1EEDa">\u0111\xE3 s\u1EEDa \u0111\xE1p \xE1n</span>' : "", "</div>").concat(!ok ? '<div class="mute">'.concat(a ? "\u2717 Anh ch\u1ECDn <b>".concat(a, ".</b> ").concat(md(q.opts[a] || "")) : "\u2013 Anh ch\u01B0a ch\u1ECDn", "</div>") : "", "</div>\n    ").concat(e ? '<div class="lqrow"><span class="lql">\u{1F3AF} Chi ti\u1EBFt</span><div><span class="lqq">\u201C'.concat(hiSyn2(e.q, e.syn), '\u201D</span> <button class="small jump" data-jump="').concat(q.n, '">\u2196 Xem trong b\xE0i</button></div></div>\n    ').concat(e.syn && e.syn.length ? '<div class="lqrow"><span class="lql">\u{1F501} \u0110\u1ED3ng ngh\u0129a</span><div>'.concat(e.syn.map(([x, y]) => '<span class="syn1">'.concat(esc(x), '</span> \u21C4 <span class="syn2">').concat(esc(y), "</span>")).join("<br>"), "</div></div>") : "", "\n    ").concat(e.trap ? '<div class="lqrow"><span class="lql">\u26A0\uFE0F B\u1EABy</span><div>'.concat(esc(e.trap), "</div></div>") : "", '\n    <div class="lqtip">\u{1F4A1} <b>TIP:</b> ').concat(esc(e.tip), '<div class="small mute" style="margin-top:4px">D\u1EA1ng <b>').concat(esc(ty), "</b>: ").concat(esc(tip0), "</div></div>") : '<div class="lqtip">\u{1F4A1} <b>TIP d\u1EA1ng '.concat(esc(ty), ":</b> ").concat(esc(tip0), "</div>"), "</div>");
+  }, lSegHTML2 = function(test, k, ns, key, ans) {
+    const t = T[test - 1];
+    const qs = t.listening.filter((q) => ns.includes(q.n));
+    const wrong = qs.filter((q) => ans[q.n] !== key[q.n]);
+    const tr = t.transcript[k] || [];
+    const lines = tr.map((l) => ({ sp: l.sp, h: esc(l.t), t: l.t }));
+    qs.forEach((q) => {
+      const e = evOf(test, q.n);
+      if (!e) return;
+      const ok = ans[q.n] === key[q.n];
+      const eq = esc(e.q);
+      for (const L of lines) {
+        const i = L.h.indexOf(eq);
+        if (i >= 0) {
+          L.h = L.h.slice(0, i) + '<mark class="ev '.concat(ok ? "evok" : "evbad", '" id="ev').concat(q.n, '">').concat(eq, "<sup>").concat(q.n, "</sup></mark>") + L.h.slice(i + eq.length);
+          break;
+        }
+      }
+    });
+    const title = k[0] === "Q" ? "Part 1 \xB7 C\xE2u " + ns[0] : k[0] === "C" ? "Part 2 \xB7 H\u1ED9i tho\u1EA1i " + k[1] + " (c\xE2u " + ns[0] + "\u2013" + ns[ns.length - 1] + ")" : "Part 3 \xB7 B\xE0i n\xF3i " + k[1] + " (c\xE2u " + ns[0] + "\u2013" + ns[ns.length - 1] + ")";
+    return '<div class="card rv lrv'.concat(wrong.length ? " bad" : "", '"><div class="row" style="justify-content:space-between"><h3 style="margin:0">').concat(title, '</h3><span class="tag ').concat(wrong.length ? "r" : "g", '">').concat(qs.length - wrong.length, "/").concat(qs.length, ' \u0111\xFAng</span></div>\n    <div class="lgrid"><div class="lleft">').concat(AUDIO.has("t".concat(test, "/").concat(k)) ? '<audio controls preload="none" src="audio/t'.concat(test, "/").concat(k, '.mp3" style="width:100%"></audio>') : "", '\n      <div class="small mute" style="margin:6px 0">\u{1F4DC} B\xE0i nghe \xB7 <mark class="ev evok" style="padding:0 4px">c\xE2u l\xE0m \u0111\xFAng</mark> <mark class="ev evbad" style="padding:0 4px">c\xE2u l\xE0m sai</mark></div>\n      <div class="ltr">').concat(lines.map((L) => "<p>".concat(L.sp ? "<b>".concat(esc(L.sp), ":</b> ") : "").concat(L.h, "</p>")).join(""), '</div></div>\n    <div class="lright">').concat(qs.map((q) => lqBlock2(test, q, key, ans)).join(""), "</div></div></div>");
+  }, bindJump2 = function() {
+    document.querySelectorAll("[data-jump]").forEach((b) => b.onclick = () => {
+      const m = document.getElementById("ev" + b.dataset.jump);
+      if (!m) return;
+      const box = m.closest(".ltr");
+      if (box && getComputedStyle(box).overflowY !== "visible") {
+        box.scrollTop = m.offsetTop - box.offsetTop - 40;
+      }
+      const lg = m.closest(".lgrid");
+      if (lg && window.innerWidth < 900) lg.querySelector(".lleft").scrollIntoView({ behavior: "smooth", block: "start" });
+      m.classList.remove("flash");
+      void m.offsetWidth;
+      m.classList.add("flash");
+    });
+  }, whyOffline2 = function(q, key, ans, ctx) {
+    const w = testOfQ2(q);
+    const k = key[q.n], a = ans[q.n];
+    if (w && w.sec === "L") {
+      const e = evOf(w.test, q.n);
+      const [ty2, tip02] = lqType2(q);
+      if (e) return '<div class="whybox"><div>\u{1F3AF} <b>C\xE2u quy\u1EBFt \u0111\u1ECBnh:</b> \u201C'.concat(hiSyn2(e.q, e.syn), "\u201D</div>").concat(e.syn && e.syn.length ? "<div>\u{1F501} <b>\u0110\u1ED3ng ngh\u0129a:</b> ".concat(e.syn.map(([x, y]) => '<span class="syn1">'.concat(esc(x), '</span> \u21C4 <span class="syn2">').concat(esc(y), "</span>")).join(" \xB7 "), "</div>") : "").concat(e.trap ? "<div>\u26A0\uFE0F <b>B\u1EABy:</b> ".concat(esc(e.trap), "</div>") : "", "<div>\u{1F4A1} <b>TIP:</b> ").concat(esc(e.tip), '</div><div class="mute">D\u1EA1ng ').concat(esc(ty2), ": ").concat(esc(tip02), "</div></div>");
+    }
+    const [ty, tip0] = (w && w.sec === "L" ? lqType2 : rqType2)(q);
+    let best = "";
+    try {
+      const src = String(ctx || "");
+      const S = src.replace(/\*\*[^*]*\*\*/g, " ").split(new RegExp("(?<=[.!?])\\s+|\\n+")).filter((x) => x.trim().length > 15).map((t) => ({ t, toks: evToks(t).map(stem) }));
+      const ct = evToks(q.opts[k] || "").map(stem), qt = evToks(q.q.replace(/\*/g, "")).map(stem);
+      let bs = -1;
+      S.forEach((s) => {
+        const o = overlap2(ct, s.toks, true), oq = overlap2(qt, s.toks, true);
+        const sc = o.lit.length * 3 + o.sy.length * 2 + oq.lit.length * 0.6 + oq.sy.length * 0.3;
+        if (sc > bs) {
+          bs = sc;
+          best = s;
+        }
+      });
+      if (bs < 2.5) best = "";
+    } catch (e) {
+    }
+    return '<div class="whybox"><div>\u2705 <b>\u0110\xE1p \xE1n '.concat(k, ":</b> ").concat(md(q.opts[k] || "")).concat(a && a !== k ? " \xB7 anh ch\u1ECDn ".concat(a) : "", "</div>").concat(best ? "<div>\u{1F3AF} <b>C\xE2u li\xEAn quan nh\u1EA5t trong b\xE0i:</b> \u201C".concat(esc(best.t.trim()), "\u201D</div>") : "", "<div>\u{1F4A1} <b>TIP d\u1EA1ng ").concat(esc(ty), ":</b> ").concat(esc(tip0), "</div></div>");
   }, Errors2 = function() {
     const E = store.errors, open = E.filter((e) => e.ok < 2);
     const types = {};
@@ -2760,7 +2972,7 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
     const S = (n, t, b) => '<li style="margin-bottom:14px"><b>'.concat(t, '</b><div class="small" style="margin-top:4px">').concat(b, "</div></li>");
     $("#app").innerHTML = '<div class="card" style="max-width:860px"><h1>C\xE0i \u0111\u1EB7t \u0111\u0103ng nh\u1EADp Google</h1>\n  <p class="'.concat(ok ? "" : "bad-note", '">').concat(ok ? "\u2705 Trang \u0111\xE3 c\xF3 c\u1EA5u h\xECnh Firebase \u2013 \u0111\u0103ng nh\u1EADp \u0111ang b\u1EADt." : "Trang ch\u01B0a c\xF3 c\u1EA5u h\xECnh Firebase n\xEAn \u0111ang ch\u1EA1y ch\u1EBF \u0111\u1ED9 kh\xF4ng \u0111\u0103ng nh\u1EADp. L\xE0m 5 ph\u1EA7n d\u01B0\u1EDBi (kho\u1EA3ng 15 ph\xFAt) r\u1ED3i g\u1EEDi \u0111o\u1EA1n c\u1EA5u h\xECnh cho Claude.", "</p>\n  <h2>Ph\u1EA7n A \xB7 T\u1EA1o d\u1EF1 \xE1n Firebase</h2><ol>\n  ").concat(S(1, 'M\u1EDF <a href="https://console.firebase.google.com" target="_blank" rel="noopener">console.firebase.google.com</a>, \u0111\u0103ng nh\u1EADp b\u1EB1ng huy2908@gmail.com', "B\u1EA5m <b>Create a project</b> (ho\u1EB7c <b>Get started by setting up a Firebase project</b>)."), "\n  ").concat(S(2, "\u0110\u1EB7t t\xEAn d\u1EF1 \xE1n: <code>vstep-b4</code> \u2192 Continue", "M\xE0n h\xECnh Google Analytics: <b>t\u1EAFt</b> (kh\xF4ng c\u1EA7n) \u2192 <b>Create project</b> \u2192 ch\u1EDD ~30 gi\xE2y \u2192 <b>Continue</b>."), '\n  </ol><h2>Ph\u1EA7n B \xB7 B\u1EADt \u0111\u0103ng nh\u1EADp Google</h2><ol start="3">\n  ').concat(S(3, "C\u1ED9t tr\xE1i: <b>Build \u2192 Authentication</b> \u2192 <b>Get started</b>", "Tab <b>Sign-in method</b> \u2192 ch\u1ECDn <b>Google</b> \u2192 g\u1EA1t <b>Enable</b> \u2192 \xF4 <i>Support email</i> ch\u1ECDn huy2908@gmail.com \u2192 <b>Save</b>."), "\n  ").concat(S(4, "V\u1EABn trong Authentication: tab <b>Settings</b> \u2192 <b>Authorized domains</b> \u2192 <b>Add domain</b>", "G\xF5 \u0111\xFAng: <code>huy2908-lumos.github.io</code> \u2192 <b>Add</b>. (Kh\xF4ng c\xF3 https://, kh\xF4ng c\xF3 /vstep.)"), '\n  </ol><h2>Ph\u1EA7n C \xB7 T\u1EA1o c\u01A1 s\u1EDF d\u1EEF li\u1EC7u + d\xE1n lu\u1EADt b\u1EA3o m\u1EADt</h2><ol start="5">\n  ').concat(S(5, "C\u1ED9t tr\xE1i: <b>Build \u2192 Firestore Database</b> \u2192 <b>Create database</b>", "Location: ch\u1ECDn <b>asia-southeast1 (Singapore)</b> \u2192 Next \u2192 ch\u1ECDn <b>Start in production mode</b> \u2192 <b>Create</b>."), "\n  ").concat(S(6, "Tab <b>Rules</b>: x\xF3a h\u1EBFt n\u1ED9i dung c\u0169, d\xE1n n\u1ED9i dung file lu\u1EADt \u2192 <b>Publish</b>", 'File lu\u1EADt: <a href="firestore.rules" target="_blank">m\u1EDF firestore.rules</a> \u2192 b\xF4i \u0111en t\u1EA5t c\u1EA3 \u2192 copy \u2192 d\xE1n. Lu\u1EADt n\xE0y cho: anh (admin) duy\u1EC7t ng\u01B0\u1EDDi kh\xE1c; m\u1ED7i ng\u01B0\u1EDDi ch\u1EC9 \u0111\u1ECDc/ghi d\u1EEF li\u1EC7u c\u1EE7a m\xECnh sau khi \u0111\u01B0\u1EE3c duy\u1EC7t.'), '\n  </ol><h2>Ph\u1EA7n D \xB7 L\u1EA5y \u0111o\u1EA1n c\u1EA5u h\xECnh g\u1EEDi Claude</h2><ol start="7">\n  ').concat(S(7, "B\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>\u2699\uFE0F (b\xE1nh r\u0103ng)</b> c\u1EA1nh <i>Project Overview</i> \u2192 <b>Project settings</b>", "Tab <b>General</b> \u2192 k\xE9o xu\u1ED1ng m\u1EE5c <b>Your apps</b> \u2192 b\u1EA5m bi\u1EC3u t\u01B0\u1EE3ng <b>&lt;/&gt;</b> (Web)."), "\n  ").concat(S(8, "App nickname: <code>vstep-web</code> \u2192 <b>Register app</b>", "KH\xD4NG tick \u201CFirebase Hosting\u201D. M\xE0n h\xECnh hi\u1EC7n \u0111o\u1EA1n code c\xF3 <code>const firebaseConfig = { apiKey: \u2026, authDomain: \u2026, projectId: \u2026, \u2026 }</code>."), "\n  ").concat(S(9, "Copy nguy\xEAn kh\u1ED1i <code>{ \u2026 }</code> c\u1EE7a firebaseConfig, d\xE1n v\xE0o khung chat v\u1EDBi Claude", "\u0110o\u1EA1n n\xE0y <b>kh\xF4ng ph\u1EA3i m\u1EADt kh\u1EA9u</b> \u2013 n\xF3 c\xF4ng khai trong m\u1ECDi web d\xF9ng Firebase; b\u1EA3o m\u1EADt n\u1EB1m \u1EDF lu\u1EADt b\u01B0\u1EDBc 6. Claude s\u1EBD g\u1EAFn v\xE0o trang v\xE0 b\xE1o khi xong."), '\n  </ol><h2>Ph\u1EA7n E \xB7 Cho ph\xE9p app \u0111\u1ECDc Gmail (\u0111\u1EC3 t\u1EF1 l\u1EA5y SBD, ph\xF2ng thi, l\u1EC7 ph\xED, k\u1EBFt qu\u1EA3)</h2><ol start="10">\n  ').concat(S(10, 'M\u1EDF <a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Gmail API trong Google Cloud</a>', "G\xF3c tr\xEAn ch\u1ECDn \u0111\xFAng d\u1EF1 \xE1n <b>vstep-b4</b> (Firebase t\u1EF1 t\u1EA1o d\u1EF1 \xE1n c\xF9ng t\xEAn) \u2192 b\u1EA5m <b>Enable</b>."), "\n  ").concat(S(11, "V\xE0o <b>Google Auth Platform</b> (t\xEAn c\u0169: <i>OAuth consent screen</i>)", "N\u1EBFu \u0111\u01B0\u1EE3c h\u1ECFi: App name <code>VSTEP B\u1EADc 4</code>, User support email huy2908@gmail.com, Audience <b>External</b>, Contact email huy2908@gmail.com \u2192 Create."), "\n  ").concat(S(12, "M\u1EE5c <b>Audience</b> \u2192 <b>Test users</b> \u2192 <b>Add users</b>", "Th\xEAm <code>huy2908@gmail.com</code> \u2192 Save. (\u0110\u1EC3 \u1EDF ch\u1EBF \u0111\u1ED9 <b>Testing</b>, kh\xF4ng c\u1EA7n \u201CPublish\u201D.)"), "\n  ").concat(S(13, "M\u1EE5c <b>Data access</b> \u2192 <b>Add or remove scopes</b>", "T\xECm <code>gmail.readonly</code> \u2192 tick \u2192 Update \u2192 Save."), "\n  ").concat(S(14, "D\xF9ng th\u1EED", "V\xE0o app \u2192 \u0111\u0103ng nh\u1EADp \u2192 tab <b>K\u1EF3 thi</b> \u2192 <b>\u{1F504} \u0110\u1ED3ng b\u1ED9 t\u1EEB Gmail</b>. Google s\u1EBD c\u1EA3nh b\xE1o \u201C\u1EE9ng d\u1EE5ng ch\u01B0a \u0111\u01B0\u1EE3c x\xE1c minh\u201D v\xEC \u0111\xE2y l\xE0 app ri\xEAng c\u1EE7a anh \u2192 b\u1EA5m <b>N\xE2ng cao \u2192 \u0110i t\u1EDBi\u2026 (kh\xF4ng an to\xE0n)</b> \u2192 tick quy\u1EC1n \u0111\u1ECDc Gmail \u2192 Ti\u1EBFp t\u1EE5c. App ch\u1EC9 <b>\u0111\u1ECDc</b> email c\xF3 ch\u1EEF VSTEP; kh\xF4ng g\u1EEDi, kh\xF4ng x\xF3a; kh\xF4ng l\u01B0u s\u1ED1 CCCD."), "\n  </ol>\n  <h2>Sau khi xong \u2013 m\u1ECDi ng\u01B0\u1EDDi v\xE0o app th\u1EBF n\xE0o?</h2><ol>\n   <li>M\u1EDF link \u2192 m\xE0n h\xECnh \u0111\u1EA7u ti\xEAn l\xE0 <b>\u0110\u0103ng nh\u1EADp b\u1EB1ng Google</b> \u2192 ch\u1ECDn t\xE0i kho\u1EA3n Gmail (kh\xF4ng c\u1EA7n m\u1EADt kh\u1EA9u ri\xEAng; Google nh\u1EDB \u0111\u0103ng nh\u1EADp tr\xEAn m\xE1y).</li>\n   <li><b>Anh (admin)</b>: v\xE0o th\u1EB3ng, h\u1ED3 s\u01A1 v\xE0 l\u1ED9 tr\xECnh c\xF3 s\u1EB5n.</li>\n   <li><b>Ng\u01B0\u1EDDi \u0111\xE3 \u0111\u01B0\u1EE3c duy\u1EC7t</b>: v\xE0o th\u1EB3ng.</li>\n   <li><b>Ng\u01B0\u1EDDi m\u1EDBi</b>: hi\u1EC7n form H\u1ECD t\xEAn \u2013 Ng\xE0y sinh \u2013 Email \u2013 Tr\xECnh \u0111\u1ED9 \u2192 <i>G\u1EEDi y\xEAu c\u1EA7u</i> \u2192 ch\u1EDD. Anh v\xE0o <b>Duy\u1EC7t th\xE0nh vi\xEAn</b> b\u1EA5m Duy\u1EC7t.</li>\n   <li>\u0110\u01B0\u1EE3c duy\u1EC7t, l\u1EA7n \u0111\u1EA7u v\xE0o: m\xE0n h\xECnh h\u1ECFi <b>\u201C\u0110\xE3 t\u1EEBng thi VSTEP ch\u01B0a?\u201D</b> \u2192 \u0111i\u1EC1n \u0111i\u1EC3m (n\u1EBFu c\xF3) \u2192 app t\u1EA1o l\u1ED9 tr\xECnh theo \u0111i\u1EC3m y\u1EBFu.</li></ol></div>");
   };
-  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, packURL = packURL2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, gradeBlock0 = gradeBlock02, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, mockNew = mockNew2, mockSave = mockSave2, mockStageLabel = mockStageLabel2, mockNext = mockNext2, stopMockInt = stopMockInt2, Mock = Mock2, mockRunStage = mockRunStage2, sectionEnd = sectionEnd2, goalOf = goalOf2, sectionStats = sectionStats2, advice = advice2, hl = hl2, bestLine = bestLine2, MockReview = MockReview2, mockWPrompt = mockWPrompt2, finalView = finalView2, continueCards = continueCards2, scopeQs = scopeQs2, gradeScope = gradeScope2, statsScope = statsScope2, adviceScope = adviceScope2, reviewView = reviewView2, pracSave = pracSave2, pracGrade = pracGrade2, pracEnhance = pracEnhance2, Results = Results2, mdLite = mdLite2, fixPrompt = fixPrompt2, fixCopyBox = fixCopyBox2, Fix = Fix2, ruleErrors = ruleErrors2, b2Set = b2Set2, textStats = textStats2, coverage = coverage2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
+  var timer = timer2, lsLoad = lsLoad2, persist = persist2, addAttempt = addAttempt2, addErrors = addErrors2, errBox = errBox2, makeDictation = makeDictation2, voiceFor = voiceFor2, stopSpeak = stopSpeak2, packURL = packURL2, go = go2, linkBtn = linkBtn2, render = render2, huyProfile = huyProfile2, examAt = examAt2, goalsFor = goalsFor2, weights = weights2, genPlan = genPlan2, planFor = planFor2, focusText = focusText2, Profile = Profile2, gcalLink = gcalLink2, Exam = Exam2, southTable = southTable2, parseMail = parseMail2, mergeHistory = mergeHistory2, historyCard = historyCard2, applyHistory = applyHistory2, trackLast = trackLast2, resumeCard = resumeCard2, vocMp3 = vocMp32, lookup = lookup2, cleanSel = cleanSel2, selInfo = selInfo2, lookupOff = lookupOff2, selWord = selWord2, showTra = showTra2, searchBox = searchBox2, moreSheet = moreSheet2, karaoke = karaoke2, speakLinesFor = speakLinesFor2, writeAnswer = writeAnswer2, buildKey = buildKey2, Wkey = Wkey2, Wbasic = Wbasic2, Core = Core2, taskLabel = taskLabel2, taskHash = taskHash2, planDays = planDays2, autoDone = autoDone2, setDone = setDone2, nextTask = nextTask2, startTask = startTask2, toast = toast2, drawBar = drawBar2, crumb = crumb2, afterRender = afterRender2, roadmapHTML = roadmapHTML2, Home = Home2, mcqHTML = mcqHTML2, readAns = readAns2, bindWhy = bindWhy2, guideBox = guideBox2, rqType = rqType2, lqType = lqType2, topicSent = topicSent2, vocabFor = vocabFor2, topicLinks = topicLinks2, Topics = Topics2, Listening = Listening2, listeningView = listeningView2, Reading = Reading2, readingView = readingView2, Writing = Writing2, gradeBlock = gradeBlock2, gradeBlock0 = gradeBlock02, writeGuide = writeGuide2, viErrBox = viErrBox2, outlineChecklist = outlineChecklist2, stepHint = stepHint2, loadDict = loadDict2, edits1 = edits12, tierOf = tierOf2, suggest = suggest2, spellErrors = spellErrors2, applyFixes = applyFixes2, spellLive = spellLive2, modelPart = modelPart2, stemOf = stemOf2, hasWord = hasWord2, partVocab = partVocab2, starters = starters2, partPanel = partPanel2, writingView = writingView2, Speaking = Speaking2, speakGuide = speakGuide2, speakingView = speakingView2, speakBlock = speakBlock2, mockNew = mockNew2, mockSave = mockSave2, mockStageLabel = mockStageLabel2, mockNext = mockNext2, stopMockInt = stopMockInt2, Mock = Mock2, mockRunStage = mockRunStage2, sectionEnd = sectionEnd2, goalOf = goalOf2, sectionStats = sectionStats2, advice = advice2, hl = hl2, bestLine = bestLine2, MockReview = MockReview2, mockWPrompt = mockWPrompt2, finalView = finalView2, continueCards = continueCards2, scopeQs = scopeQs2, gradeScope = gradeScope2, statsScope = statsScope2, adviceScope = adviceScope2, reviewView = reviewView2, pracSave = pracSave2, pracGrade = pracGrade2, pracEnhance = pracEnhance2, Results = Results2, mdLite = mdLite2, fixPrompt = fixPrompt2, fixCopyBox = fixCopyBox2, Fix = Fix2, ruleErrors = ruleErrors2, b2Set = b2Set2, textStats = textStats2, coverage = coverage2, evSents = evSents2, overlap = overlap2, locateEvidence = locateEvidence2, testOfQ = testOfQ2, hiSyn = hiSyn2, lqBlock = lqBlock2, lSegHTML = lSegHTML2, bindJump = bindJump2, whyOffline = whyOffline2, Errors = Errors2, drillSent = drillSent2, drillSpell = drillSpell2, overlay = overlay2, loginOverlay = loginOverlay2, requestForm = requestForm2, pendingView = pendingView2, hideLogin = hideLogin2, signIn = signIn2, signOutApp = signOutApp2, accountBar = accountBar2, b64u = b64u2, findPart = findPart2, mailText = mailText2, Setup = Setup2;
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const md = (s) => esc(s).replace(/\*\*\s*\*\*/g, "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(?!\s)(.+?)\*/g, "<i>$1</i>");
@@ -3589,6 +3801,22 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       return ag;
     }
   }
+  const EV_STOP = new Set("the a an and or but of to in on at for with by from is are was were be been being this that these those it its as not your you our we they their them there which what who whom will would should could can may might do does did have has had i me my he she his her him about into than then so if when while also more most very much many some any such only other others just one two three own same each every all both few how why where because before after up down out over under again further once here according conversation speaker talk woman man women men lecture lecturer mention mentioned says say said does what which why who following best true implies imply suggests suggest probably likely main mainly purpose question questions sandy really well going get got thing things like oh yes no okay".split(" "));
+  const stem = (w) => {
+    w = w.toLowerCase().replace(/'s$/, "");
+    if (w.length > 5) w = w.replace(/(ations|ation|ments|ment|ingly|ings|ing|edly|ers|er|ies|ied|ed|es|ly|s)$/, "");
+    return w.slice(0, 6);
+  };
+  const evToks = (t) => (String(t).toLowerCase().replace(/[*’']/g, "'").match(/[a-z0-9]+(?:'[a-z]+)?/g) || []).filter((w) => !EV_STOP.has(w) && (w.length > 2 || /\d/.test(w)));
+  const EV_SYN = [["job", "career", "work", "occupation", "profession", "position", "employ"], ["money", "salary", "pay", "paid", "income", "wage", "earn", "cost", "price", "dough", "afford", "expens", "cheap"], ["travel", "trip", "journey", "road", "airport", "fly", "flight", "abroad"], ["people", "everyone", "colleague", "staff", "team", "person", "others", "coworker"], ["music", "musician", "violin", "piano", "guitar", "sing", "band", "orchestra"], ["film", "movie", "cinema", "camera", "video"], ["study", "learn", "course", "school", "university", "college", "degree", "major"], ["doctor", "hospital", "patient", "nurse", "clinic", "medical"], ["buy", "bought", "purchase", "shop", "charge", "spend"], ["problem", "difficult", "hard", "trouble", "issue", "challenge"], ["like", "love", "enjoy", "favourite", "favorite", "prefer", "fond"], ["dislike", "hate", "annoy", "unhappy", "complain", "find very hard"], ["cancel", "postpone", "delay", "put off"], ["begin", "start", "commence", "open"], ["finish", "end", "complete", "close"], ["increase", "rise", "grow", "more", "higher"], ["decrease", "fall", "drop", "less", "lower", "reduce"], ["quick", "fast", "rapid", "soon"], ["big", "large", "huge", "enormous"], ["small", "little", "tiny"], ["help", "support", "assist", "aid"], ["meet", "conference", "met", "meeting"], ["write", "letter", "sent", "send", "email", "cv", "application", "apply"], ["home", "house", "family"], ["prize", "award", "won", "win"], ["friend", "mate", "buddy"], ["weather", "rain", "sun", "cold", "hot", "temperature"], ["health", "healthy", "fit", "exercise", "diet"], ["environment", "pollution", "green", "climate", "nature"], ["phone", "call", "mobile", "ring"], ["car", "drive", "traffic", "bus", "train", "transport"], ["food", "meal", "eat", "breakfast", "lunch", "dinner", "restaurant", "cook"], ["accommodation", "hotel", "stay", "room", "lodging", "hostel", "tent"], ["include", "cover", "provide", "part of"], ["health", "healthcare", "medical", "hospital", "medicine"], ["fund", "raise", "donate", "charity", "sponsor"], ["difficult", "hard", "tough", "complicated", "not easy", "challenging"], ["explain", "describe", "tell", "talk about"], ["happy", "glad", "pleased", "delighted"], ["angry", "upset", "annoyed", "furious"], ["worried", "anxious", "nervous", "concerned"], ["old", "elderly", "senior", "aged"], ["young", "teenager", "child", "kid", "youth"], ["company", "firm", "business", "organization", "employer"], ["inform", "information", "detail", "cv", "resume"], ["fix", "repair", "mend"], ["quiet", "silent", "peaceful", "calm"], ["crowded", "busy", "packed"], ["free", "no charge", "without paying"], ["improve", "better", "enhance", "boost"], ["danger", "risk", "unsafe", "harm"], ["research", "study", "survey", "investigate", "experiment", "scientist"]].map((g) => g.map(stem));
+  const synOf = (s) => {
+    const out = /* @__PURE__ */ new Set([s]);
+    for (const g of EV_SYN) if (g.some((x) => s.startsWith(x) || x.startsWith(s))) g.forEach((x) => out.add(x));
+    return out;
+  };
+  const matchTok = (a, b) => a === b || a.length >= 4 && b.length >= 4 && (a.startsWith(b) || b.startsWith(a));
+  let EVID = {};
+  const evOf = (test, n) => (EVID[test] || {})[n] || null;
   const SPELL = ["environment", "government", "necessary", "advantage", "disadvantage", "beneficial", "convenient", "technology", "opportunity", "development", "knowledge", "achieve", "believe", "receive", "recommend", "accommodation", "responsible", "successful", "communicate", "especially", "definitely", "separate", "business", "interesting", "pollution", "transportation", "traditional", "experience", "their", "which"];
   const norm = (s) => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
   let FB = null, fbUser = null, MEMBER = null;
@@ -3801,6 +4029,10 @@ var __spreadProps = (a, b) => __defProps(a, __getOwnPropDescs(b));
       G = await (await fetch("data/guides.json")).json();
     } catch (e) {
     }
+    fetch("data/evid.json").then((r) => r.json()).then((j) => {
+      EVID = j;
+    }).catch(() => {
+    });
     try {
       buildKey2();
     } catch (e) {
